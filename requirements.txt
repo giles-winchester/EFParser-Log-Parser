@@ -1,0 +1,7 @@
+openai==1.107.2
+pandas==2.3.2
+regex==2024.9.11
+spacy_stanza==1.0.4
+stanza==1.6.1
+tqdm==4.66.5
+torch==2.5.1
