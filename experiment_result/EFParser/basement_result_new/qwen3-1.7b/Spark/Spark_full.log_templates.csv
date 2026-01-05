@@ -1,0 +1,582 @@
+EventId,EventTemplate
+E1,"Registered signal handlers for [TERM, HUP, INT]"
+E2,"Changing view acls to: yarn,curi"
+E3,"Changing modify acls to: yarn,curi"
+E4,"SecurityManager: authentication disabled; ui acls disabled; users with view permissions: Set(yarn, <*>); users with modify permissions: Set(yarn, <*>)"
+E5,Slf4jLogger started
+E6,Starting remoting
+E7,Remoting started; listening on addresses :[<*>]
+E8,Successfully started service <*> on port <*>
+E9,Created local directory at /<*>_<*>_<*>
+E10,MemoryStore started with capacity <*> GB
+E11,Connecting to driver: <*>
+E12,Successfully registered with driver
+E13,Starting executor ID <*> on host mesos-master-<*>
+E14,Server created on <*>
+E15,Trying to register BlockManager
+E16,Registered BlockManager
+E17,Got assigned task <*>
+E18,Running task <*> in stage <*> (TID <*>)
+E19,Started reading broadcast variable <*>
+E20,Block <*> stored as bytes in memory (estimated size <*> free <*> <*>)
+E21,Reading broadcast variable <*> took <*> ms
+E22,"Block <*> stored as values in memory (estimated size <*> KB, free <*> KB)"
+E23,Input split: hdfs://10.<*>:9000/user/niuxy/com-amazon.ungraph.txt:<*>
+E24,"Block <*> stored as bytes in memory (estimated size <*> KB, free <*> KB)"
+E25,"mapred.tip.id is deprecated. Instead, use mapreduce.task.id"
+E26,"mapred.task.id is deprecated. Instead, use mapreduce.task.attempt.id"
+E27,"mapred.task.is.map is deprecated. Instead, use mapreduce.task.ismap"
+E28,"mapred.task.partition is deprecated. Instead, use mapreduce.task.partition"
+E29,"mapred.job.id is deprecated. Instead, use mapreduce.job.id"
+E30,Times: total = <*> boot = <*> init = <*> finish = <*>
+E31,Finished task <*> in stage <*> (TID <*>). <*> bytes result sent to driver
+E32,Driver commanded a shutdown
+E33,MemoryStore cleared
+E34,BlockManager stopped
+E35,An unknown (mesos-slave-<*>) driver disconnected.
+E36,Driver <*> disassociated! Shutting down.
+E37,Shutdown hook called
+E38,Shutting down remote daemon.
+E39,Starting executor ID <*> on host <*>
+E40,ApplicationAttemptId: <*>
+E41,Starting the user application in a separate Thread
+E42,Waiting for spark context initialization
+E43,Running Spark version <*>
+E44,Registering MapOutputTracker
+E45,Adding filter: <*>
+E46,Started SelectChannelConnector@<*>
+E47,Started SparkUI at <*>
+E48,"Registering block manager <*> with <*> GB RAM, BlockManagerId(driver, <*> <*>)"
+E49,ApplicationMaster registered as NettyRpcEndpointRef(spark://YarnAM@<*>)
+E50,Connecting to ResourceManager at <*>
+E51,Registering the ApplicationMaster
+E52,"Will request <*> executor containers, each with <*> cores and <*> MB memory including <*> MB overhead"
+E53,"Container request (host: Any, capability: <*> vCores:<*>"
+E54,Started progress reporter thread with (heartbeat : <*> initial allocation : <*>) intervals
+E55,Received new token for : <*>
+E56,Launching container <*> for on host mesos-slave-<*>
+E57,"Launching ExecutorRunnable. driverUrl: spark://CoarseGrainedScheduler@<*>, executorHostname: mesos-slave-<*>"
+E58,Starting Executor Container
+E59,"Received <*> containers from YARN, launching executors on <*> of them."
+E60,Setting up ContainerLaunchContext
+E61,Preparing Local resources
+E62,"Prepared Local resources Map(__spark__.jar -> resource <*> size: <*> timestamp: <*> type: FILE visibility: PRIVATE, pyspark.zip -> resource <*> size: <*> timestamp: <*> type: FILE visibility: PRIVATE, py4j-<*>-src.zip -> resource <*> size: <*> timestamp: <*> type: FILE visibility: PRIVATE)"
+E63,Opening proxy : mesos-slave-<*>
+E64,Launching container <*> for on host mesos-master-<*>
+E65,"Launching ExecutorRunnable. driverUrl: spark://CoarseGrainedScheduler@<*>, executorHostname: mesos-master-<*>"
+E66,Opening proxy : mesos-master-<*>
+E67,Registered executor NettyRpcEndpointRef(null) (mesos-slave-<*>) with ID <*>
+E68,Registered executor NettyRpcEndpointRef(null) (mesos-master-<*>) with ID <*>
+E69,"Registering block manager <*> with <*> GB RAM, BlockManagerId(<*>, <*> <*>)"
+E70,SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: <*>
+E71,YarnClusterScheduler.postStartHook done
+E72,"Added <*> in memory on <*> (size: <*> KB, free: <*> GB)"
+E73,Created broadcast <*> from textFile at <*>
+E74,Total input paths to process : <*>
+E75,Starting job: collect at pnmf4.py:<*>
+E76,Got job <*> (collect at pnmf4.py:<*>) with <*> output partitions
+E77,Final stage: ResultStage <*> (collect at <*>)
+E78,Missing parents: List()
+E79,"Submitting ResultStage <*> (PythonRDD[<*>] at collect at pnmf4.py:<*>), which has no missing parents"
+E80,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at collect at pnmf4.py:<*>)
+E81,Adding task set <*> with <*> tasks
+E82,"Starting task <*> in stage <*> (TID <*> mesos-master-<*>, partition <*>,NODE_LOCAL, <*> bytes)"
+E83,Finished task <*> in stage <*> (TID <*>) in <*> on mesos-<*> <*>
+E84,ResultStage <*> (collect at pnmf4.py:<*>) finished in <*> s
+E85,"Removed TaskSet <*> whose tasks have all completed, from pool"
+E86,"Job <*> finished: collect at pnmf4.py:<*>, took <*> s"
+E87,Invoking stop() from shutdown hook
+E88,stopped o.s.j.s.<*>
+E89,Stopped Spark web UI at <*>
+E90,Asking each executor to shut down
+E91,MapOutputTrackerMasterEndpoint stopped!
+E92,BlockManagerMaster stopped
+E93,OutputCommitCoordinator stopped!
+E94,Successfully stopped SparkContext
+E95,Unregistering ApplicationMaster with SUCCEEDED
+E96,Remote daemon shut down; proceeding with flushing remote transports.
+E97,Waiting for application to be successfully unregistered.
+E98,Remoting shut down.
+E99,Deleting staging directory <*>
+E100,Deleting directory <*>
+E101,An unknown (mesos-master-<*>) driver disconnected.
+E102,"Starting task <*> in stage <*> (TID <*> mesos-slave-<*>, partition <*>,RACK_LOCAL, <*> bytes)"
+E103,"Block <*> stored as values in memory (estimated size <*> B, free <*> KB)"
+E104,"Added <*> in memory on <*> (size: <*> MB, free: <*> GB)"
+E105,Exception in connection from <*>
+E106,Still have <*> requests outstanding when connection from <*>/10.<*> is closed
+E107,Failed while starting block fetches
+E108,Retrying fetch <*>/3) for <*> outstanding blocks after <*> ms
+E109,Found inactive connection to <*> creating a new one.
+E110,Exception while beginning fetch of <*> outstanding blocks (after <*> retries)
+E111,"Failed to fetch remote block <*> from BlockManagerId(<*>, mesos-slave-<*>, <*>) (failed attempt <*>)"
+E112,Block <*> stored as values in memory (estimated size <*> free <*> <*>)
+E113,RECEIVED SIGNAL <*>: SIGTERM
+E114,Executor is trying to kill task <*> in stage <*> (TID <*>)
+E115,Executor killed task <*> in stage <*>
+E116,"Failed to fetch remote block <*> from BlockManagerId(<*>, mesos-master-<*>, <*>) (failed attempt <*>)"
+E117,Exception while beginning fetch of <*> outstanding blocks
+E118,Incomplete task interrupted: Attempting to kill Python Worker
+E119,Failed to send RPC <*> to <*> java.nio.channels.ClosedChannelException
+E120,Error sending message [message = <*>(<*> in <*> attempts
+E121,org.apache.spark.SparkException: Exception while starting container <*> on host <*>
+E122,"Starting task <*> in stage <*> (TID <*> mesos-slave-<*>, <*> <*>,NODE_LOCAL, <*> bytes)"
+E123,Completed container <*> on host: mesos-slave-<*>
+E124,Container marked as failed: <*> on host: mesos-slave-<*>. Exit status: -<*>. Diagnostics: Container expired since it was unused
+E125,Asked to remove non-existent executor <*>
+E126,"Added <*> in memory on <*> (size: <*> B, free: <*> GB)"
+E127,"Removed <*> on <*> in memory (size: <*> KB, free: <*> GB)"
+E128,Cleaned accumulator <*>
+E129,Starting job: count at pnmf4.py:<*>
+E130,Registering RDD <*> (reduceByKey at <*>)
+E131,Parents of final stage: List(ShuffleMapStage <*>)
+E132,Missing parents: List(<*>)
+E133,Stage <*> contains a task of very large size (<*> KB). The maximum recommended task size is <*> KB.
+E134,"Starting task <*> in stage <*> (TID <*> mesos-slave-<*>, partition <*>,PROCESS_LOCAL, <*> bytes)"
+E135,Lost task <*> in stage <*> (TID <*> mesos-slave-<*>): org.apache.spark.api.python.PythonException: Traceback (most recent call last):
+E136,Lost task <*> in stage <*> (TID <*>) on executor mesos-slave-<*>: org.apache.spark.api.python.PythonException (Traceback (most recent call last):
+E137,Disabling executor <*>
+E138,Executor lost: <*> (epoch <*>)
+E139,Trying to remove executor <*> from BlockManagerMaster.
+E140,Container killed by YARN for exceeding memory limits. <*> GB of <*> GB virtual memory used. Consider boosting <*>
+E141,Lost executor <*> on mesos-slave-<*>: Container killed by YARN for exceeding memory limits. <*> GB of <*> GB virtual memory used. Consider boosting spark.yarn.executor.memoryOverhead.
+E142,"Removing block manager BlockManagerId(<*>, mesos-slave-<*>, <*>)"
+E143,Removed <*> successfully in removeExecutor
+E144,Lost task <*> in stage <*> (TID <*> mesos-slave-<*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Container killed by YARN for exceeding memory limits. <*> GB of <*> GB virtual memory used. Consider boosting spark.yarn.executor.memoryOverhead.
+E145,Task <*> in stage <*> failed <*> times; aborting job
+E146,Cancelling stage <*>
+E147,Stage <*> was cancelled
+E148,ShuffleMapStage <*> (reduceByKey at pnmf4.py:<*>) failed in <*> s
+E149,"Job <*> failed: count at pnmf4.py:<*>, took <*> s"
+E150,Lost task <*> in stage <*> (TID <*> mesos-slave-<*>): TaskKilled (killed intentionally)
+E151,User application exited with status <*>
+E152,"Final app status: FAILED, exitCode: <*> (reason: User application exited with status <*>)"
+E153,Error while invoking RpcHandler#receive() for one-way message.
+E154,Exception in task <*> in stage <*> (TID <*>)
+E155,"Starting task <*> in stage <*> (TID <*> mesos-master-<*>, partition <*>,PROCESS_LOCAL, <*> bytes)"
+E156,Lost task <*> in stage <*> (TID <*> mesos-slave-<*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Container killed by YARN for exceeding memory limits. <*> GB of <*> GB physical memory used. Consider boosting spark.yarn.executor.memoryOverhead.
+E157,"Removing block manager BlockManagerId(<*>, mesos-master-<*>, <*>)"
+E158,"Completed container <*> on host: mesos-master-<*> (state: COMPLETE, exit status: -<*>)"
+E159,Lost executor <*> on mesos-master-<*>: Container killed by YARN for exceeding memory limits. <*> GB of <*> GB virtual memory used. Consider boosting spark.yarn.executor.memoryOverhead.
+E160,Lost task <*> in stage <*> (TID <*> mesos-master-<*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Container killed by YARN for exceeding memory limits. <*> GB of <*> GB virtual memory used. Consider boosting spark.yarn.executor.memoryOverhead.
+E161,org.apache.spark.SparkException: Exception while starting container <*> on host mesos-slave-<*>
+E162,Error sending result <*> body=<*> cap=<*>]}} to mesos-slave-05/10.<*>; closing connection
+E163,Message RemoteProcessDisconnected(mesos-<*>) dropped.
+E164,Unregistering ApplicationMaster with FAILED (diag message: User application exited with status <*>)
+E165,"Error sending message [message = <*>(<*>,[Lscala.Tuple2;@12236bdc,BlockManagerId(<*>, mesos-master-<*>, <*>))] in <*> attempts"
+E166,"Submitting ResultStage <*> (PythonRDD[<*>] at count at pnmf4.py:<*>), which has no missing parents"
+E167,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at count at pnmf4.py:<*>)
+E168,Starting job: runJob at PythonRDD.scala:<*>
+E169,"Submitting ResultStage <*> (PythonRDD[<*>] at RDD at PythonRDD.scala:<*>), which has no missing parents"
+E170,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at RDD at PythonRDD.scala:<*>)
+E171,Lost task <*> in stage <*> (TID <*> mesos-master-<*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Container killed by YARN for exceeding memory limits. <*> GB of <*> GB physical memory used. Consider boosting spark.yarn.executor.memoryOverhead.
+E172,Lost task <*> in stage <*> (TID <*> mesos-master-<*>): TaskKilled (killed intentionally)
+E173,Removing RDD <*>
+E174,"Partition <*> not found, computing it"
+E175,Input split: <*>
+E176,Found block <*> locally
+E177,File Output Committer Algorithm version is <*>
+E178,Saved output of task <*> to <*>
+E179,attempt_201706101524_0006_m_000009_128: Committed
+E180,attempt_201706101524_0006_m_000001_120: Committed
+E181,attempt_201706101524_0006_m_000003_122: Committed
+E182,attempt_201706101524_0006_m_000007_126: Committed
+E183,attempt_201706101524_0006_m_000005_124: Committed
+E184,attempt_201706101524_0009_m_000003_183: Committed
+E185,attempt_201706101524_0009_m_000009_189: Committed
+E186,attempt_201706101524_0009_m_000001_181: Committed
+E187,attempt_201706101524_0009_m_000007_187: Committed
+E188,attempt_201706101524_0009_m_000005_185: Committed
+E189,attempt_201706101524_0012_m_000001_240: Committed
+E190,attempt_201706101524_0012_m_000009_248: Committed
+E191,attempt_201706101524_0012_m_000003_242: Committed
+E192,attempt_201706101524_0012_m_000005_244: Committed
+E193,attempt_201706101524_0012_m_000007_246: Committed
+E194,attempt_201706101524_0019_m_000009_388: Committed
+E195,attempt_201706101524_0019_m_000001_380: Committed
+E196,attempt_201706101524_0019_m_000005_384: Committed
+E197,attempt_201706101524_0019_m_000003_382: Committed
+E198,attempt_201706101524_0019_m_000007_386: Committed
+E199,attempt_201706101524_0022_m_000003_442: Committed
+E200,attempt_201706101524_0022_m_000009_448: Committed
+E201,attempt_201706101524_0022_m_000007_446: Committed
+E202,attempt_201706101524_0022_m_000001_440: Committed
+E203,attempt_201706101524_0022_m_000005_444: Committed
+E204,attempt_201706101524_0025_m_000007_506: Committed
+E205,attempt_201706101524_0025_m_000009_508: Committed
+E206,attempt_201706101524_0025_m_000001_500: Committed
+E207,attempt_201706101524_0025_m_000005_504: Committed
+E208,attempt_201706101524_0025_m_000003_502: Committed
+E209,attempt_201706101524_0028_m_000007_567: Committed
+E210,attempt_201706101524_0028_m_000001_561: Committed
+E211,attempt_201706101524_0028_m_000009_569: Committed
+E212,attempt_201706101524_0028_m_000003_563: Committed
+E213,attempt_201706101524_0028_m_000005_565: Committed
+E214,attempt_201706101524_0031_m_000003_623: Committed
+E215,attempt_201706101524_0031_m_000001_621: Committed
+E216,attempt_201706101524_0031_m_000005_625: Committed
+E217,attempt_201706101524_0031_m_000009_629: Committed
+E218,attempt_201706101524_0031_m_000007_627: Committed
+E219,attempt_201706101524_0034_m_000005_685: Committed
+E220,attempt_201706101524_0034_m_000001_681: Committed
+E221,attempt_201706101524_0034_m_000007_687: Committed
+E222,attempt_201706101524_0034_m_000009_689: Committed
+E223,attempt_201706101524_0034_m_000003_683: Committed
+E224,attempt_201706101524_0037_m_000009_748: Committed
+E225,attempt_201706101524_0037_m_000001_740: Committed
+E226,attempt_201706101524_0037_m_000007_746: Committed
+E227,attempt_201706101524_0037_m_000003_742: Committed
+E228,attempt_201706101524_0037_m_000005_744: Committed
+E229,attempt_201706101524_0042_m_000001_841: Committed
+E230,attempt_201706101524_0042_m_000007_847: Committed
+E231,attempt_201706101524_0042_m_000009_849: Committed
+E232,attempt_201706101524_0042_m_000003_843: Committed
+E233,attempt_201706101524_0042_m_000005_845: Committed
+E234,attempt_201706101524_0045_m_000007_907: Committed
+E235,attempt_201706101524_0045_m_000003_903: Committed
+E236,attempt_201706101524_0045_m_000009_909: Committed
+E237,attempt_201706101524_0045_m_000001_901: Committed
+E238,attempt_201706101524_0045_m_000005_905: Committed
+E239,attempt_201706101524_0048_m_000001_961: Committed
+E240,attempt_201706101524_0048_m_000003_963: Committed
+E241,attempt_201706101524_0048_m_000007_967: Committed
+E242,attempt_201706101524_0048_m_000009_969: Committed
+E243,attempt_201706101524_0048_m_000005_965: Committed
+E244,attempt_201706101524_0051_m_000009_1029: Committed
+E245,attempt_201706101524_0051_m_000003_1023: Committed
+E246,attempt_201706101524_0051_m_000001_1021: Committed
+E247,attempt_201706101524_0051_m_000005_1025: Committed
+E248,attempt_201706101524_0051_m_000007_1027: Committed
+E249,attempt_201706101524_0054_m_000001_1081: Committed
+E250,attempt_201706101524_0054_m_000003_1083: Committed
+E251,attempt_201706101524_0054_m_000009_1089: Committed
+E252,attempt_201706101524_0054_m_000007_1087: Committed
+E253,attempt_201706101524_0054_m_000005_1085: Committed
+E254,attempt_201706101524_0057_m_000007_1147: Committed
+E255,attempt_201706101524_0057_m_000001_1141: Committed
+E256,attempt_201706101524_0057_m_000009_1149: Committed
+E257,attempt_201706101524_0057_m_000003_1143: Committed
+E258,attempt_201706101524_0057_m_000005_1145: Committed
+E259,attempt_201706101524_0060_m_000009_1209: Committed
+E260,attempt_201706101524_0060_m_000007_1207: Committed
+E261,attempt_201706101524_0060_m_000003_1203: Committed
+E262,attempt_201706101524_0060_m_000001_1201: Committed
+E263,attempt_201706101524_0060_m_000005_1205: Committed
+E264,attempt_201706101524_0063_m_000005_1264: Committed
+E265,attempt_201706101524_0063_m_000009_1268: Committed
+E266,attempt_201706101524_0063_m_000007_1266: Committed
+E267,attempt_201706101524_0063_m_000003_1262: Committed
+E268,attempt_201706101524_0063_m_000001_1260: Committed
+E269,attempt_201706101524_0066_m_000007_1326: Committed
+E270,attempt_201706101524_0066_m_000001_1320: Committed
+E271,attempt_201706101524_0066_m_000009_1328: Committed
+E272,attempt_201706101524_0066_m_000005_1324: Committed
+E273,attempt_201706101524_0066_m_000003_1322: Committed
+E274,attempt_201706101524_0069_m_000003_1382: Committed
+E275,attempt_201706101524_0069_m_000001_1380: Committed
+E276,attempt_201706101524_0069_m_000007_1386: Committed
+E277,attempt_201706101524_0069_m_000009_1388: Committed
+E278,attempt_201706101524_0069_m_000005_1384: Committed
+E279,attempt_201706101524_0072_m_000005_1444: Committed
+E280,attempt_201706101524_0072_m_000001_1440: Committed
+E281,attempt_201706101524_0072_m_000007_1446: Committed
+E282,attempt_201706101524_0072_m_000009_1448: Committed
+E283,attempt_201706101524_0072_m_000003_1442: Committed
+E284,attempt_201706101524_0075_m_000009_1508: Committed
+E285,attempt_201706101524_0075_m_000001_1500: Committed
+E286,attempt_201706101524_0075_m_000003_1502: Committed
+E287,attempt_201706101524_0075_m_000007_1506: Committed
+E288,attempt_201706101524_0075_m_000005_1504: Committed
+E289,attempt_201706101524_0078_m_000001_1560: Committed
+E290,attempt_201706101524_0078_m_000003_1562: Committed
+E291,attempt_201706101524_0078_m_000009_1568: Committed
+E292,attempt_201706101524_0078_m_000005_1564: Committed
+E293,attempt_201706101524_0078_m_000007_1566: Committed
+E294,attempt_201706101524_0081_m_000003_1623: Committed
+E295,attempt_201706101524_0081_m_000001_1621: Committed
+E296,attempt_201706101524_0081_m_000009_1629: Committed
+E297,attempt_201706101524_0081_m_000007_1627: Committed
+E298,attempt_201706101524_0081_m_000005_1625: Committed
+E299,attempt_201706101524_0084_m_000009_1689: Committed
+E300,attempt_201706101524_0084_m_000003_1683: Committed
+E301,attempt_201706101524_0084_m_000001_1681: Committed
+E302,attempt_201706101524_0084_m_000005_1685: Committed
+E303,attempt_201706101524_0084_m_000007_1687: Committed
+E304,attempt_201706101524_0087_m_000001_1741: Committed
+E305,attempt_201706101524_0087_m_000009_1749: Committed
+E306,attempt_201706101524_0087_m_000007_1747: Committed
+E307,attempt_201706101524_0087_m_000003_1743: Committed
+E308,attempt_201706101524_0087_m_000005_1745: Committed
+E309,attempt_201706101524_0090_m_000003_1802: Committed
+E310,attempt_201706101524_0090_m_000009_1808: Committed
+E311,attempt_201706101524_0090_m_000001_1800: Committed
+E312,attempt_201706101524_0090_m_000007_1806: Committed
+E313,attempt_201706101524_0090_m_000005_1804: Committed
+E314,attempt_201706101524_0093_m_000001_1860: Committed
+E315,attempt_201706101524_0093_m_000009_1868: Committed
+E316,attempt_201706101524_0093_m_000003_1862: Committed
+E317,attempt_201706101524_0093_m_000005_1864: Committed
+E318,attempt_201706101524_0093_m_000007_1866: Committed
+E319,attempt_201706101524_0098_m_000001_1961: Committed
+E320,attempt_201706101524_0098_m_000003_1963: Committed
+E321,attempt_201706101524_0098_m_000007_1967: Committed
+E322,attempt_201706101524_0098_m_000009_1969: Committed
+E323,attempt_201706101524_0098_m_000005_1965: Committed
+E324,attempt_201706101524_0101_m_000009_2029: Committed
+E325,attempt_201706101524_0101_m_000001_2021: Committed
+E326,attempt_201706101524_0101_m_000003_2023: Committed
+E327,attempt_201706101524_0101_m_000005_2025: Committed
+E328,attempt_201706101524_0101_m_000007_2027: Committed
+E329,attempt_201706101524_0104_m_000003_2083: Committed
+E330,attempt_201706101524_0104_m_000009_2089: Committed
+E331,attempt_201706101524_0104_m_000001_2081: Committed
+E332,attempt_201706101524_0104_m_000005_2085: Committed
+E333,attempt_201706101524_0104_m_000007_2087: Committed
+E334,attempt_201706101524_0107_m_000001_2140: Committed
+E335,attempt_201706101524_0107_m_000007_2146: Committed
+E336,attempt_201706101524_0107_m_000003_2142: Committed
+E337,attempt_201706101524_0107_m_000005_2144: Committed
+E338,attempt_201706101524_0107_m_000009_2148: Committed
+E339,attempt_201706101524_0110_m_000001_2201: Committed
+E340,attempt_201706101524_0110_m_000009_2209: Committed
+E341,attempt_201706101524_0110_m_000003_2203: Committed
+E342,attempt_201706101524_0110_m_000007_2207: Committed
+E343,attempt_201706101524_0110_m_000005_2205: Committed
+E344,attempt_201706101524_0113_m_000005_2265: Committed
+E345,attempt_201706101524_0113_m_000007_2267: Committed
+E346,attempt_201706101524_0113_m_000003_2263: Committed
+E347,attempt_201706101524_0113_m_000009_2269: Committed
+E348,attempt_201706101524_0113_m_000001_2261: Committed
+E349,attempt_201706101524_0116_m_000003_2323: Committed
+E350,<*>: Committed
+E351,Waiting for Spark driver to be reachable.
+E352,Driver now available: <*>
+E353,"Add WebUI Filter. AddWebUIFilter(org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter,Map(PROXY_HOSTS -> mesos-master-<*>, PROXY_URI_BASES -> <*>"
+E354,Driver terminated or disconnected! Shutting down. mesos-master-<*>
+E355,Updating epoch to <*> and clearing cache
+E356,Don't have map outputs for shuffle <*> fetching them
+E357,Doing the fetch; tracker endpoint = <*>(spark://MapOutputTracker@<*>)
+E358,Got the output locations
+E359,Getting <*> non-empty blocks out of <*> blocks
+E360,Started <*> remote fetches in <*> ms
+E361,Exception while deleting local spark dir: <*>
+E362,MemoryStore started with capacity <*>
+E363,"Registering block manager <*> with <*> MB RAM, BlockManagerId(driver, <*> <*>)"
+E364,"Added <*> in memory on <*> (size: <*> B, free: <*> MB)"
+E365,"Added <*> in memory on <*> (size: <*> KB, free: <*> MB)"
+E366,Starting job: collect at IPLoM.py:<*>
+E367,Got job <*> (collect at IPLoM.py:<*>) with <*> output partitions
+E368,ShuffleMapStage <*> (reduceByKey at IPLoM.py:<*>) finished in <*> s
+E369,looking for newly runnable stages
+E370,running: Set()
+E371,waiting: Set(ResultStage <*>)
+E372,failed: Set()
+E373,"Submitting ResultStage <*> (PythonRDD[<*>] at collect at IPLoM.py:<*>), which has no missing parents"
+E374,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at collect at IPLoM.py:<*>)
+E375,Asked to send map output locations for shuffle <*> to mesos-slave-<*>
+E376,Size of output statuses for shuffle <*> is <*> bytes
+E377,Asked to send map output locations for shuffle <*> to mesos-master-<*>
+E378,ResultStage <*> (collect at IPLoM.py:<*>) finished in <*> s
+E379,Job <*> finished: collect at IPLoM.py:<*> took <*> s
+E380,"Removed <*> on <*> in memory (size: <*> KB, free: <*> MB)"
+E381,ShuffleMapStage <*> (aggregateByKey at IPLoM.py:<*>) finished in <*> s
+E382,"Submitting ResultStage <*> (PythonRDD[<*>] at <*> at <*>), which has no missing parents"
+E383,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at min at IPLoM.py:<*>)
+E384,Starting job: count at IPLoM.py:<*>
+E385,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at count at <*>)
+E386,"Submitting ResultStage <*> (MapPartitionsRDD[<*>] at saveAsTextFile at <*>), which has no missing parents"
+E387,Submitting <*> missing tasks from ResultStage <*> (MapPartitionsRDD[<*>] at saveAsTextFile at <*>)
+E388,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at reduce at <*>)
+E389,Removing RDD <*> from persistence list
+E390,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at <*> at IPLoM.py:<*>)
+E391,"Removed <*> on <*> in memory (size: <*> B, free: <*> MB)"
+E392,Cleaned shuffle <*>
+E393,Cleaned RDD <*>
+E394,Connection to <*> has been quiet for <*> ms while there are outstanding requests. Assuming connection is dead; please adjust spark.network.timeout if this is wrong.
+E395,Error sending message [message = <*>] in <*>
+E396,Ignoring response for RPC <*> from mesos-<*> (<*> bytes) since it is not outstanding
+E397,Container marked as failed: <*> on host: mesos-slave-<*>. Exit status: <*> Diagnostics: Exception from container-launch.
+E398,Container marked as failed: <*> on host: mesos-master-<*> Exit status: <*> Diagnostics: Exception from container-launch.
+E399,Driver terminated or disconnected! Shutting down. <*>
+E400,Exception in createBlockOutputStream
+E401,Abandoning BP-<*>:blk_1076204381_2463557
+E402,Excluding datanode DatanodeInfoWithStorage[<*>]
+E403,Abandoning BP-<*>:blk_1076204399_2463575
+E404,Abandoning BP-<*>:blk_1076204423_2463599
+E405,Abandoning BP-<*>:blk_1076204451_2463627
+E406,Abandoning BP-<*>:blk_1076204473_2463649
+E407,Abandoning BP-<*>:blk_1076204496_2463672
+E408,Abandoning BP-<*>:blk_1076204509_2463685
+E409,Abandoning BP-<*>:blk_1076204539_2463715
+E410,Abandoning BP-<*>:blk_1076204544_2463720
+E411,Abandoning BP-<*>:blk_1076204568_2463744
+E412,Abandoning BP-<*>:blk_1076204587_2463763
+E413,Abandoning BP-<*>:blk_1076204607_2463783
+E414,Abandoning BP-<*>:blk_1076204615_2463791
+E415,Abandoning BP-<*>:blk_1076204640_2463816
+E416,Abandoning BP-<*>:blk_1076204651_2463827
+E417,Abandoning BP-<*>:blk_1076204663_2463839
+E418,Abandoning BP-<*>:blk_1076204684_2463860
+E419,Abandoning BP-<*>:blk_1076204698_2463874
+E420,Abandoning BP-<*>:blk_1076204727_2463903
+E421,Abandoning BP-<*>:blk_1076204736_2463912
+E422,Abandoning BP-<*>:blk_1076204755_2463931
+E423,Abandoning BP-<*>:blk_1076204778_2463954
+E424,Abandoning BP-<*>:blk_1076204792_2463968
+E425,Abandoning BP-<*>:blk_1076204815_2463991
+E426,Abandoning BP-<*>:blk_1076204830_2464006
+E427,Abandoning BP-<*>:blk_1076204844_2464020
+E428,Abandoning BP-<*>:blk_1076204860_2464036
+E429,Abandoning BP-<*>:blk_1076204873_2464049
+E430,Abandoning BP-<*>:blk_1076204883_2464059
+E431,Abandoning BP-<*>:blk_1076204892_2464068
+E432,ShuffleMapStage <*> (reduceByKey at pnmf4.py:<*>) finished in <*>
+E433,"Removed <*> on <*> in memory (size: <*> MB, free: <*> GB)"
+E434,"Changing view acls to: yarn,yxsu"
+E435,"Changing modify acls to: yarn,yxsu"
+E436,Using REPL class URI: <*>
+E437,"ensureFreeSpace(<*>) called with curMem=<*>, maxMem=<*>"
+E438,Lost an executor <*> (already removed): Pending loss reason.
+E439,"SparkListenerBus has already stopped! Dropping event SparkListenerBlockUpdated(BlockUpdatedInfo(BlockManagerId(<*>, mesos-slave-<*>, <*>,StorageLevel(false, true, false, false, <*>),<*>))"
+E440,Error sending result <*> buffer=<*>} to <*> closing connection
+E441,"Uncaught exception in thread Thread[Executor task launch worker-<*>,main]"
+E442,"[Container in shutdown] Uncaught exception in thread Thread[Executor task launch worker-<*>,main]"
+E443,Python worker exited unexpectedly (crashed)
+E444,This may have been caused by a prior exception:
+E445,Told to re-register on heartbeat
+E446,BlockManager re-registering with master
+E447,Reporting <*> blocks to the master.
+E448,Missing an output location for shuffle <*>
+E449,Error occurred while fetching local blocks
+E450,Got told to re-register updating block <*>
+E451,Failed to get block(s) from mesos-master-<*>
+E452,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at countByKey at pnmf4.py:<*>)
+E453,Lost task <*> in stage <*> (TID <*> mesos-slave-<*>): java.lang.OutOfMemoryError: Requested array size exceeds VM limit
+E454,Marking ResultStage <*> (collect at pnmf4.py:<*>) as failed due to a fetch failure from ShuffleMapStage <*> (reduceByKey at pnmf4.py:<*>)
+E455,ResultStage <*> (collect at pnmf4.py:<*>) failed in <*> s
+E456,Resubmitting ShuffleMapStage <*> (reduceByKey at pnmf4.py:<*>) and ResultStage <*> (collect at pnmf4.py:<*>) due to fetch failure
+E457,Resubmitting failed stages
+E458,Container marked as failed: <*> on host: mesos-slave-<*>. Exit status: <*> Diagnostics: Container killed on request. Exit code is <*>
+E459,Lost executor <*> on mesos-slave-<*>: Container marked as failed: <*> on host: mesos-slave-<*>. Exit status: <*> Diagnostics: Container killed on request. Exit code is <*>
+E460,Lost task <*> in stage <*> (TID <*> mesos-slave-<*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Container marked as failed: <*> on host: mesos-slave-<*>. Exit status: <*> Diagnostics: Container killed on request. Exit code is <*>
+E461,"ShuffleMapStage <*> is now unavailable on executor <*> (<*>, false)"
+E462,Resubmitting ShuffleMapStage <*> (reduceByKey at pnmf4.py:<*>) because some of its tasks had failed: <*>
+E463,Lost task <*> in stage <*> (TID <*> mesos-master-<*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Container marked as failed: <*> on host: mesos-master-<*>. Exit status: <*> Diagnostics: Exception from container-launch.
+E464,"Lost task <*> in stage <*> (TID <*> mesos-slave-<*>): FetchFailed(null, shuffleId=<*>, mapId=-<*>, reduceId=<*>, message=<*>"
+E465,Lost task <*> in stage <*> (TID <*> mesos-slave-<*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Container marked as failed: <*> on host: mesos-slave-<*>. Exit status: <*> Diagnostics: Exception from container-launch.
+E466,"Final app status: FAILED, exitCode: <*> (reason: Max number of executor failures (<*>) reached)"
+E467,Unregistering ApplicationMaster with FAILED (diag message: Max number of executor failures (<*>) reached)
+E468,Lost task <*> in stage <*> (TID <*>) on executor mesos-slave-<*>: java.lang.OutOfMemoryError (null) [duplicate <*>]
+E469,Error sending result <*>} to <*>; closing connection
+E470,Starting task <*> in stage <*> (TID <*>-master-<*> bytes)
+E471,Issue communicating with driver in heartbeater
+E472,Ignored failure: java.io.IOException: Connection from mesos-master-1/10.<*> closed
+E473,Uncaught exception:
+E474,"Final app status: FAILED, exitCode: <*> (reason: Uncaught exception: org.apache.spark.rpc.RpcTimeoutException: Cannot receive any reply in <*> seconds. This timeout is controlled by spark.rpc.askTimeout)"
+E475,Unregistering ApplicationMaster with FAILED (diag message: Uncaught exception: org.apache.spark.rpc.RpcTimeoutException: Cannot receive any reply in <*> seconds. This timeout is controlled by spark.rpc.askTimeout)
+E476,"error=<*>, No such file or directory"
+E477,Starting job: collect at pnmf.py:<*>
+E478,Got job <*> (collect at pnmf.py:<*>) with <*> output partitions
+E479,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at collect at pnmf.py:<*>)
+E480,ResultStage <*> (collect at pnmf.py:<*>) finished in <*> s
+E481,"Job <*> finished: collect at pnmf.py:<*>, took <*> s"
+E482,"Lost task <*> in stage <*> (TID <*> mesos-slave-<*>): java.io.IOException: Cannot run program ""/home/curi/anaconda2/bin/python"": error=<*>, No such file or directory"
+E483,"Lost task <*> in stage <*> (TID <*> mesos-master-<*>): java.io.IOException: Cannot run program ""/home/curi/anaconda2/bin/python"": error=<*>, No such file or directory"
+E484,Retrying connect to server: mesos-master-1/10.<*>. Already tried <*> time(s); maxRetries=<*>
+E485,"Attempted to get executor loss reason for executor id <*> at RPC address mesos-master-<*>, but got no response. Marking as slave lost."
+E486,Lost executor <*> on mesos-master-<*>: Slave lost
+E487,ResultStage <*> (collect at pnmf.py:<*>) failed in <*>
+E488,Interrupted while trying for connection
+E489,Reporter thread fails <*> time(s) in a row.
+E490,"java.io.InterruptedIOException: Interrupted while waiting for IO on channel java.nio.channels.SocketChannel[connection-pending remote=mesos-master-1/10.<*>]. <*> millis timeout left.; Host Details : local host is: ""mesos-slave-08/10.<*>""; destination host is: ""mesos-master-<*>"":<*>;"
+E491,Removing executor <*> with no recent heartbeats: <*> ms exceeds timeout <*> ms
+E492,Lost executor <*> on mesos-slave-<*>: Executor heartbeat timed out after <*> ms
+E493,Lost task <*> in stage <*> (TID <*> mesos-slave-<*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Executor heartbeat timed out after <*> ms
+E494,Requesting to kill executor(s) <*>
+E495,Driver requested to kill executor(s) <*>
+E496,Lost executor <*> on mesos-slave-<*>: Container <*> exited from explicit termination request.
+E497,Host added was in lost list earlier: mesos-slave-<*>
+E498,Ignoring task-finished event for <*> in stage <*> because task <*> has already completed successfully
+E499,Total size of serialized results of <*> tasks (<*> GB) is bigger than spark.driver.maxResultSize (<*> GB)
+E500,Lost task <*> in stage <*> (TID <*> mesos-<*>): <*>.lang.OutOfMemoryError: Requested array size exceeds VM limit
+E501,Lost task <*> in stage <*> (TID <*> <*>): org.apache.spark.api.python.PythonException: Traceback (most recent call last):
+E502,Container marked as failed: <*> on host: mesos-master-<*> Exit status: <*> Diagnostics: Container killed on request. Exit code is <*>
+E503,Lost executor <*> on mesos-master-<*>: Container marked as failed: <*> on host: mesos-master-<*>. Exit status: <*> Diagnostics: Container killed on request. Exit code is <*>
+E504,"Lost task <*> in stage <*> (TID <*> mesos-master-<*>): FetchFailed(null, shuffleId=<*>, mapId=-<*>, reduceId=<*>, message=<*>"
+E505,Lost executor <*> on mesos-master-<*>: Executor heartbeat timed out after <*>
+E506,Lost task <*> in stage <*> (TID <*> mesos-master-<*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Executor heartbeat timed out after <*> ms
+E507,Lost executor <*> on mesos-master-<*>: Container <*> exited from explicit termination request.
+E508,Putting block broadcast_6 failed
+E509,Lost task <*> in stage <*> (TID <*>) on executor mesos-master-<*>: org.apache.spark.api.python.PythonException (Traceback (most recent call last):
+E510,Abandoning BP-<*>:blk_1076203828_2463004
+E511,Abandoning BP-<*>:blk_1076203846_2463022
+E512,Abandoning BP-<*>:blk_1076203871_2463047
+E513,Abandoning BP-<*>:blk_1076203899_2463075
+E514,Abandoning BP-<*>:blk_1076203919_2463095
+E515,Abandoning BP-<*>:blk_1076203944_2463120
+E516,Abandoning BP-<*>:blk_1076203956_2463132
+E517,Abandoning BP-<*>:blk_1076203986_2463162
+E518,Abandoning BP-<*>:blk_1076203992_2463168
+E519,Abandoning BP-<*>:blk_1076204015_2463191
+E520,Abandoning BP-<*>:blk_1076204034_2463210
+E521,Abandoning BP-<*>:blk_1076204056_2463232
+E522,Abandoning BP-<*>:blk_1076204062_2463238
+E523,Abandoning BP-<*>:blk_1076204070_2463246
+E524,Abandoning BP-<*>:blk_1076204098_2463274
+E525,Abandoning BP-<*>:blk_1076204110_2463286
+E526,Abandoning BP-<*>:blk_1076204131_2463307
+E527,Abandoning BP-<*>:blk_1076204146_2463322
+E528,Abandoning BP-<*>:blk_1076204175_2463351
+E529,Abandoning BP-<*>:blk_1076204180_2463356
+E530,Abandoning BP-<*>:blk_1076204202_2463378
+E531,Abandoning BP-<*>:blk_1076204207_2463383
+E532,Abandoning BP-<*>:blk_1076204240_2463416
+E533,Abandoning BP-<*>:blk_1076204262_2463438
+E534,Abandoning BP-<*>:blk_1076204282_2463458
+E535,Abandoning BP-<*>:blk_1076204298_2463474
+E536,Abandoning BP-<*>:blk_1076204316_2463492
+E537,Abandoning BP-<*>:blk_1076204323_2463499
+E538,Abandoning BP-<*>:blk_1076204335_2463511
+E539,Abandoning BP-<*>:blk_1076204347_2463523
+E540,Host added was in lost list earlier: mesos-master-<*>
+E541,Error cleaning broadcast <*>
+E542,Failed to remove broadcast <*> with removeFromMaster = true - Cannot receive any reply in <*> seconds. This timeout is controlled by spark.rpc.askTimeout
+E543,Failed to get block(s) from mesos-slave-<*>
+E544,Failed to connect to driver <*> retrying ...
+E545,"Final app status: FAILED, exitCode: <*> (reason: Uncaught exception: org.apache.spark.SparkException: Failed to connect to driver!)"
+E546,'float' and <*>
+E547,'NoneType' and 'float'
+E548,'NoneType' and 'NoneType'
+E549,"Error sending message [message = UpdateBlockInfo(BlockManagerId(<*>, mesos-slave-<*>, <*>),broadcast_114_piece0,StorageLevel(false, false, false, false, <*>),<*>)] in <*> attempts"
+E550,Total size of serialized results of <*> tasks (<*> MB) is bigger than spark.driver.maxResultSize (<*> MB)
+E551,"Finished task <*> in stage <*> (TID <*>). Result is larger than maxResultSize (<*> MB > <*> MB), dropping it."
+E552,"Another thread is loading rdd_27_39, waiting for it to <*>"
+E553,Finished waiting for <*>
+E554,Error while invoking RpcHandler#receive() on RPC id <*>
+E555,Starting job: collect at pnmf_dblp.py:<*>
+E556,Got job <*> (collect at pnmf_dblp.py:<*>) with <*> output partitions
+E557,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at collect at pnmf_dblp.py:<*>)
+E558,ResultStage <*> (collect at pnmf_dblp.py:<*>) finished in <*> s
+E559,"Job <*> finished: collect at pnmf_dblp.py:<*>, took <*> s"
+E560,ShuffleMapStage <*> (reduceByKey at pnmf_dblp.py:<*>) finished in <*> s
+E561,waiting: Set(ShuffleMapStage <*> ResultStage <*>)
+E562,Starting job: count at pnmf_dblp.py:<*>
+E563,ResultStage <*> (count at pnmf_dblp.py:<*>) failed in <*>
+E564,ShuffleMapStage <*> (reduceByKey at pnmf_dblp.py:<*>) failed in <*>
+E565,Resubmitting ShuffleMapStage <*> (reduceByKey at pnmf_dblp.py:<*>) because some of its tasks had failed: <*>
+E566,"Resubmitted ShuffleMapTask(<*>, <*>), <*>"
+E567,"Job <*> failed: count at pnmf_dblp.py:<*>, took <*> s"
+E568,Failed to remove broadcast <*> with removeFromMaster = true - Connection reset by peer
+E569,Failed to fetch block <*> and will not retry (<*> retries)
+E570,Failed to send RPC <*> to mesos-slave-23/10.<*>: java.io.IOException: Broken pipe
+E571,java.io.IOException: Broken pipe
+E572,Ignored failure: java.io.IOException: Failed to send RPC <*> to mesos-slave-05/10.<*>: java.nio.channels.ClosedChannelException
+E573,Starting job: collect at pnmf_amz.py:<*>
+E574,Got job <*> (collect at pnmf_amz.py:<*>) with <*> output partitions
+E575,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at collect at pnmf_amz.py:<*>)
+E576,ResultStage <*> (collect at pnmf_amz.py:<*>) finished in <*> s
+E577,"Job <*> finished: collect at pnmf_amz.py:<*>, took <*> s"
+E578,ShuffleMapStage <*> (reduceByKey at pnmf_amz.py:<*>) finished in <*> s
+E579,Starting job: count at pnmf_amz.py:<*>
+E580,"Task <*> failed because while it was being computed, its executorexited for a reason unrelated to the task. Not counting this failure towards the maximum number of failures for the task."
+E581,ShuffleMapStage <*> (reduceByKey at pnmf_amz.py:<*>) failed in <*> s

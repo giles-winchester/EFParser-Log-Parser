@@ -1,0 +1,358 @@
+EventId,EventTemplate
+E1,restart.
+E2,<*> startup succeeded
+E3,klogd startup succeeded
+E4,klogd <*> log source = /proc/kmsg started.
+E5,Linux version <*> (bhcompile@bugs.build.redhat.com) (gcc version <*> (Red Hat Linux <*>)) <*> Sat May <*> EDT <*>
+E6,BIOS-provided physical RAM map:
+E7,BIOS-e820: <*> - <*> (usable)
+E8,BIOS-e820: <*> - <*> (reserved)
+E9,126MB LOWMEM available.
+E10,zapping low mappings.
+E11,On node <*> totalpages: <*>
+E12,"DMA zone: <*> pages, LIFO batch:<*>"
+E13,"Normal zone: <*> pages, LIFO batch:<*>"
+E14,"HighMem zone: <*> pages, LIFO batch:<*>"
+E15,DMI <*> present.
+E16,ACPI disabled because your bios is from <*> and too old
+E17,You can enable it with acpi=force
+E18,Built <*> zonelists
+E19,irqbalance startup succeeded
+E20,Kernel command line: ro root=<*> rhgb quiet
+E21,mapped 4G/4G trampoline to ffff3000.
+E22,Initializing CPU#<*>
+E23,portmap startup succeeded
+E24,"CPU <*> irqstacks, hard=<*> soft=<*>"
+E25,PID hash table entries: <*> (order <*>: <*> bytes)
+E26,Detected <*> MHz processor.
+E27,Using tsc for high-res timesource
+E28,Console: colour VGA+ 80x25
+E29,"Memory: 125312k/129720k available (1540k kernel code, 3860k reserved, 599k data, 144k init, 0k highmem)"
+E30,Calibrating delay loop... <*> BogoMIPS
+E31,Security Scaffold v1.<*> initialized
+E32,SELinux: Initializing.
+E33,SELinux: Starting in permissive mode
+E34,"There is already a security framework initialized, register_security failed."
+E35,Failure registering capabilities with the kernel
+E36,selinux_register_security: Registering secondary module capability
+E37,Capability LSM initialized
+E38,Dentry cache hash table entries: <*> (order: <*> bytes)
+E39,<*>-cache hash table entries: <*> (order: <*> bytes)
+E40,Version <*> Starting
+E41,rpc.statd startup succeeded
+E42,CPU: L1 I cache: <*> L1 D cache: <*>
+E43,CPU: L2 cache: <*>
+E44,Intel machine check architecture supported.
+E45,CPU: Intel Pentium III (Coppermine) stepping <*>
+E46,Enabling fast FPU save and restore... done.
+E47,Enabling unmasked SIMD FPU exception support... done.
+E48,Checking 'hlt' instruction... OK.
+E49,POSIX conformance testing by UNIFIX
+E50,NET: Registered protocol family <*>
+E51,PCI: PCI BIOS revision <*> entry at <*> last bus=<*>
+E52,PCI: Using configuration type <*>
+E53,ACPI: Subsystem revision <*>
+E54,ACPI: Interpreter disabled.
+E55,Linux Plug and Play Support v0.<*> (c) Adam Belay
+E56,usbcore: registered new driver <*>
+E57,ACPI: ACPI tables contain no PCI IRQ routing entries
+E58,PCI: Invalid ACPI-PCI IRQ routing table
+E59,Initializing random number generator: succeeded
+E60,PCI: Probing PCI hardware
+E61,PCI: Probing PCI hardware (bus <*>)
+E62,Transparent bridge - <*>:1e.<*>
+E63,PCI: Using IRQ router PIIX/ICH <*> at <*>
+E64,apm: BIOS version <*> Flags <*> (Driver version <*>)
+E65,audit: initializing netlink socket (disabled)
+E66,audit(<*>): initialized
+E67,"Total HugeTLB memory allocated, <*>"
+E68,Starting <*>: succeeded
+E69,VFS: Disk quotas dquot_6.<*>
+E70,Dquot-cache hash table entries: <*> (order <*> bytes)
+E71,SELinux: Registering netfilter hooks
+E72,Initializing Cryptographic API
+E73,pci_hotplug: PCI Hot Plug PCI Core version: <*>
+E74,isapnp: Scanning for PnP cards...
+E75,isapnp: No Plug & Play device found
+E76,Real Time Clock Driver v1.<*>
+E77,Linux agpgart interface v0.<*> (c) Dave <*>
+E78,agpgart: Detected an Intel i810 E Chipset.
+E79,agpgart: Maximum main memory to use for agp memory: 93M
+E80,agpgart: detected 4MB dedicated video ram.
+E81,HCI daemon ver <*> started
+E82,Setting network parameters: succeeded
+E83,agpgart: AGP aperture is 64M @ <*>
+E84,Bringing up loopback interface: succeeded
+E85,"Serial: <*> driver $Revision: <*> $ <*> ports, IRQ sharing enabled"
+E86,RAMDISK driver initialized: <*> RAM disks of 16384K size <*> blocksize
+E87,Uniform Multi-Platform E-IDE driver Revision: <*>.00alpha2
+E88,Mounting other filesystems: succeeded
+E89,ide: Assuming 33MHz system bus speed for PIO modes; override with idebus=<*>
+E90,ICH: IDE controller at PCI slot <*>
+E91,Version <*> (APM BIOS <*> Linux driver <*>.16ac)
+E92,ICH: chipset revision <*>
+E93,"ide0: BM-DMA at <*>, BIOS settings: hda:DMA, hdb:pio"
+E94,"ide1: BM-DMA at <*>, BIOS settings: hdc:DMA, hdd:pio"
+E95,Using cfq io scheduler
+E96,Home page is http://smartmontools.sourceforge.net/
+E97,<*> at <*> on irq <*>
+E98,Opened configuration file /etc/smartd.conf
+E99,Configuration file /etc/smartd.conf parsed.
+E100,"Device: /dev/hda, opened"
+E101,Charge: * * * (-<*>% unknown)
+E102,"Device: /dev/hda, found in smartd database."
+E103,hda: max request size: 128KiB
+E104,"Device: /dev/hda, is SMART capable. Adding to ""monitor"" list."
+E105,"hda: <*> sectors (<*> MB) w/1916KiB Cache, CHS=29104/16/63, UDMA(<*>)"
+E106,Monitoring <*> ATA and <*> SCSI devices
+E107,smartd has fork()ed into background mode. New PID=<*>
+E108,Uniform CD-ROM driver Revision: <*>
+E109,ide-floppy driver <*>.newide
+E110,mice: PS/2 mouse device common for all mice
+E111,serio: i8042 <*> port at <*> irq <*>
+E112,input: <*> on <*>
+E113,input: AT Translated Set <*> keyboard on <*>
+E114,"md: md driver <*> MAX_MD_DEVS=<*>, MD_SB_DISKS=<*>"
+E115,"IP: routing cache hash table of <*> buckets, <*>"
+E116,TCP: Hash tables configured (established <*> bind <*>)
+E117,Initializing IPsec netlink socket
+E118,checking if image is initramfs...it isn't (no cpio magic); looks like an initrd
+E119,Freeing initrd memory: 186k freed
+E120,md: Autodetecting RAID arrays.
+E121,md: autorun ...
+E122,RAMDISK: Compressed image found at block <*>
+E123,VFS: Mounted root (<*> filesystem).
+E124,EXT3-fs: write access will be enabled during recovery.
+E125,kjournald starting. Commit interval <*> seconds
+E126,EXT3-fs: hda2: <*> orphan inodes deleted
+E127,EXT3-fs: recovery complete.
+E128,EXT3-fs: mounted filesystem with ordered data mode.
+E129,Freeing unused kernel memory: 144k freed
+E130,SELinux: Disabled at runtime.
+E131,SELinux: Unregistering netfilter hooks
+E132,Disabled Privacy Extensions on device 022db720(lo)
+E133,IPv6 over IPv4 tunneling driver
+E134,USB Universal Host Controller Interface driver v2.<*>
+E135,PCI: Found IRQ <*> for device <*>
+E136,uhci_hcd <*>:1f.<*>: UHCI Host Controller
+E137,uhci_hcd <*>:1f.<*>: irq <*> io base 0000ff80
+E138,"uhci_hcd <*>: new USB bus registered, assigned bus number <*>"
+E139,EXT3 FS on <*> internal journal
+E140,cdrom: open failed.
+E141,Adding 262072k swap on /dev/hda3. Priority:-<*> extents:<*>
+E142,microcode: CPU0 already at revision <*> (current=<*>)
+E143,microcode: No suitable data for cpu <*>
+E144,"parport0: PC-style at <*> (<*>) [PCSPP,TRISTATE,EPP]"
+E145,parport0: irq <*> detected
+E146,SCSI subsystem initialized
+E147,inserting floppy driver for <*>
+E148,Floppy drive(s): fd0 is <*>.44M
+E149,FDC <*> is a National Semiconductor PC87306
+E150,3c59x: Donald Becker and others. www.scyld.com/network/vortex.html
+E151,ip_tables: (C) <*> Netfilter core team
+E152,process `syslogd' is using obsolete setsockopt SO_BSDCOMPAT
+E153,Bluetooth: Core ver <*>
+E154,Bluetooth: HCI device and connection manager initialized
+E155,Bluetooth: <*> socket layer initialized
+E156,Bluetooth: L2CAP ver <*>
+E157,Bluetooth: RFCOMM ver <*>
+E158,Bluetooth: RFCOMM TTY layer initialized
+E159,succeeded
+E160,No such internal service: services/stream - DISABLING
+E161,bind failed (Address already in use (errno = <*>)). service = telnet
+E162,Service telnet failed to start and is deactivated.
+E163,xinetd Version <*> started with libwrap loadavg options compiled in.
+E164,Started working: <*> available services
+E165,<*> Privoxy(<*>) Info: loading configuration file '/etc/privoxy/config':
+E166,creating device node '<*>'
+E167,*** info [<*>.c(<*>)]:
+E168,Started gpm successfully. Entered daemon mode.
+E169,imps2: Auto-detected intellimouse PS/2
+E170,session opened for user <*> by (uid=<*>)
+E171,session closed for user htt
+E172,started.
+E173,Starting background readahead:
+E174,Squid Parent: child process <*> started
+E175,starting BIND <*> -u named -t /var/named/chroot
+E176,using <*> CPU
+E177,loading configuration from '/etc/named.conf'
+E178,listening on IPv4 interface <*>
+E179,NET-SNMP version <*>
+E180,precision = <*> usec
+E181,kernel time sync status <*>
+E182,frequency initialized <*> PPM from /var/lib/ntp/drift
+E183,"configure: keyword <*> unknown, line ignored"
+E184,couldn't add command channel <*>: not found
+E185,running
+E186,"rsyncd version <*> starting, listening on port <*>"
+E187,removing device node '/udev/vcs<*>'
+E188,"synchronized to LOCAL(<*>), stratum=<*>"
+E189,kernel time sync disabled <*>
+E190,kernel time sync enabled <*>
+E191,file descriptor of service comsat has been closed
+E192,select reported EBADF but no bad file descriptors were found
+E193,session closed for user cyrus
+E194,ALERT exited abnormally with [<*>]
+E195,session closed for user news
+E196,kernel.<*> = <*>
+E197,check pass; user unknown
+E198,connection from <*> () at Sat <*>
+E199,authentication failure; logname=<*> uid=<*> euid=<*> tty=NODEVssh ruser=<*> rhost=<*> user=<*>
+E200,connection from <*> () at Sun <*>
+E201,cupsd shutdown succeeded
+E202,session closed for user test
+E203,connection from <*> (<*>) at <*>
+E204,bad username [<*>]
+E205,Couldn't authenticate user
+E206,User unknown timed out after <*> seconds at <*>
+E207,Received SNMP packet(s) from <*>
+E208,Authentication failed from <*> (<*>): Permission denied in replay cache code
+E209,Kerberos authentication failed
+E210,Authentication failed from <*> (<*>): Software caused connection abort
+E211,session opened for user root by LOGIN(uid=<*>)
+E212,session closed for user root
+E213,notify question section contains no SOA
+E214,getpeername (ftpd): Transport endpoint is not connected
+E215,warning: can't get client address: Connection reset by peer
+E216,ttloop: peer died: Invalid or incomplete multibyte or wide character
+E217,Stopping <*>: <*>
+E218,Connecting at fd <*>
+E219,bad username [ ]
+E220,"FAILED LOGIN <*> FROM (null) FOR , Authentication failure"
+E221,service(sshd) ignoring max retries; <*> > <*>
+E222,ttloop: read: Connection reset by peer
+E223,authentication failure; logname=LOGIN uid=<*> euid=<*> tty=tty2 ruser= rhost= user=root
+E224,tty2: invalid character <*> in login name
+E225,sendmail shutdown failed
+E226,<*> shutdown succeeded
+E227,shutting down for system reboot
+E228,Switching to runlevel: <*>
+E229,messagebus -TERM succeeded
+E230,terminating
+E231,Stopping Canna server: succeeded
+E232,Stopping squid:
+E233,Squid Parent: child process <*> exited with status <*>
+E234,sshd -TERM succeeded
+E235,smartd received signal <*>: Terminated
+E236,smartd is exiting (exit status <*>)
+E237,shutting down
+E238,no longer listening on <*>
+E239,exiting
+E240,Exiting
+E241,ntpd exiting on signal <*>
+E242,<*> records in
+E243,<*> records out
+E244,Caught signal <*> un-registering and exiting.
+E245,Kernel logging (proc) stopped.
+E246,Kernel log daemon terminating.
+E247,sm-client shutdown failed
+E248,session opened for user test by root(uid=<*>)
+E249,open(/dev/pts/0): No such file or directory
+E250,password changed for test
+E251,<*> more authentication failure; logname=<*> uid=<*> euid=<*> tty=NODEVssh ruser=<*> rhost=<*> user=<*>
+E252,authentication failure; logname=test uid=<*> euid=<*> tty= ruser= rhost= user=test
+E253,wall: user <*> broadcasted <*> lines (<*> chars)
+E254,Client hung up - probable port-scan
+E255,rsync: connection unexpectedly closed (<*> bytes read so far)
+E256,rsync error: error in rsync protocol data stream (code <*>) at io.c(<*>)
+E257,connect from <*>-cable.canals.ro
+E258,[smux_accept] accepted fd <*> from <*>
+E259,Unable to get command line from client!
+E260,Connection from <*> on illegal port
+E261,net.ipv4.conf.default.rp_filter = <*>
+E262,hda: dma_timer_expiry: dma status == <*>
+E263,hda: status timeout: status=<*> <*>
+E264,Out of Memory: Killed process <*> (<*>).
+E265,"httpd: page allocation failure. order:<*>, mode:<*>"
+E266,[<0212ebf3>] __alloc_pages+<*>
+E267,[<0213d341>] read_swap_cache_async+<*>
+E268,[<02135dee>] swapin_readahead+<*>
+E269,[<*>] do_swap_page+<*>
+E270,[<*>] handle_mm_fault+<*>
+E271,[<*>] do_page_fault+<*>
+E272,[<*>] do_IRQ+<*>
+E273,[<*>] schedule+<*>
+E274,[<0215242b>] dput+<*>
+E275,VM: killing process <*>
+E276,[<021303bd>] do_page_cache_readahead+<*>
+E277,[<*>] filemap_nopage+<*>
+E278,[<021361c7>] do_no_page+<*>
+E279,[<02135342>] follow_page+<*>
+E280,[<0213f1ba>] rw_vm+<*>
+E281,[<0212bd04>] find_or_create_page+<*>
+E282,[<02142ed7>] grow_dev_page+<*>
+E283,[<02143014>] __getblk_slow+<*>
+E284,[<0214328d>] __getblk+<*>
+E285,[<*>] ext3_get_inode_loc+<*> [ext3]
+E286,[<0212db65>] mempool_alloc+<*>
+E287,[<0a8e1ba6>] ext3_reserve_inode_write+<*> [ext3]
+E288,[<0a8e1c17>] ext3_mark_inode_dirty+<*> [ext3]
+E289,[<0a8b23ef>] journal_start+<*> [jbd]
+E290,[<0a8e1c7c>] ext3_dirty_inode+<*> [ext3]
+E291,[<02158800>] __mark_inode_dirty+<*>
+E292,[<0215456f>] inode_update_time+<*>
+E293,[<*>] generic_file_aio_write_nolock+<*>
+E294,[<*>] vt_console_print+<*>
+E295,[<*>] __print_symbol+<*>
+E296,[<0212d602>] generic_file_aio_write+<*>
+E297,[<0a8ddb99>] ext3_file_write+<*> [ext3]
+E298,[<02141447>] do_sync_write+<*>
+E299,[<02118726>] __call_console_drivers+<*>
+E300,[<021189cd>] printk+<*>
+E301,[<021060c2>] show_trace+<*>
+E302,[<02106159>] dump_stack+<*>
+E303,[<02129a6c>] do_acct_process+<*>
+E304,[<02129a95>] acct_process+<*>
+E305,[<02119ccc>] do_exit+<*>
+E306,[<0211c38d>] proc_dointvec+<*>
+E307,[<0211c01d>] do_proc_dointvec_conv+<*>
+E308,[<0211bdc5>] do_rw_proc+<*>
+E309,[<02142d47>] invalidate_inode_buffers+<*>
+E310,[<02115f01>] __wake_up+<*>
+E311,[<02115ed2>] __wake_up_common+<*>
+E312,[<0213f423>] put_user_size+<*>
+E313,[<021295e4>] check_free_space+<*>
+E314,[<0212c5b2>] page_cache_read+<*>
+E315,[<02115617>] recalc_task_prio+<*>
+E316,"sendmail: page allocation failure. order:<*>, mode:<*>"
+E317,[<*>] do_wp_page+<*>
+E318,[<0214201b>] __fput+<*>
+E319,[<021208bf>] sys_rt_sigaction+<*>
+E320,[<0213f3d3>] get_user_size+<*>
+E321,[<021284a0>] module_text_address+<*>
+E322,[<021529bb>] d_alloc+<*>
+E323,[<02152b72>] d_instantiate+<*>
+E324,[<0211fc74>] sys_rt_sigprocmask+<*>
+E325,[<02221a76>] input_unregister_device+<*>
+E326,printk: <*> messages suppressed.
+E327,[<02134aa0>] clear_page_tables+<*>
+E328,[<02137b89>] free_pgtables+<*>
+E329,[<02137ca8>] unmap_region+<*>
+E330,[<02137c1f>] unmap_vma_list+<*>
+E331,[<0212144c>] sys_setuid+<*>
+E332,Master rebooting...
+E333,messagebus shutdown failed
+E334,xfs shutdown failed
+E335,jserver shutdown failed
+E336,named shutdown failed
+E337,rpc.statd shutdown failed
+E338,portmap shutdown failed
+E339,ttloop: read: Connection timed out
+E340,audit: enabled (after initialization)
+E341,"security: <*> users, <*> roles, <*> types, <*> bools"
+E342,"security: <*> classes, <*> rules"
+E343,SELinux: Completing initialization.
+E344,SELinux: Setting up existing superblocks.
+E345,"SELinux: initialized (dev <*> type <*>), uses genfs_contexts"
+E346,"SELinux: initialized (dev <*> type <*>), not configured for labeling"
+E347,"SELinux: initialized (dev <*> type <*>), uses transition SIDs"
+E348,"SELinux: initialized (dev <*> type <*>), uses task SIDs"
+E349,audit(<*>): avc: denied <*> for pid=<*> exe=<*> name=<*> dev=<*> ino=<*> scontext=<*> tcontext=<*> tclass=<*>
+E350,audit(<*>): syscall=<*> exit=<*> a0=<*> a1=<*> a2=<*> a3=<*> items=<*> pid=<*> loginuid=-<*> uid=<*> gid=<*> euid=<*> suid=<*> fsuid=<*> egid=<*> sgid=<*> fsgid=<*>
+E351,audit(<*>): avc: denied <*> for pid=<*> exe=/usr/bin/rhgb name=<*> dev=<*> ino=<*> scontext=system_u:system_r:kernel_t tcontext=system_u:object_r:ramfs_t tclass=<*>
+E352,audit(<*>): item=<*> name=/<*> inode=<*> dev=<*>
+E353,audit(<*>): avc: denied <*> for pid=<*> exe=/sbin/ifconfig name=net dev= ino=-<*> scontext=system_u:system_r:kernel_t tcontext=system_u:object_r:sysctl_net_t tclass=dir
+E354,"pam_check_access failed, user does not have proper access: <*>"
+E355,"Warning! Could not relabel with system_u:object_r:devpts_t, not relabeling."
+E356,ANONYMOUS FTP LOGIN FROM <*> <*>.adsl.skynet.be (Sgpuser@home.com)
+E357,ANONYMOUS FTP LOGIN FROM <*> <*>.rev.gaoland.net (anonymous)

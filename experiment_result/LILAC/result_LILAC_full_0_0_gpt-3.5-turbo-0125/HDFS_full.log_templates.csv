@@ -1,0 +1,28 @@
+EventId,EventTemplate
+E1,Receiving block <*> src: <*> dest: <*>
+E2,BLOCK* NameSystem.allocateBlock: <*>. <*>
+E3,PacketResponder <*> for block <*> terminating
+E4,Received block <*> of size <*> from <*>
+E5,BLOCK* NameSystem.addStoredBlock: blockMap updated: <*> is added to <*> size <*>
+E6,Received block <*> src: <*> dest: <*> of size <*>
+E7,<*>:Transmitted block <*> to /<*>
+E8,"<*> Starting thread to transfer block <*> to <*>, <*>"
+E9,BLOCK* ask <*> to replicate <*> to datanode(s) <*> <*>
+E10,<*> Served block <*> to <*>
+E11,Verification succeeded for <*>
+E12,PacketResponder <*> <*> Exception <*>
+E13,writeBlock <*> received exception <*>
+E14,Deleting block <*> file <*>
+E15,Receiving empty packet for block <*>
+E16,Exception in receiveBlock for block <*> <*>: <*>
+E17,Changing block file offset of block <*> from <*> to <*> meta file offset to <*>
+E18,<*>:Exception writing block <*> to mirror <*>
+E19,<*>:Failed to transfer <*> to <*> got <*>
+E20,BLOCK* NameSystem.delete: <*> is added to invalidSet of <*>
+E21,Unexpected error trying to delete block <*>. BlockInfo not found in volumeMap.
+E22,BLOCK* NameSystem.addStoredBlock: addStoredBlock request received for <*> on <*> size <*> But it does not belong to any file.
+E23,<*>:Got exception while serving <*> to /<*>
+E24,Reopen Block <*>
+E25,BLOCK* Removing block <*> from neededReplications as it does not belong to any file.
+E26,PendingReplicationMonitor timed out block <*>
+E27,Adding an already existing block <*>

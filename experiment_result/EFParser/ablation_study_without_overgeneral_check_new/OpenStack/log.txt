@@ -1,0 +1,2484 @@
+Parsing file: ./dataset/OpenStack
+./dataset/OpenStack/OpenStack_full.log_structured.csv
+===========================================
+Line-0/207632: No match. 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail <*>" status: 200 len: 1583 time: 0.1919448
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail <*>" status: 200 len: 1583 time: 0.1833310
+Reference log 2: 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail <*>" status: 200 len: 1759 time: 0.2698650
+Reference log 3: 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail <*>" status: 200 len: 1575 time: 0.1930809
+Primary Log: 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail <*>" status: 200 len: 1583 time: 0.1919448
+Output Template:
+
+Total basic query times = 1
+Total basic tokens consumed = 829
+	============  Response  ====================
+{placeholder} "GET /v2/{placeholder}/servers/detail <*>" status: {placeholder} len: {placeholder} time: {placeholder}
+	============  Query time  ====================
+0.6966197490692139
+	Post Template: `<*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>`
+----------  start over-specific check  ----------
+susceptible original segment: /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail
+susceptible template segment: /v2/<*>/servers/detail
+path susceptible: ['/v2/<*>/servers/detail']
+	============ CorrectionModule Over-specific Prompt ====================
+[{'role': 'system', 'content': 'You are a log parsing assistant.\n'}, {'role': 'user', 'content': '# Basic Requirements:\n- I will give you a log.\n- Your task is to determine whether there are file path or url information in the log and replace the whole file path or url information in this log with {variables}.\n- Most file paths and urls typically contain multiple slashes (/), which may serve as a useful signal when identifying them.\n\nRespond ONLY with the final result in this exact format:\n\nOutput Log: <your result here>\n\n- Do not include explanations.\n- Do not repeat the task.\n- Do not include examples.\n- Do not add any other words or punctuation.\n\n[Example]\nInput Log: Received file from user Alice at path /home/alice/file.txt\nOutput Log: Received file from user Alice at path <*>\n\n--- Example Above / Task Below ---\n\n[Task]\nInput Log: 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail <*>" status: 200 len: 1583 time: 0.1919448\nOutput Log:\n'}]
+	Post Template: `<*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>`
+Total over-specific query times = 1
+Total over-specific tokens consumed = 320
+	============ CorrectionModule Over-specific Response ====================
+<*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>
+	============ CorrectionModule Over-specific Time Cost ====================
+0.7171339988708496
+	Post Template: `<*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>`
+----------  finish over-specific check  ----------
+template after check: <*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>
+queried_new_template:  <*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>
+===========================================
+===========================================
+Line-1/207632: No match. 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61 <*>" status: 200 len: 1708 time: 0.2011580
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/1b403aac-3d6e-49de-aacf-4548fb97f58d <*>" status: 200 len: 1572 time: 0.2010059
+Reference log 2: 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/aa70b8f3-122f-49f9-9d88-efcdbbd1a9d2 <*>" status: 200 len: 1716 time: 0.2332871
+Reference log 3: 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/748f18b4-88e3-4b60-822a-f2b25fac50b2 <*>" status: 200 len: 1708 time: 0.1893930
+Primary Log: 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61 <*>" status: 200 len: 1708 time: 0.2011580
+Output Template:
+
+Total basic query times = 2
+Total basic tokens consumed = 1783
+	============  Response  ====================
+{placeholder} "GET /v2/{placeholder}/servers/{placeholder} <*>" status: {placeholder} len: {placeholder} time: {placeholder}
+	============  Query time  ====================
+0.7235007286071777
+	Post Template: `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+----------  start over-specific check  ----------
+susceptible original segment: /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61
+susceptible template segment: /v2/<*>/servers/<*>
+path susceptible: ['/v2/<*>/servers/<*>']
+	============ CorrectionModule Over-specific Prompt ====================
+[{'role': 'system', 'content': 'You are a log parsing assistant.\n'}, {'role': 'user', 'content': '# Basic Requirements:\n- I will give you a log.\n- Your task is to determine whether there are file path or url information in the log and replace the whole file path or url information in this log with {variables}.\n- Most file paths and urls typically contain multiple slashes (/), which may serve as a useful signal when identifying them.\n\nRespond ONLY with the final result in this exact format:\n\nOutput Log: <your result here>\n\n- Do not include explanations.\n- Do not repeat the task.\n- Do not include examples.\n- Do not add any other words or punctuation.\n\n[Example]\nInput Log: Received file from user Alice at path /home/alice/file.txt\nOutput Log: Received file from user Alice at path <*>\n\n--- Example Above / Task Below ---\n\n[Task]\nInput Log: 10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61 <*>" status: 200 len: 1708 time: 0.2011580\nOutput Log:\n'}]
+	Post Template: `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+Total over-specific query times = 2
+Total over-specific tokens consumed = 673
+	============ CorrectionModule Over-specific Response ====================
+<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>
+	============ CorrectionModule Over-specific Time Cost ====================
+0.6797940731048584
+	Post Template: `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+----------  finish over-specific check  ----------
+template after check: <*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>
+----------- Check whether need merge -----------
+Corresponding tokens: [[], [], ['/v2/<*>/servers/<*>'], [], [], [], [], [], [], []]
+Corresponding similar tokens:[[], [], ['/v2/<*>/servers/detail'], [], [], [], [], [], [], []]
+----------- Attempting to merge -----------
+Template1: <*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>
+Template2: <*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>
+----------- Fully merge result-----------
+Result: <*> "GET <*> <*>" status: <*> len: <*> time: <*>
+	Post Template: `<*> "GET <*> <*>" status: <*> len: <*> time: <*>`
+queried_new_template:  <*> "GET <*> <*>" status: <*> len: <*> time: <*>
+===========================================
+===========================================
+Line-2/207632: No match. [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Creating image
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Creating image
+Reference log 2: [instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] Creating image
+Reference log 3: [instance: 748f18b4-88e3-4b60-822a-f2b25fac50b2] Creating image
+Primary Log: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Creating image
+Output Template:
+
+Total basic query times = 3
+Total basic tokens consumed = 2445
+	============  Response  ====================
+[instance: {placeholder}] Creating image
+	============  Query time  ====================
+0.6585168838500977
+	Post Template: `[instance: <*>] Creating image`
+	Post Template: `[instance: <*>] Creating image`
+	Post Template: `[instance: <*>] Creating image`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Creating image
+queried_new_template:  [instance: <*>] Creating image
+===========================================
+===========================================
+Line-4/207632: No match. [instance: 2b590f10-49fd-4ec9-ae41-19596c2f4b25] VM Stopped (Lifecycle Event)
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: [instance: b9000564-fe1a-409b-b8cc-1e88b294cd1d] VM Resumed (Lifecycle Event)
+Reference log 2: [instance: 719832a5-1b99-41ab-81a2-4c9bc9c84e39] VM Started (Lifecycle Event)
+Reference log 3: [instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] VM Stopped (Lifecycle Event)
+Primary Log: [instance: 2b590f10-49fd-4ec9-ae41-19596c2f4b25] VM Stopped (Lifecycle Event)
+Output Template:
+
+Total basic query times = 4
+Total basic tokens consumed = 3130
+	============  Response  ====================
+[instance: {placeholder}] VM {placeholder} (Lifecycle Event)
+	============  Query time  ====================
+0.546684741973877
+	Post Template: `[instance: <*>] VM <*> (Lifecycle Event)`
+	Post Template: `[instance: <*>] VM <*> (Lifecycle Event)`
+	Post Template: `[instance: <*>] VM <*> (Lifecycle Event)`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] VM <*> (Lifecycle Event)
+queried_new_template:  [instance: <*>] VM <*> (Lifecycle Event)
+===========================================
+===========================================
+Line-14/207632: No match. While synchronizing instance power states, found 1 instances in the database and 0 instances on the hypervisor.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: While synchronizing instance power states, found 1 instances in the database and 0 instances on the hypervisor.
+Output Template:
+
+Total basic query times = 5
+Total basic tokens consumed = 3653
+	============  Response  ====================
+While synchronizing instance power states, found {placeholder} instances in the database and {placeholder} instances on the hypervisor.
+	============  Query time  ====================
+1.168485164642334
+	Post Template: `While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor.`
+	Post Template: `While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor.`
+	Post Template: `While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor.`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor.
+queried_new_template:  While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor.
+===========================================
+===========================================
+Line-23/207632: No match. [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] During sync_power_state the instance has a pending task (spawning). Skip.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: [instance: 748f18b4-88e3-4b60-822a-f2b25fac50b2] During sync_power_state the instance has a pending task (spawning). Skip.
+Reference log 2: [instance: e15ce82b-f229-4c22-9fc3-8d30dd349cf6] During sync_power_state the instance has a pending task (spawning). Skip.
+Reference log 3: [instance: 3475e6b6-0bc7-4218-84e2-e17ba43e6e0d] During sync_power_state the instance has a pending task (spawning). Skip.
+Primary Log: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] During sync_power_state the instance has a pending task (spawning). Skip.
+Output Template:
+
+Total basic query times = 6
+Total basic tokens consumed = 4394
+	============  Response  ====================
+[instance: {placeholder}] During sync_power_state the instance has a pending task (spawning). Skip.
+	============  Query time  ====================
+0.6472880840301514
+	Post Template: `[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.`
+	Post Template: `[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.`
+	Post Template: `[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.
+queried_new_template:  [instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.
+===========================================
+===========================================
+Line-24/207632: No match. image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): checking
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): checking
+Output Template:
+
+Total basic query times = 7
+Total basic tokens consumed = 4963
+	============  Response  ====================
+image {placeholder} at ({placeholder}): checking
+	============  Query time  ====================
+0.7997620105743408
+	Post Template: `image <*> at (<*>): checking`
+	Post Template: `image <*> at (<*>): checking`
+	Post Template: `image <*> at (<*>): checking`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: image <*> at (<*>): checking
+queried_new_template:  image <*> at (<*>): checking
+===========================================
+===========================================
+Line-25/207632: No match. image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): in use: on this node 1 local, 0 on other nodes sharing this instance storage
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): in use: on this node 1 local, 0 on other nodes sharing this instance storage
+Output Template:
+
+Total basic query times = 8
+Total basic tokens consumed = 5570
+	============  Response  ====================
+image {placeholder} at ({placeholder}): in use: on this node {placeholder} local, {placeholder} on other nodes sharing this instance storage
+	============  Query time  ====================
+0.795659065246582
+	Post Template: `image <*> at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage`
+	Post Template: `image <*> at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage`
+	Post Template: `image <*> at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: image <*> at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage
+queried_new_template:  image <*> at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage
+===========================================
+===========================================
+Line-27/207632: No match. Active base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+Primary Log: Active base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+Output Template:
+
+Total basic query times = 9
+Total basic tokens consumed = 6162
+	============  Response  ====================
+Removable base files: {placeholder}
+	============  Query time  ====================
+0.6892364025115967
+	Post Template: `Removable base files: <*>`
+	Post Template: `Removable base files: <*>`
+	Post Template: `<*> base files: /<*>/_base/<*>`
+FormatCorrectionHelper log template arrange result = <*> base files: /<*>/_base/<*>
+	Post Template: `<*> base files: /<*>/_base/<*>`
+----------  start over-specific check  ----------
+susceptible original segment: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+susceptible template segment: /<*>/_base/<*>
+path susceptible: ['/<*>/_base/<*>']
+	============ CorrectionModule Over-specific Prompt ====================
+[{'role': 'system', 'content': 'You are a log parsing assistant.\n'}, {'role': 'user', 'content': '# Basic Requirements:\n- I will give you a log.\n- Your task is to determine whether there are file path or url information in the log and replace the whole file path or url information in this log with {variables}.\n- Most file paths and urls typically contain multiple slashes (/), which may serve as a useful signal when identifying them.\n\nRespond ONLY with the final result in this exact format:\n\nOutput Log: <your result here>\n\n- Do not include explanations.\n- Do not repeat the task.\n- Do not include examples.\n- Do not add any other words or punctuation.\n\n[Example]\nInput Log: Received file from user Alice at path /home/alice/file.txt\nOutput Log: Received file from user Alice at path <*>\n\n--- Example Above / Task Below ---\n\n[Task]\nInput Log: Active base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742\nOutput Log:\n'}]
+	Post Template: `Active base files: <*>`
+Total over-specific query times = 3
+Total over-specific tokens consumed = 926
+	============ CorrectionModule Over-specific Response ====================
+Active base files: <*>
+	============ CorrectionModule Over-specific Time Cost ====================
+0.6152291297912598
+curr template: <*> base files: /<*>/_base/<*>
+token wait to be replaced: /<*>/_base/<*>
+	Post Template: `<*> base files: <*>`
+----------  finish over-specific check  ----------
+template after check: <*> base files: <*>
+queried_new_template:  <*> base files: <*>
+===========================================
+===========================================
+Line-40/207632: No match. Creating event network-vif-plugged:95fcdc5e-3159-4e86-968a-13a2a06e9e89 for instance 3edec1e4-9678-4a3a-a21b-a145a4ee5e61
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Creating event network-vif-plugged:623f8dac-b4d6-4f0f-aa15-f941548beb5b for instance 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8
+Reference log 2: Creating event network-vif-plugged:16fc4e73-0337-457f-b527-b9bee94adc52 for instance 874ffb7b-49b3-4c6d-a2e9-35bf272650b1
+Reference log 3: Creating event network-vif-plugged:1d7215b5-04b2-485c-a686-f82bb61a570b for instance 748f18b4-88e3-4b60-822a-f2b25fac50b2
+Primary Log: Creating event network-vif-plugged:95fcdc5e-3159-4e86-968a-13a2a06e9e89 for instance 3edec1e4-9678-4a3a-a21b-a145a4ee5e61
+Output Template:
+
+Total basic query times = 10
+Total basic tokens consumed = 6978
+	============  Response  ====================
+Creating event network-vif-plugged:{placeholder} for instance {placeholder}
+	============  Query time  ====================
+0.5450780391693115
+	Post Template: `Creating event network-vif-plugged:<*> for instance <*>`
+	Post Template: `Creating event network-vif-plugged:<*> for instance <*>`
+	Post Template: `Creating event network-vif-plugged:<*> for instance <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Creating event network-vif-plugged:<*> for instance <*>
+queried_new_template:  Creating event network-vif-plugged:<*> for instance <*>
+===========================================
+===========================================
+Line-41/207632: No match. 10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.0929029
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: 10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 404 len: 296 time: 0.0942588
+Reference log 2: 10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.1001129
+Reference log 3: 10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.0869751
+Primary Log: 10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.0929029
+Output Template:
+
+Total basic query times = 11
+Total basic tokens consumed = 7839
+	============  Response  ====================
+{placeholder} "POST /v2/{placeholder}/os-server-external-events <*>" status: {placeholder} len: {placeholder} time: {placeholder}
+	============  Query time  ====================
+0.9246008396148682
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>" status: <*> len: <*> time: <*>`
+----------  start over-specific check  ----------
+susceptible original segment: /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events
+susceptible template segment: /v2/<*>/os-server-external-events
+path susceptible: ['/v2/<*>/os-server-external-events']
+	============ CorrectionModule Over-specific Prompt ====================
+[{'role': 'system', 'content': 'You are a log parsing assistant.\n'}, {'role': 'user', 'content': '# Basic Requirements:\n- I will give you a log.\n- Your task is to determine whether there are file path or url information in the log and replace the whole file path or url information in this log with {variables}.\n- Most file paths and urls typically contain multiple slashes (/), which may serve as a useful signal when identifying them.\n\nRespond ONLY with the final result in this exact format:\n\nOutput Log: <your result here>\n\n- Do not include explanations.\n- Do not repeat the task.\n- Do not include examples.\n- Do not add any other words or punctuation.\n\n[Example]\nInput Log: Received file from user Alice at path /home/alice/file.txt\nOutput Log: Received file from user Alice at path <*>\n\n--- Example Above / Task Below ---\n\n[Task]\nInput Log: 10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.0929029\nOutput Log:\n'}]
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>" status: <*> len: <*> time: <*>`
+Total over-specific query times = 4
+Total over-specific tokens consumed = 1256
+	============ CorrectionModule Over-specific Response ====================
+<*> "POST /v2/<*>/os-server-external-events <*>" status: <*> len: <*> time: <*>
+	============ CorrectionModule Over-specific Time Cost ====================
+0.7169408798217773
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>" status: <*> len: <*> time: <*>`
+----------  finish over-specific check  ----------
+template after check: <*> "POST /v2/<*>/os-server-external-events <*>" status: <*> len: <*> time: <*>
+----------- Check whether need merge -----------
+Corresponding tokens: [[], ['"POST', '/v2/<*>/os-server-external-events'], [], [], [], [], [], [], []]
+Corresponding similar tokens:[[], ['"GET', '<*>'], [], [], [], [], [], [], []]
+log_template1: <*> "POST /v2/<*>/os-server-external-events <*>" status: <*> len: <*> time: <*>
+log_template2: <*> "GET <*> <*>" status: <*> len: <*> time: <*>
+fail to pass check to merge
+queried_new_template:  <*> "POST /v2/<*>/os-server-external-events <*>" status: <*> len: <*> time: <*>
+===========================================
+===========================================
+Line-43/207632: No match. [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Instance spawned successfully.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: [instance: 748f18b4-88e3-4b60-822a-f2b25fac50b2] Instance spawned successfully.
+Reference log 2: [instance: 3475e6b6-0bc7-4218-84e2-e17ba43e6e0d] Instance spawned successfully.
+Reference log 3: [instance: 53a49cc8-0870-47f1-a33c-8bdb40a4a5fa] Instance spawned successfully.
+Primary Log: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Instance spawned successfully.
+Output Template:
+
+Total basic query times = 12
+Total basic tokens consumed = 8511
+	============  Response  ====================
+[instance: {placeholder}] Instance spawned successfully.
+	============  Query time  ====================
+0.5064597129821777
+	Post Template: `[instance: <*>] Instance spawned successfully.`
+	Post Template: `[instance: <*>] Instance spawned successfully.`
+	Post Template: `[instance: <*>] Instance spawned successfully.`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Instance spawned successfully.
+queried_new_template:  [instance: <*>] Instance spawned successfully.
+===========================================
+===========================================
+Line-44/207632: No match. [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 20.58 seconds to spawn the instance on the hypervisor.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 0.99 seconds to destroy the instance on the hypervisor.
+Reference log 2: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Took 1.03 seconds to destroy the instance on the hypervisor.
+Reference log 3: [instance: 20ae04a8-169b-43fc-87cc-52cdf2fa77d3] Took 19.11 seconds to spawn the instance on the hypervisor.
+Primary Log: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 20.58 seconds to spawn the instance on the hypervisor.
+Output Template:
+
+Total basic query times = 13
+Total basic tokens consumed = 9240
+	============  Response  ====================
+[instance: {placeholder}] Took {placeholder} seconds to {placeholder} the instance on the hypervisor.
+	============  Query time  ====================
+0.5544519424438477
+	Post Template: `[instance: <*>] Took <*> seconds to <*> the instance on the hypervisor.`
+	Post Template: `[instance: <*>] Took <*> seconds to <*> the instance on the hypervisor.`
+	Post Template: `[instance: <*>] Took <*> seconds to <*> the instance on the hypervisor.`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Took <*> seconds to <*> the instance on the hypervisor.
+queried_new_template:  [instance: <*>] Took <*> seconds to <*> the instance on the hypervisor.
+===========================================
+===========================================
+Line-47/207632: No match. [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 21.38 seconds to build instance.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Took 21.13 seconds to build instance.
+Reference log 2: [instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] Took 20.77 seconds to build instance.
+Reference log 3: [instance: 748f18b4-88e3-4b60-822a-f2b25fac50b2] Took 21.99 seconds to build instance.
+Primary Log: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 21.38 seconds to build instance.
+Output Template:
+
+Total basic query times = 14
+Total basic tokens consumed = 9949
+	============  Response  ====================
+[instance: {placeholder}] Took {placeholder} seconds to build instance.
+	============  Query time  ====================
+0.5399799346923828
+	Post Template: `[instance: <*>] Took <*> seconds to build instance.`
+	Post Template: `[instance: <*>] Took <*> seconds to build instance.`
+	Post Template: `[instance: <*>] Took <*> seconds to build instance.`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Took <*> seconds to build instance.
+queried_new_template:  [instance: <*>] Took <*> seconds to build instance.
+===========================================
+===========================================
+Line-56/207632: No match. 10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61 <*>" status: 204 len: 203 time: 0.2484462
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: 10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/53a49cc8-0870-47f1-a33c-8bdb40a4a5fa <*>" status: 204 len: 203 time: 0.2585230
+Reference log 2: 10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/ff591e5e-e6f2-4a41-84c4-99d889344f20 <*>" status: 204 len: 203 time: 0.2588811
+Reference log 3: 10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/5f70629e-2759-4e41-b89d-25a1f4d16399 <*>" status: 204 len: 203 time: 0.2762840
+Primary Log: 10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61 <*>" status: 204 len: 203 time: 0.2484462
+Output Template:
+
+Total basic query times = 15
+Total basic tokens consumed = 10907
+	============  Response  ====================
+{placeholder} "DELETE /v2/{placeholder}/servers/{placeholder} <*>" status: {placeholder} len: {placeholder} time: {placeholder}
+	============  Query time  ====================
+0.9478578567504883
+	Post Template: `<*> "DELETE /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "DELETE /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "DELETE /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+----------  start over-specific check  ----------
+susceptible original segment: /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61
+susceptible template segment: /v2/<*>/servers/<*>
+path susceptible: ['/v2/<*>/servers/<*>']
+	============ CorrectionModule Over-specific Prompt ====================
+[{'role': 'system', 'content': 'You are a log parsing assistant.\n'}, {'role': 'user', 'content': '# Basic Requirements:\n- I will give you a log.\n- Your task is to determine whether there are file path or url information in the log and replace the whole file path or url information in this log with {variables}.\n- Most file paths and urls typically contain multiple slashes (/), which may serve as a useful signal when identifying them.\n\nRespond ONLY with the final result in this exact format:\n\nOutput Log: <your result here>\n\n- Do not include explanations.\n- Do not repeat the task.\n- Do not include examples.\n- Do not add any other words or punctuation.\n\n[Example]\nInput Log: Received file from user Alice at path /home/alice/file.txt\nOutput Log: Received file from user Alice at path <*>\n\n--- Example Above / Task Below ---\n\n[Task]\nInput Log: 10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61 <*>" status: 204 len: 203 time: 0.2484462\nOutput Log:\n'}]
+	Post Template: `<*> "DELETE /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+Total over-specific query times = 5
+Total over-specific tokens consumed = 1607
+	============ CorrectionModule Over-specific Response ====================
+<*> "DELETE /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>
+	============ CorrectionModule Over-specific Time Cost ====================
+0.7171761989593506
+	Post Template: `<*> "DELETE /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+----------  finish over-specific check  ----------
+template after check: <*> "DELETE /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>
+----------- Check whether need merge -----------
+Corresponding tokens: [[], ['"DELETE', '/v2/<*>/servers/<*>'], [], [], [], [], [], [], []]
+Corresponding similar tokens:[[], ['"POST', '/v2/<*>/os-server-external-events'], [], [], [], [], [], [], []]
+----------- Attempting to merge -----------
+Template1: <*> "DELETE /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>
+Template2: <*> "POST /v2/<*>/os-server-external-events <*>" status: <*> len: <*> time: <*>
+----------- Partly merge result-----------
+Result1: <*> "DELETE <*> <*>" status: <*> len: <*> time: <*>
+Result2: <*> "POST <*> <*>" status: <*> len: <*> time: <*>
+	Post Template: `<*> "POST <*> <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "DELETE <*> <*>" status: <*> len: <*> time: <*>`
+queried_new_template:  <*> "DELETE <*> <*>" status: <*> len: <*> time: <*>
+===========================================
+===========================================
+Line-58/207632: No match. [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Terminating instance
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: [instance: 719832a5-1b99-41ab-81a2-4c9bc9c84e39] Terminating instance
+Reference log 2: [instance: 8713c735-099f-4b1b-b399-5ccc25faf8dc] Terminating instance
+Reference log 3: [instance: f8540ef4-ff09-422b-bc9b-c14678a98ff7] Terminating instance
+Primary Log: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Terminating instance
+Output Template:
+
+Total basic query times = 16
+Total basic tokens consumed = 11570
+	============  Response  ====================
+[instance: {placeholder}] Terminating instance
+	============  Query time  ====================
+0.6299970149993896
+	Post Template: `[instance: <*>] Terminating instance`
+	Post Template: `[instance: <*>] Terminating instance`
+	Post Template: `[instance: <*>] Terminating instance`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Terminating instance
+queried_new_template:  [instance: <*>] Terminating instance
+===========================================
+===========================================
+Line-61/207632: No match. [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Instance destroyed successfully.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Instance spawned successfully.
+Reference log 2: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Instance destroyed successfully.
+Reference log 3: [instance: 20ae04a8-169b-43fc-87cc-52cdf2fa77d3] Instance destroyed successfully.
+Primary Log: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Instance destroyed successfully.
+Output Template:
+
+Total basic query times = 17
+Total basic tokens consumed = 12239
+	============  Response  ====================
+[instance: {placeholder}] Instance {placeholder} successfully.
+	============  Query time  ====================
+0.7094700336456299
+	Post Template: `[instance: <*>] Instance <*> successfully.`
+	Post Template: `[instance: <*>] Instance <*> successfully.`
+	Post Template: `[instance: <*>] Instance <*> successfully.`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Instance <*> successfully.
+----------- Check whether need merge -----------
+Corresponding tokens: [[], [], [], ['<*>'], []]
+Corresponding similar tokens:[[], [], [], ['spawned'], []]
+log_template1: [instance: <*>] Instance <*> successfully.
+log_template2: [instance: <*>] Instance spawned successfully.
+fail to pass check to merge
+queried_new_template:  [instance: <*>] Instance <*> successfully.
+===========================================
+===========================================
+Line-63/207632: No match. [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Deleting instance files /var/lib/nova/instances/3edec1e4-9678-4a3a-a21b-a145a4ee5e61_del
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Deleting instance files /var/lib/nova/instances/3edec1e4-9678-4a3a-a21b-a145a4ee5e61_del
+Output Template:
+
+Total basic query times = 18
+Total basic tokens consumed = 12810
+	============  Response  ====================
+[instance: <*>] Deleting instance files <*>
+	============  Query time  ====================
+0.845250129699707
+	Post Template: `[instance: <*>] Deleting instance files <*>`
+	Post Template: `[instance: <*>] Deleting instance files <*>`
+	Post Template: `[instance: <*>] Deleting instance files <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Deleting instance files <*>
+queried_new_template:  [instance: <*>] Deleting instance files <*>
+===========================================
+===========================================
+Line-64/207632: No match. [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Deletion of /var/lib/nova/instances/3edec1e4-9678-4a3a-a21b-a145a4ee5e61_del complete
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Deletion of /var/lib/nova/instances/3edec1e4-9678-4a3a-a21b-a145a4ee5e61_del complete
+Output Template:
+
+Total basic query times = 19
+Total basic tokens consumed = 13381
+	============  Response  ====================
+[instance: <*>] Deletion of <*> complete
+	============  Query time  ====================
+0.678607702255249
+	Post Template: `[instance: <*>] Deletion of <*> complete`
+	Post Template: `[instance: <*>] Deletion of <*> complete`
+	Post Template: `[instance: <*>] Deletion of <*> complete`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Deletion of <*> complete
+queried_new_template:  [instance: <*>] Deletion of <*> complete
+===========================================
+===========================================
+Line-69/207632: No match. [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 0.47 seconds to deallocate network for instance.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: [instance: 1d53a142-ce58-4cb2-be87-8d46966e5f99] Took 0.57 seconds to deallocate network for instance.
+Reference log 2: [instance: e5850bd7-ebd5-40b5-b2da-abf6efd934e6] Took 0.54 seconds to deallocate network for instance.
+Reference log 3: [instance: e83f52e6-747c-4d27-b8f1-c62c8e6eff02] Took 0.52 seconds to deallocate network for instance.
+Primary Log: [instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 0.47 seconds to deallocate network for instance.
+Output Template:
+
+Total basic query times = 20
+Total basic tokens consumed = 14096
+	============  Response  ====================
+[instance: {placeholder}] Took {placeholder} seconds to deallocate network for instance.
+	============  Query time  ====================
+0.7537002563476562
+	Post Template: `[instance: <*>] Took <*> seconds to deallocate network for instance.`
+	Post Template: `[instance: <*>] Took <*> seconds to deallocate network for instance.`
+	Post Template: `[instance: <*>] Took <*> seconds to deallocate network for instance.`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Took <*> seconds to deallocate network for instance.
+queried_new_template:  [instance: <*>] Took <*> seconds to deallocate network for instance.
+===========================================
+===========================================
+Line-72/207632: No match. HTTP exception thrown: No instances found for any event
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: HTTP exception thrown: No instances found for any event
+Output Template:
+
+Total basic query times = 21
+Total basic tokens consumed = 14588
+	============  Response  ====================
+HTTP exception thrown: {placeholder}
+	============  Query time  ====================
+0.6571180820465088
+	Post Template: `HTTP exception thrown: <*>`
+	Post Template: `HTTP exception thrown: <*>`
+	Post Template: `HTTP exception thrown: <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: HTTP exception thrown: <*>
+queried_new_template:  HTTP exception thrown: <*>
+===========================================
+===========================================
+Line-74/207632: No match. Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+Output Template:
+
+Total basic query times = 22
+Total basic tokens consumed = 15122
+	============  Response  ====================
+Unknown base file: {placeholder}
+	============  Query time  ====================
+0.7480559349060059
+	Post Template: `Unknown base file: <*>`
+	Post Template: `Unknown base file: <*>`
+	Post Template: `Unknown base file: <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Unknown base file: <*>
+queried_new_template:  Unknown base file: <*>
+===========================================
+===========================================
+Line-76/207632: No match. Removing base or swap file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Removing base or swap file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+Output Template:
+
+Total basic query times = 23
+Total basic tokens consumed = 15660
+	============  Response  ====================
+Removing base or swap file: {placeholder}
+	============  Query time  ====================
+0.7183201313018799
+	Post Template: `Removing base or swap file: <*>`
+	Post Template: `Removing base or swap file: <*>`
+	Post Template: `Removing base or swap file: <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Removing base or swap file: <*>
+queried_new_template:  Removing base or swap file: <*>
+===========================================
+===========================================
+Line-79/207632: No match. [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: [instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU
+Reference log 2: [instance: 748f18b4-88e3-4b60-822a-f2b25fac50b2] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU
+Reference log 3: [instance: 20ae04a8-169b-43fc-87cc-52cdf2fa77d3] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU
+Primary Log: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU
+Output Template:
+
+Total basic query times = 24
+Total basic tokens consumed = 16423
+	============  Response  ====================
+[instance: {placeholder}] Attempting claim: memory {placeholder} MB, disk {placeholder} GB, vcpus {placeholder} CPU
+	============  Query time  ====================
+0.5901319980621338
+	Post Template: `[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU`
+	Post Template: `[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU`
+	Post Template: `[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU
+queried_new_template:  [instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU
+===========================================
+===========================================
+Line-80/207632: No match. [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total memory: 64172 MB, used: 512.00 MB
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: [instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] Total memory: 64172 MB, used: 512.00 MB
+Reference log 2: [instance: 748f18b4-88e3-4b60-822a-f2b25fac50b2] Total memory: 64172 MB, used: 512.00 MB
+Reference log 3: [instance: 20ae04a8-169b-43fc-87cc-52cdf2fa77d3] Total memory: 64172 MB, used: 512.00 MB
+Primary Log: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total memory: 64172 MB, used: 512.00 MB
+Output Template:
+
+Total basic query times = 25
+Total basic tokens consumed = 17173
+	============  Response  ====================
+[instance: <*>] Total memory: 64172 MB, used: {placeholder} MB
+	============  Query time  ====================
+0.5543482303619385
+	Post Template: `[instance: <*>] Total memory: <*> MB, used: <*> MB`
+	Post Template: `[instance: <*>] Total memory: <*> MB, used: <*> MB`
+	Post Template: `[instance: <*>] Total memory: <*> MB, used: <*> MB`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Total memory: <*> MB, used: <*> MB
+queried_new_template:  [instance: <*>] Total memory: <*> MB, used: <*> MB
+===========================================
+===========================================
+Line-81/207632: No match. [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] memory limit: 96258.00 MB, free: 95746.00 MB
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] memory limit: 96258.00 MB, free: 95746.00 MB
+Output Template:
+
+Total basic query times = 26
+Total basic tokens consumed = 17731
+	============  Response  ====================
+[instance: <*>] memory limit: {placeholder} MB, free: {placeholder} MB
+	============  Query time  ====================
+0.9137740135192871
+	Post Template: `[instance: <*>] memory limit: <*> MB, free: <*> MB`
+	Post Template: `[instance: <*>] memory limit: <*> MB, free: <*> MB`
+	Post Template: `[instance: <*>] memory limit: <*> MB, free: <*> MB`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] memory limit: <*> MB, free: <*> MB
+queried_new_template:  [instance: <*>] memory limit: <*> MB, free: <*> MB
+===========================================
+===========================================
+Line-82/207632: No match. [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total disk: 15 GB, used: 0.00 GB
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total disk: 15 GB, used: 0.00 GB
+Output Template:
+
+Total basic query times = 27
+Total basic tokens consumed = 18279
+	============  Response  ====================
+[instance: <*>] Total disk: {placeholder} GB, used: {placeholder} GB
+	============  Query time  ====================
+0.7649738788604736
+	Post Template: `[instance: <*>] Total disk: <*> GB, used: <*> GB`
+	Post Template: `[instance: <*>] Total disk: <*> GB, used: <*> GB`
+	Post Template: `[instance: <*>] Total disk: <*> GB, used: <*> GB`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Total disk: <*> GB, used: <*> GB
+queried_new_template:  [instance: <*>] Total disk: <*> GB, used: <*> GB
+===========================================
+===========================================
+Line-83/207632: No match. [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] disk limit not specified, defaulting to unlimited
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] disk limit not specified, defaulting to unlimited
+Output Template:
+
+Total basic query times = 28
+Total basic tokens consumed = 18815
+	============  Response  ====================
+[instance: {placeholder}] disk limit not specified, defaulting to unlimited
+	============  Query time  ====================
+0.9337308406829834
+	Post Template: `[instance: <*>] disk limit not specified, defaulting to unlimited`
+	Post Template: `[instance: <*>] disk limit not specified, defaulting to unlimited`
+	Post Template: `[instance: <*>] disk limit not specified, defaulting to unlimited`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] disk limit not specified, defaulting to unlimited
+queried_new_template:  [instance: <*>] disk limit not specified, defaulting to unlimited
+===========================================
+===========================================
+Line-84/207632: No match. [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total vcpu: 16 VCPU, used: 0.00 VCPU
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total vcpu: 16 VCPU, used: 0.00 VCPU
+Output Template:
+
+Total basic query times = 29
+Total basic tokens consumed = 19369
+	============  Response  ====================
+[instance: <*>] Total vcpu: {placeholder} VCPU, used: {placeholder} VCPU
+	============  Query time  ====================
+0.5389790534973145
+	Post Template: `[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU`
+	Post Template: `[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU`
+	Post Template: `[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU
+queried_new_template:  [instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU
+===========================================
+===========================================
+Line-85/207632: No match. [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] vcpu limit not specified, defaulting to unlimited
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] vcpu limit not specified, defaulting to unlimited
+Output Template:
+
+Total basic query times = 30
+Total basic tokens consumed = 19907
+	============  Response  ====================
+[instance: {placeholder}] vcpu limit not specified, defaulting to unlimited
+	============  Query time  ====================
+1.1527140140533447
+	Post Template: `[instance: <*>] vcpu limit not specified, defaulting to unlimited`
+	Post Template: `[instance: <*>] vcpu limit not specified, defaulting to unlimited`
+	Post Template: `[instance: <*>] vcpu limit not specified, defaulting to unlimited`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] vcpu limit not specified, defaulting to unlimited
+----------- Check whether need merge -----------
+Corresponding tokens: [[], [], ['vcpu'], [], [], [], [], [], []]
+Corresponding similar tokens:[[], [], ['disk'], [], [], [], [], [], []]
+log_template1: [instance: <*>] vcpu limit not specified, defaulting to unlimited
+log_template2: [instance: <*>] disk limit not specified, defaulting to unlimited
+fail to pass check to merge
+queried_new_template:  [instance: <*>] vcpu limit not specified, defaulting to unlimited
+===========================================
+===========================================
+Line-86/207632: No match. [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Claim successful
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: [instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Claim successful
+Output Template:
+
+Total basic query times = 31
+Total basic tokens consumed = 20429
+	============  Response  ====================
+[instance: {placeholder}] Claim successful
+	============  Query time  ====================
+0.6271560192108154
+	Post Template: `[instance: <*>] Claim successful`
+	Post Template: `[instance: <*>] Claim successful`
+	Post Template: `[instance: <*>] Claim successful`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: [instance: <*>] Claim successful
+queried_new_template:  [instance: <*>] Claim successful
+===========================================
+===========================================
+Line-97/207632: No match. Auditing locally available compute resources for node cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Auditing locally available compute resources for node cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us
+Output Template:
+
+Total basic query times = 32
+Total basic tokens consumed = 20940
+	============  Response  ====================
+Auditing locally available compute resources for node <*>
+	============  Query time  ====================
+1.031846046447754
+	Post Template: `Auditing locally available compute resources for node <*>`
+	Post Template: `Auditing locally available compute resources for node <*>`
+	Post Template: `Auditing locally available compute resources for node <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Auditing locally available compute resources for node <*>
+queried_new_template:  Auditing locally available compute resources for node <*>
+===========================================
+===========================================
+Line-98/207632: No match. Total usable vcpus: 16, total allocated vcpus: 1
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Total usable vcpus: 16, total allocated vcpus: 0
+Primary Log: Total usable vcpus: 16, total allocated vcpus: 1
+Output Template:
+
+Total basic query times = 33
+Total basic tokens consumed = 21469
+	============  Response  ====================
+Total usable vcpus: {placeholder}, total allocated vcpus: {placeholder}
+	============  Query time  ====================
+0.5339550971984863
+	Post Template: `Total usable vcpus: <*> total allocated vcpus: <*>`
+	Post Template: `Total usable vcpus: <*> total allocated vcpus: <*>`
+	Post Template: `Total usable vcpus: <*> total allocated vcpus: <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Total usable vcpus: <*> total allocated vcpus: <*>
+queried_new_template:  Total usable vcpus: <*> total allocated vcpus: <*>
+===========================================
+===========================================
+Line-99/207632: No match. Final resource view: name=cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=64172MB used_ram=2560MB phys_disk=15GB used_disk=20GB total_vcpus=16 used_vcpus=1 pci_stats=[]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Final resource view: name=cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=64172MB used_ram=512MB phys_disk=15GB used_disk=0GB total_vcpus=16 used_vcpus=0 pci_stats=[]
+Primary Log: Final resource view: name=cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=64172MB used_ram=2560MB phys_disk=15GB used_disk=20GB total_vcpus=16 used_vcpus=1 pci_stats=[]
+Output Template:
+
+Total basic query times = 34
+Total basic tokens consumed = 22153
+	============  Response  ====================
+Final resource view: name=<*> phys_ram={placeholder}MB used_ram={placeholder}MB phys_disk={placeholder}GB used_disk={placeholder}GB total_vcpus={placeholder} used_vcpus={placeholder} pci_stats=[]
+	============  Query time  ====================
+1.1467483043670654
+	Post Template: `Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[]`
+	Post Template: `Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[]`
+	Post Template: `Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[<*>]`
+----------  start over-specific check  ----------
+susceptible original segment: [
+susceptible template segment: [
+need assignment susceptible: ['[']
+	============ CorrectionModule Over-specific Prompt ====================
+[{'role': 'system', 'content': 'You are a log parsing assistant.\n'}, {'role': 'user', 'content': '# Basic Requirements:\n- I will give you a log.\n- Focus on the object after the = sign and determine whether it is a variable.\n- If it is a variable, replace the entire object with {variables}.\n- ⚠️ When encountering consecutive assignments (key1=val1 key2=val2 ...), you must replace **all objects after =** with {variables} to ensure structural consistency and coherence of the template.# Positive Examples\nInput:  user=alice id=123 status=ok\nOutput: user={variables} id={variables} status={variables}\n\nRespond ONLY with the final result in this exact format:\n\nOutput Log: <your result here>\n\n- Do not include explanations.\n- Do not repeat the task.\n- Do not include examples.\n- Do not add any other words or punctuation.\n\n[Example]\nInput Log: Received file from user Alice at path /home/alice/file.txt\nOutput Log: Received file from user Alice at path <*>\n\n--- Example Above / Task Below ---\n\n[Task]\nInput Log: Final resource view: name=cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=64172MB used_ram=2560MB phys_disk=15GB used_disk=20GB total_vcpus=16 used_vcpus=1 pci_stats=[]\nOutput Log:\n'}]
+	Post Template: `Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[]`
+Total over-specific query times = 6
+Total over-specific tokens consumed = 1979
+	============ CorrectionModule Over-specific Response ====================
+Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[]
+	============ CorrectionModule Over-specific Time Cost ====================
+0.977851152420044
+	Post Template: `Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[<*>]`
+----------  finish over-specific check  ----------
+template after check: Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[<*>]
+queried_new_template:  Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[<*>]
+===========================================
+===========================================
+Line-100/207632: No match. Compute_service record updated for cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us:cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Compute_service record updated for cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us:cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us
+Output Template:
+
+Total basic query times = 35
+Total basic tokens consumed = 22686
+	============  Response  ====================
+Compute_service record updated for {placeholder}:{placeholder}
+	============  Query time  ====================
+0.5233469009399414
+	Post Template: `Compute_service record updated for <*>`
+	Post Template: `Compute_service record updated for <*>`
+	Post Template: `Compute_service record updated for <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Compute_service record updated for <*>
+queried_new_template:  Compute_service record updated for <*>
+===========================================
+===========================================
+Line-228/207632: No match. Successfully synced instances from host 'cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us'.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Successfully synced instances from host 'cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us'.
+Output Template:
+
+Total basic query times = 36
+Total basic tokens consumed = 23196
+	============  Response  ====================
+Successfully synced instances from host '{placeholder}'.
+	============  Query time  ====================
+0.8773739337921143
+	Post Template: `Successfully synced instances from host '<*>'.`
+	Post Template: `Successfully synced instances from host '<*>'.`
+	Post Template: `Successfully synced instances from host '<*>'.`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Successfully synced instances from host '<*>'.
+queried_new_template:  Successfully synced instances from host '<*>'.
+===========================================
+===========================================
+Line-484/207632: No match. The instance sync for host 'cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us' did not match. Re-created its InstanceList.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: The instance sync for host 'cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us' did not match. Re-created its InstanceList.
+Output Template:
+
+Total basic query times = 37
+Total basic tokens consumed = 23728
+	============  Response  ====================
+The instance sync for host '{placeholder}' did not match. Re-created its InstanceList.
+	============  Query time  ====================
+0.6094610691070557
+	Post Template: `The instance sync for host <*> did not match. Re-created its InstanceList.`
+	Post Template: `The instance sync for host <*> did not match. Re-created its InstanceList.`
+	Post Template: `The instance sync for host <*> did not match. Re-created its InstanceList.`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: The instance sync for host <*> did not match. Re-created its InstanceList.
+queried_new_template:  The instance sync for host <*> did not match. Re-created its InstanceList.
+===========================================
+===========================================
+Line-905/207632: No match. Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+Output Template:
+
+Total basic query times = 38
+Total basic tokens consumed = 24272
+	============  Response  ====================
+Base or swap file too young to remove: {placeholder}
+	============  Query time  ====================
+0.9199397563934326
+	Post Template: `Base or swap file too young to remove: <*>`
+	Post Template: `Base or swap file too young to remove: <*>`
+	Post Template: `Base or swap file too young to remove: <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Base or swap file too young to remove: <*>
+queried_new_template:  Base or swap file too young to remove: <*>
+===========================================
+===========================================
+Line-1578/207632: No match. couldn't obtain the vcpu count from domain id: b93203d4-c79b-41fe-8090-5f2b89b0d081, exception: Requested operation is not valid: cpu affinity is not supported
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: couldn't obtain the vcpu count from domain id: 98e9712a-cd1a-4619-9590-2be57eb33299, exception: Requested operation is not valid: cpu affinity is not supported
+Reference log 2: couldn't obtain the vcpu count from domain id: cc2b4649-9cf0-4dfc-a2f6-26bb55fd0e93, exception: Requested operation is not valid: cpu affinity is not supported
+Reference log 3: couldn't obtain the vcpu count from domain id: db72e531-cdb1-41ce-9e08-4562662d0ed1, exception: Requested operation is not valid: cpu affinity is not supported
+Primary Log: couldn't obtain the vcpu count from domain id: b93203d4-c79b-41fe-8090-5f2b89b0d081, exception: Requested operation is not valid: cpu affinity is not supported
+Output Template:
+
+Total basic query times = 39
+Total basic tokens consumed = 25028
+	============  Response  ====================
+couldn't obtain the vcpu count from domain id: {placeholder}, exception: Requested operation is not valid: cpu affinity is not supported
+	============  Query time  ====================
+0.6082797050476074
+	Post Template: `couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported`
+	Post Template: `couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported`
+	Post Template: `couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported
+queried_new_template:  couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported
+===========================================
+===========================================
+Line-2814/207632: No match. Running instance usage audit for host cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us from 2017-05-15 01:00:00 to 2017-05-15 02:00:00. 88 instances.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Running instance usage audit for host cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us from 2017-05-15 02:00:00 to 2017-05-15 03:00:00. 87 instances.
+Reference log 2: Running instance usage audit for host cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us from 2017-05-17 11:00:00 to 2017-05-17 12:00:00. 86 instances.
+Reference log 3: Running instance usage audit for host cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us from 2017-05-16 21:00:00 to 2017-05-16 22:00:00. 66 instances.
+Primary Log: Running instance usage audit for host cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us from 2017-05-15 01:00:00 to 2017-05-15 02:00:00. 88 instances.
+Output Template:
+
+Total basic query times = 40
+Total basic tokens consumed = 25838
+	============  Response  ====================
+Running instance usage audit for host <*> from {placeholder} to {placeholder}. {placeholder} instances.
+	============  Query time  ====================
+0.8737881183624268
+	Post Template: `Running instance usage audit for host <*> from <*> to <*> instances.`
+	Post Template: `Running instance usage audit for host <*> from <*> to <*> instances.`
+	Post Template: `Running instance usage audit for host <*> from <*> to <*> instances.`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Running instance usage audit for host <*> from <*> to <*> instances.
+queried_new_template:  Running instance usage audit for host <*> from <*> to <*> instances.
+===========================================
+===========================================
+Line-45611/207632: No match. Error during ComputeManager._run_image_cache_manager_pass
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Error during ComputeManager._run_image_cache_manager_pass
+Output Template:
+
+Total basic query times = 41
+Total basic tokens consumed = 26341
+	============  Response  ====================
+Error during ComputeManager._run_image_cache_manager_pass
+	============  Query time  ====================
+0.6058411598205566
+	Post Template: `Error during ComputeManager._run_image_cache_manager_pass`
+	Post Template: `Error during ComputeManager._run_image_cache_manager_pass`
+	Post Template: `Error during ComputeManager._run_image_cache_manager_pass`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Error during ComputeManager._run_image_cache_manager_pass
+queried_new_template:  Error during ComputeManager._run_image_cache_manager_pass
+===========================================
+===========================================
+Line-70717/207632: No match. Bad response code while validating token: 503
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Bad response code while validating token: 503
+Output Template:
+
+Total basic query times = 42
+Total basic tokens consumed = 26837
+	============  Response  ====================
+Bad response code while validating token: {placeholder}
+	============  Query time  ====================
+0.6814589500427246
+	Post Template: `Bad response code while validating token: <*>`
+	Post Template: `Bad response code while validating token: <*>`
+	Post Template: `Bad response code while validating token: <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Bad response code while validating token: <*>
+queried_new_template:  Bad response code while validating token: <*>
+===========================================
+===========================================
+Line-70718/207632: No match. Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+Output Template:
+
+Total basic query times = 43
+Total basic tokens consumed = 27356
+	============  Response  ====================
+Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+	============  Query time  ====================
+0.8928849697113037
+	Post Template: `Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML <*>.0//EN">`
+	Post Template: `Identity response: <*>.0//EN">`
+	Post Template: `Identity response: <*>.0//EN">`
+----------  start over-specific check  ----------
+susceptible original segment: 2.0//EN
+susceptible template segment: <*>.0//EN
+path susceptible: ['<*>.0//EN']
+	============ CorrectionModule Over-specific Prompt ====================
+[{'role': 'system', 'content': 'You are a log parsing assistant.\n'}, {'role': 'user', 'content': '# Basic Requirements:\n- I will give you a log.\n- Your task is to determine whether there are file path or url information in the log and replace the whole file path or url information in this log with {variables}.\n- Most file paths and urls typically contain multiple slashes (/), which may serve as a useful signal when identifying them.\n\nRespond ONLY with the final result in this exact format:\n\nOutput Log: <your result here>\n\n- Do not include explanations.\n- Do not repeat the task.\n- Do not include examples.\n- Do not add any other words or punctuation.\n\n[Example]\nInput Log: Received file from user Alice at path /home/alice/file.txt\nOutput Log: Received file from user Alice at path <*>\n\n--- Example Above / Task Below ---\n\n[Task]\nInput Log: Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\nOutput Log:\n'}]
+	Post Template: `Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML <*>.0//EN">`
+Total over-specific query times = 7
+Total over-specific tokens consumed = 2217
+	============ CorrectionModule Over-specific Response ====================
+Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML <*>.0//EN">
+	============ CorrectionModule Over-specific Time Cost ====================
+0.6751728057861328
+	Post Template: `Identity response: <*>.0//EN">`
+----------  finish over-specific check  ----------
+template after check: Identity response: <*>
+queried_new_template:  Identity response: <*>
+===========================================
+===========================================
+Line-70719/207632: No match. Unable to validate token: Failed to fetch token data from identity server
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Unable to validate token: Failed to fetch token data from identity server
+Output Template:
+
+Total basic query times = 44
+Total basic tokens consumed = 27858
+	============  Response  ====================
+Unable to validate token: Failed to fetch token data from {placeholder}
+	============  Query time  ====================
+0.6682579517364502
+	Post Template: `Unable to validate token: Failed to fetch token data from <*>`
+	Post Template: `Unable to validate token: Failed to fetch token data from <*>`
+	Post Template: `Unable to validate token: Failed to fetch token data from <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Unable to validate token: Failed to fetch token data from <*>
+queried_new_template:  Unable to validate token: Failed to fetch token data from <*>
+===========================================
+start writing log structured csv.
+end writing log structured csv.
+Parsing done. [Time taken: 0:01:01.743709]
+Final total query times = 51
+Final total tokens consumed = 30075
+
+=== Evaluation on OpenStack ===
+Evaluate parsing result: ./result/gemini-1.5-flash-8b/OpenStack/OpenStack_full.log_structured.csv
+Start compute grouping accuracy
+Grouping_Accuracy (GA): 0.8577, FGA: 0.8791,
+Grouping Accuracy calculation done. [Time taken: 0.270]
+Parsing_Accuracy (PA): 0.8194
+Parsing Accuracy calculation done. [Time taken: 0.013]
+1-num-15094, {'Removable base files: <*>', 'Active base files: <*>'} | {'<*> base files: <*>'}
+2-num-2065, {'Creating event <*> for instance <*>'} | {'Creating event network-vif-plugged:<*> for instance <*>'}
+3-num-8, {'Error during <*>'} | {'Error during ComputeManager._run_image_cache_manager_pass'}
+4-num-1739, {'Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=<*>'} | {'Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[<*>]'}
+5-num-2064, {'HTTP exception thrown: No instances found for any event'} | {'HTTP exception thrown: <*>'}
+6-num-2, {'Unable to validate token: Failed to fetch token data from identity server'} | {'Unable to validate token: Failed to fetch token data from <*>'}
+7-num-2064, {'[instance: <*>] Instance destroyed successfully.'} | {'[instance: <*>] Instance <*> successfully.'}
+8-num-4130, {'[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.', '[instance: <*>] Took <*> seconds to spawn the instance on the hypervisor.'} | {'[instance: <*>] Took <*> seconds to <*> the instance on the hypervisor.'}
+9-num-10331, {'[instance: <*>] VM Paused (Lifecycle Event)', '[instance: <*>] VM Resumed (Lifecycle Event)', '[instance: <*>] VM Started (Lifecycle Event)', '[instance: <*>] VM Stopped (Lifecycle Event)'} | {'[instance: <*>] VM <*> (Lifecycle Event)'}
+PTA: 0.7907, RTA: 0.7083 FTA: 0.7473
+Identify : 43, Groundtruth : 48
+Template-level accuracy calculation done. [Time taken: 0.064]

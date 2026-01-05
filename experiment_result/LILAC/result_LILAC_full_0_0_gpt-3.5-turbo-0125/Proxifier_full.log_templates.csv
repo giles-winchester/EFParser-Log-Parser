@@ -1,0 +1,8 @@
+EventId,EventTemplate
+E1,"<*> close, <*> bytes sent, <*> bytes received, lifetime <*>"
+E2,"<*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>"
+E3,<*> open through proxy <*> HTTPS
+E4,"<*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>"
+E5,"<*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>"
+E6,<*> open through proxy <*> SOCKS5
+E7,<*> error : <*>

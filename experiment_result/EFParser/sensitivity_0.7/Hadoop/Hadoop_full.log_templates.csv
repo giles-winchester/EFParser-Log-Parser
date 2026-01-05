@@ -1,0 +1,244 @@
+EventId,EventTemplate
+E1,loaded properties from <*>
+E2,Scheduled snapshot period at <*> second(s).
+E3,<*> metrics system started
+E4,Executing with tokens:
+E5,"Kind: mapreduce.job, Service: <*> Ident: (org.apache.hadoop.mapreduce.security.token.JobTokenIdentifier@<*>)"
+E6,Sleeping for <*> before retrying again. Got null now.
+E7,mapreduce.cluster.local.dir for child: <*>
+E8,"session.id is deprecated. Instead, use dfs.metrics.<*>"
+E9,ProcfsBasedProcessTree currently is supported only on Linux.
+E10,Using ResourceCalculatorProcessTree : <*>
+E11,Processing split: <*>
+E12,(EQUATOR) <*> kvi <*>(<*>)
+E13,mapreduce.task.io.sort.mb: <*>
+E14,soft limit at <*>
+E15,bufstart = <*>; bufvoid = <*>
+E16,kvstart = <*>; length = <*>
+E17,Map output collector class = <*>
+E18,Spilling map output
+E19,bufstart = <*>; bufend = <*>; bufvoid = <*>
+E20,kvstart = <*>(<*>); kvend = <*>(<*>); length = <*>
+E21,Finished spill <*>
+E22,(RESET) <*>
+E23,I/O error constructing remote block reader.
+E24,"Failed to connect to <*> for block, add to deadNodes and continue. java.net.ConnectException: Connection timed out: no further information"
+E25,Successfully connected to <*> for <*>
+E26,Starting flush of map output
+E27,Merging <*> sorted segments
+E28,"Down to the last merge-pass, with <*> segments left of total size: <*> bytes"
+E29,Task:<*> is done. And is in the process of committing
+E30,Task <*> done.
+E31,"Failed to connect to <*> for block, add to deadNodes and continue. java.net.ConnectException: Connection refused: no further information"
+E32,Using ShuffleConsumerPlugin: <*>
+E33,"MergerManager: memoryLimit=<*>, maxSingleShuffleLimit=<*>, mergeThreshold=<*>, ioSortFactor=<*>, memToMemMergeOutputsThreshold=<*>"
+E34,<*> Thread started: EventFetcher for fetching Map Completion Events
+E35,<*>: Got <*> new map-outputs
+E36,Assigning <*> with <*> to fetcher#<*>
+E37,assigned <*> of <*> to <*> to fetcher#<*>
+E38,for url=<*>=<*>&reduce=<*>&map=<*> sent hash and received reply
+E39,<*>: Shuffling to disk since <*> is greater than maxSingleShuffleLimit (<*>)
+E40,fetcher#<*> about to shuffle output of map <*> decomp: <*> len: <*> to DISK
+E41,Ignoring obsolete output of KILLED map-task: '<*>'
+E42,Created MRAppMaster for application <*>
+E43,"Kind: YARN_AM_RM_TOKEN, Service: , Ident: (appAttemptId <*> cluster_timestamp: <*> } attemptId: <*> } keyId: <*>)"
+E44,OutputCommitter set in config null
+E45,OutputCommitter is <*>
+E46,Registering class <*> for class <*>
+E47,Default file system [<*>]
+E48,Emitting job history data to the timeline server is not enabled
+E49,Adding job token for <*> to jobTokenSecretManager
+E50,Not uberizing <*> because: not enabled; too many maps; too much input;
+E51,Input size for job <*> = <*> Number of splits = <*>
+E52,Number of reduces for job <*> = <*>
+E53,"MRAppMaster launching normal, non-uberized, multi-container job <*>"
+E54,Using callQueue class <*>
+E55,Starting Socket Reader <*> for port <*>
+E56,Adding protocol <*> to the server
+E57,IPC Server Responder: starting
+E58,IPC Server listener on <*>: starting
+E59,Instantiated MRClientService at <*>
+E60,Logging to <*> via <*>
+E61,Http request log for <*> is not defined
+E62,Added global filter <*> (class=<*>)
+E63,Added filter <*> (class=<*>) to context <*>
+E64,adding path spec: <*>
+E65,Jetty bound to port <*>
+E66,jetty-<*>
+E67,Extract jar:file:<*>!/<*> to <*>
+E68,Started HttpServer2$SelectChannelConnectorWithSafeStartup@<*>
+E69,Web app /mapreduce started at <*>
+E70,Registered webapp guice modules
+E71,JOB_CREATE <*>
+E72,nodeBlacklistingEnabled:<*>
+E73,maxTaskFailuresPerNode is <*>
+E74,blacklistDisablePercent is <*>
+E75,Connecting to ResourceManager at <*>
+E76,maxContainerCapability: <*> vCores:<*>
+E77,queue: default
+E78,Upper limit on the thread pool size is <*>
+E79,yarn.client.max-cached-nodemanagers-proxies : <*>
+E80,Resolved <*> to /default-rack
+E81,<*> Task Transitioned from <*> to <*>
+E82,<*> TaskAttempt Transitioned from NEW to <*>
+E83,mapResourceRequest:<*>
+E84,Event Writer setup for JobId: <*> File: <*>
+E85,Before Scheduling: PendingReds:<*> ScheduledMaps:<*> ScheduledReds:<*> AssignedMaps:<*> AssignedReds:<*> CompletedMaps:<*> CompletedReds:<*> ContAlloc:<*> ContRel:<*> HostLocal:<*> RackLocal:<*>
+E86,"getResources() for <*>: ask=<*> release=<*> <*> newContainers=<*> finishedContainers=<*> resourcelimit=<*>, vCores:<*> knownNMs=<*>"
+E87,"Recalculating schedule, headroom=<*>, vCores:<*>"
+E88,Reduce slow start threshold not met. completedMapsForReduceSlowstart <*>
+E89,Got allocated containers <*>
+E90,Assigned container <*> to <*>
+E91,After Scheduling: PendingReds:<*> ScheduledMaps:<*> ScheduledReds:<*> AssignedMaps:<*> AssignedReds:<*> CompletedMaps:<*> CompletedReds:<*> ContAlloc:<*> ContRel:<*> HostLocal:<*> RackLocal:<*>
+E92,The <*> file on the remote FS is <*>
+E93,Adding <*> tokens and <*> secret keys for NM use for launching container
+E94,Size of <*> is <*>
+E95,Putting shuffle token in serviceData
+E96,<*> TaskAttempt Transitioned from UNASSIGNED to ASSIGNED
+E97,Processing the event EventType: <*> for container <*> taskAttempt <*>
+E98,Launching <*>
+E99,Opening proxy : <*>
+E100,Shuffle port returned by ContainerManager for <*> : <*>
+E101,TaskAttempt: [<*>] using containerId: [<*> on NM: [<*>]
+E102,<*> TaskAttempt Transitioned from ASSIGNED to <*>
+E103,ATTEMPT_START <*>
+E104,Auth successful for <*> (auth:SIMPLE)
+E105,JVM with ID : <*> asked for a task
+E106,JVM with ID: <*> given task: <*>
+E107,Progress of TaskAttempt <*> is : <*>
+E108,Exception in createBlockOutputStream
+E109,Abandoning <*>
+E110,Excluding datanode <*>
+E111,Done acknowledgement from <*>
+E112,<*> TaskAttempt Transitioned from RUNNING to <*>
+E113,KILLING <*>
+E114,<*> Transitioned from <*> to SUCCEEDED
+E115,Task succeeded with attempt <*>
+E116,Num completed Tasks: <*>
+E117,Reduce slow start threshold reached. Scheduling reduces.
+E118,All maps assigned. Ramping up all remaining <*>
+E119,Received completed container <*>
+E120,Diagnostics report from <*>: Container killed by the ApplicationMaster.
+E121,Assigned to reduce
+E122,DefaultSpeculator.addSpeculativeAttempt -- we are speculating <*>
+E123,We launched <*> speculations. Sleeping <*> milliseconds.
+E124,Scheduling a redundant attempt for task <*>
+E125,MapCompletionEvents request from <*> startIndex <*> maxEvents <*>
+E126,Killing taskAttempt:<*> because it is running on unusable node:<*>
+E127,Diagnostics report from <*>: Container released on a *lost* node
+E128,<*> TaskAttempt Transitioned from <*> to <*>
+E129,Could not delete <*>
+E130,completedMapPercent <*> totalResourceLimit:<*> finalMapResourceLimit:<*> finalReduceResourceLimit:<*> netScheduledMapResource:<*> netScheduledReduceResource:<*>
+E131,Ramping up <*>
+E132,Socket Reader <*> for port <*>: readAndProcess from client <*> threw exception [java.io.IOException: An existing connection was forcibly closed by the remote host]
+E133,Issuing kill to other attempt <*>
+E134,Commit-pending state update from <*>
+E135,<*> given a go for committing the task output.
+E136,Commit go/no-go request from <*>
+E137,Result of canCommit for <*>
+E138,Calling handler for JobFinishedEvent
+E139,We are finishing cleanly so this is the last retry
+E140,Notify <*> isAMLastRetry: <*>
+E141,RMCommunicator notified that shouldUnregistered is: <*>
+E142,JobHistoryEventHandler notified that forceJobCompletion is <*>
+E143,Calling stop for all the services
+E144,Stopping JobHistoryEventHandler. Size of the outstanding queue size is <*>
+E145,Copying <*> to <*>
+E146,Copied to done location: <*>
+E147,Moved tmp to done: <*>
+E148,Setting job diagnostics to
+E149,History url is <*>
+E150,Waiting for application to be successfully unregistered.
+E151,Final Stats: PendingReds:<*> ScheduledMaps:<*> ScheduledReds:<*> AssignedMaps:<*> AssignedReds:<*> CompletedMaps:<*> CompletedReds:<*> ContAlloc:<*> ContRel:<*> HostLocal:<*> RackLocal:<*>
+E152,Deleting staging directory hdfs://msra-sa-<*> <*>
+E153,Stopping server on <*>
+E154,Stopping IPC Server listener on <*>
+E155,Stopping IPC Server Responder
+E156,TaskHeartbeatHandler thread interrupted
+E157,Read <*> bytes from map-output for <*>
+E158,<*>.fareast.corp.microsoft.com:<*> freed by fetcher#<*> in <*>
+E159,EventFetcher is interrupted.. Returning
+E160,finalMerge called with <*> in-memory map-outputs and <*> on-disk map-outputs
+E161,"Merging <*> files, <*> bytes from disk"
+E162,"Merging <*> segments, <*> bytes from memory into reduce"
+E163,Merging <*> intermediate segments out of a total of <*>
+E164,"<*> is deprecated. Instead, use <*>"
+E165,Task <*> is allowed to commit now
+E166,Saved output of task <*> to <*>
+E167,Recovery is enabled. Will try to recover from previous life on best effort basis.
+E168,Previous history file is at <*>
+E169,Read from history task <*>
+E170,Read completed tasks from history <*>
+E171,"Recovering task <*> from prior app attempt, status was SUCCEEDED"
+E172,Stopping <*> metrics system...
+E173,<*> metrics system stopped.
+E174,<*> metrics system shutdown complete.
+E175,"Communication exception: java.io.IOException: Failed on local exception: java.io.IOException: An existing connection was forcibly closed by the remote host; Host Details : local host is: ""<*>""; destination host is: ""<*>"":<*>;"
+E176,Retrying connect to server:<*>. Already tried <*> time(s); maxRetries=<*>
+E177,"Releasing unassigned and invalid container Container: [<*>, <*> : <*>]. RM may have assignment issues"
+E178,Container complete event for unknown container id <*>
+E179,"Cannot assign container Container: [<*>, <*> ] for a map as either container memory less than required <*> or no pending map tasks - maps.isEmpty=<*>"
+E180,Exception in getting events
+E181,"Retrying connect to server:<*>. Already tried <*> time(s); retry policy is RetryUpToMaximumCountWithFixedSleep(maxRetries=<*>, sleepTime=<*> MILLISECONDS)"
+E182,Address change detected. Old: <*> New: <*>
+E183,Failed to renew lease for <*> for <*> seconds. Will retry shortly ...
+E184,ERROR IN CONTACTING RM.
+E185,Communication exception: java.net.ConnectException: Call From <*> to <*> failed on connection exception: java.net.ConnectException: Connection timed out: no further information; For more details see: <*>
+E186,TaskAttempt killed because it ran on unusable node <*> AttemptId:<*>
+E187,DFSOutputStream ResponseProcessor exception for block <*>
+E188,Error Recovery for block <*> in pipeline <*> <*>: bad datanode <*>
+E189,"Failed to connect to <*> for block, add to deadNodes and continue. java.net.NoRouteToHostException: No route to host: no further information"
+E190,"Could not obtain <*>: java.io.IOException: No live nodes contain block <*> after checking nodes = [<*> <*>], ignoredNodes = <*> No live nodes contain current block Block locations: <*> Dead nodes: <*> Will get new block locations from namenode and retry..."
+E191,"DFS chooseDataNode: got # <*> IOException, will wait for <*> msec."
+E192,DFS Read
+E193,Exception running child : java.net.NoRouteToHostException: No Route to Host from <*> to <*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: <*>
+E194,Runnning cleanup for the task
+E195,Exception cleaning up: java.net.NoRouteToHostException: No Route to Host from <*> to <*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: <*>
+E196,"Slow ReadProcessor read fields took <*> (threshold=<*>); ack: seqno: <*> status: SUCCESS status: ERROR downstreamAckTimeNanos: <*> targets: [<*>, <*>]"
+E197,DataStreamer Exception
+E198,Task: <*> - exited : java.net.NoRouteToHostException: No Route to Host from <*> to <*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: <*>
+E199,Diagnostics report from <*>: Error: java.net.NoRouteToHostException: No Route to Host from <*> to <*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: <*>
+E200,Task cleanup failed for attempt <*>
+E201,Error writing History Event: <*>
+E202,<*> failures on node <*>
+E203,Added <*> to list of failed maps
+E204,Could not contact RM after <*> milliseconds.
+E205,Error communicating with RM: Could not contact RM after <*> milliseconds.
+E206,"In stop, writing event <*>"
+E207,Service JobHistoryEventHandler failed in state STOPPED; cause: org.apache.avro.AvroTypeException: Attempt to process a enum when a union was expected.
+E208,Diagnostics report from <*>: cleanup failed for container <*> : java.lang.IllegalArgumentException: java.net.UnknownHostException: <*>
+E209,Exception while unregistering
+E210,Service <*> failed in state STOPPED; cause: org.apache.avro.AvroTypeException: Attempt to process a enum when a union was expected.
+E211,Graceful stop failed
+E212,Diagnostics report from <*>: AttemptID:<*> Timed out after <*> secs
+E213,Ramping down all scheduled reduces:<*>
+E214,Going to preempt <*> due to lack of space for maps
+E215,Preempting attempt_1445087491445_0004_r_000000_1000
+E216,Reduce preemption successful <*>
+E217,Connection retry failed with <*> attempts in <*> seconds
+E218,Failed to connect to <*> with <*> map outputs
+E219,Reporting fetch failure for <*> to jobtracker.
+E220,Error communicating with RM: Resource Manager doesn't recognize AttemptId: <*>
+E221,Found jobId <*> to have not been closed. Will close
+E222,Communication exception: java.net.NoRouteToHostException: No Route to Host from <*> to <*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: <*>
+E223,Process Thread Dump: Communication exception
+E224,"Last retry, killing <*>"
+E225,"Could not obtain <*> from any node: java.io.IOException: No live nodes contain block <*> after checking nodes = [<*>, <*>], ignoredNodes = null No live nodes contain current block Block locations: <*> Dead nodes: <*> Will get new block locations from namenode and retry..."
+E226,Diagnostics report from <*>: Error: org.apache.hadoop.util.DiskChecker$DiskErrorException: Could not find any valid local directory for <*>
+E227,Ignoring exception during close for <*>
+E228,Exception running child : org.apache.hadoop.util.DiskChecker$DiskErrorException: Could not find any valid local directory for output/attempt_1445182159119_0002_m_000007_0/file.out
+E229,Task: <*> - failed due to FSError: java.io.IOException: There is not enough space on the disk
+E230,Diagnostics report from <*>: Error: <*> error in shuffle in fetcher#<*>
+E231,"Assigning container Container: [<*>, <*> ] to fast fail map"
+E232,Assigned from earlierFailedMaps
+E233,Exception running child : <*>: error in shuffle in fetcher#<*>
+E234,Task: <*> - exited : java.io.IOException: There is not enough space on the disk
+E235,Diagnostics report from <*>: Error: java.io.IOException: There is not enough space on the disk
+E236,Task: <*> - exited : java.io.IOException: Spill failed
+E237,Diagnostics report from <*>: Error: java.io.IOException: Spill failed
+E238,"Unable to parse prior job history, aborting recovery"
+E239,Could not parse the old history file. Will not have old AMinfos
+E240,Error closing writer for JobID: <*>
+E241,"IPC Server handler <*> on <*> call statusUpdate(<*>, <*>), rpc version=<*>, client version=<*>, methodsFingerPrint=<*> from <*> Call#<*> Retry#<*>: output error"
+E242,IPC Server handler <*> on <*> caught an exception
+E243,Shuffle failed : local error on this node: <*>

@@ -1,0 +1,33 @@
+EventId,EventTemplate
+E1,LDAP: Built with OpenLDAP LDAP SDK
+E2,LDAP: SSL support unavailable
+E3,suEXEC mechanism enabled (wrapper: <*>)
+E4,Digest: generating secret for digest authentication ...
+E5,Digest: done
+E6,"env.createBean2(): Factory error creating channel.jni:jni ( channel.jni, jni)"
+E7,config.update(): Can't create <*>
+E8,"env.createBean2(): Factory error creating vm: (<*>, )"
+E9,"env.createBean2(): Factory error creating worker.<*>:onStartup ( worker.<*>, onStartup)"
+E10,"env.createBean2(): Factory error creating <*> (<*>, <*>)"
+E11,mod_python: Creating <*> session mutexes based on <*> max processes and <*> max threads.
+E12,mod_security/<*> configured
+E13,Apache/<*> (<*>) configured -- resuming normal operations
+E14,jk2_init() Found child <*> in scoreboard slot <*>
+E15,workerEnv.init() ok <*>
+E16,mod_jk child init <*>
+E17,[client <*>] Directory index forbidden by rule: /var/www/html/
+E18,[client <*>] File does not exist: /var/www/html/<*>
+E19,jk2_init() Can't find child <*> in scoreboard
+E20,[client <*>] script not found or unable to stat: /var/www/cgi-bin/<*>
+E21,mod_jk2 Shutting down
+E22,"Graceful restart requested, doing restart"
+E23,[client <*>] request failed: URI too long (longer than <*>)
+E24,mod_jk child workerEnv in error state <*>
+E25,[client <*>] request failed: error reading the headers
+E26,[client <*>] attempt to invoke directory as script: <*>
+E27,[client <*>] Attempt to serve directory: <*>
+E28,"child process <*> still did not exit, sending a SIGTERM"
+E29,"[client <*>] mod_security: Access denied with code <*> Error reading POST data, error_code=<*> [hostname ""<*>""] [uri ""<*>""]"
+E30,uriMap.mapUri() uri must start with /
+E31,[client <*>] Invalid URI in request GET <*>
+E32,[client <*>] client sent <*> request without hostname (see RFC2616 section <*>): /

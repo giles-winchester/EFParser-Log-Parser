@@ -1,0 +1,1109 @@
+EventId,EventTemplate
+E1,tftp: client does not accept options
+E2,warning: unable to look up <*>: No such file or directory
+E3,"Connection broken to AF_INET(<*>), reopening in <*> seconds"
+E4,My unqualified host name (<*>) unknown; sleeping for retry
+E5,synchronized to <*> stratum <*>
+E6,[<*>]: No topology change
+E7,[<*>]: No configuration change required
+E8,session opened for user <*> by <*>(uid=<*>)
+E9,Accepted publickey for <*> from <*> port <*> ssh2
+E10,START: rsync pid=<*> from=<*>
+E11,Kickstart Install: Torque <*> and <*> speconf <*>
+E12,Kickstart: configure services
+E13,Kickstart Install: Prepare speconf_sync to work
+E14,Kickstart: setup <*>
+E15,Kickstart: setup firstboot for <*> client software
+E16,pam_timestamp: updated timestamp file <*>'
+E17,running '<*> --nox -i <*>' with root privileges on behalf of '<*>'
+E18,[ib_sm_sweep.c:<*>]: ********************** NEW SWEEP ********************
+E19,<*> startup succeeded
+E20,gmond <*> succeeded
+E21,Kickstart Install: Setup to become a Tbird login
+E22,Kickstart Install: <*> kernel package
+E23,kernel time sync enabled <*>
+E24,Installing all prepared tables
+E25,succeeded
+E26,"Listening on interface eth0, <*>"
+E27,Listening on interface <*>
+E28,kernel time sync status <*>
+E29,precision = <*> usec
+E30,signal_no_reset: signal <*> had flags <*>
+E31,step time server <*> offset <*> sec
+E32,<*> -u root -h <*> password '<*>'
+E33,Fill help tables
+E34,Please report any problems with the <*> script!
+E35,See the manual for more instructions.
+E36,Support MySQL by buying support/licenses at <*>
+E37,The latest information about MySQL is available on the web at
+E38,"To do so, start the server, then issue the following commands:"
+E39,To start mysqld at boot time you have to copy support-files/<*>
+E40,You can start the MySQL daemon with:
+E41,You can test the MySQL daemon with the benchmarks in the <*> directory:
+E42,cd <*> ; <*> &
+E43,to the right place for your system
+E44,Initializing MySQL database: succeeded
+E45,Copyright <*> Internet Systems Consortium.
+E46,"For info, please visit <*>"
+E47,Internet Systems Consortium DHCP Server <*>
+E48,Listening on <*>
+E49,Sending on <*>
+E50,Wrote <*> deleted host decls to leases file.
+E51,Wrote <*> leases to leases file.
+E52,Wrote <*> new dynamic host decls to leases file.
+E53,setup NTP client
+E54,<*> shutdown <*>
+E55,"configure: keyword <*> unknown, line ignored"
+E56,frequency initialized <*> PPM from <*>
+E57,Kickstart Install: <*> Package
+E58,data_thread() got not answer from any [<*>] datasource
+E59,running <*> with <*> privileges on behalf of '<*>'
+E60,unable to qualify my own domain name (<*>) -- using short name
+E61,session closed for user <*>
+E62,"<*>: from=<*>, size=<*>, class=<*>, nrcpts=<*>, msgid=<*>, relay=<*>"
+E63,Kickstart Install: <*>
+E64,Kickstart Install: <*> Update Module
+E65,Kickstart/Yast Install: Finished installation on localhost.localdomain
+E66,Local disconnected: Connection closed.
+E67,connection lost: '<*>'
+E68,RRD_update (<*>): illegal attempt to update using time <*> when last update time is <*> (minimum one second step)
+E69,DHCPDISCOVER from <*> via eth1: network <*>: no free leases
+E70,DHCPDISCOVER from <*> via <*>
+E71,DHCPOFFER on <*> to <*> via <*>
+E72,DHCPREQUEST for <*> (<*>) from <*> via eth1: unknown lease <*>.
+E73,DHCPACK on <*> to <*> via <*>
+E74,DHCPREQUEST for <*> from <*> via <*>
+E75,START: tftp pid=<*> from=<*>
+E76,Lustre: <*>:(<*>()) maximum lustre stack <*>
+E77,Lustre: Echo OBD driver; <*>
+E78,Lustre: OBD class driver Build Version: <*>
+E79,"Lustre: Routing socket NAL loaded (Routing disabled, initial mem <*> incarnation <*>)"
+E80,"started, listening on port <*>"
+E81,kernel time sync disabled <*>
+E82,Switching to runlevel: <*>
+E83,shutting down for system <*>
+E84,Caught signal <*> un-registering and exiting.
+E85,Shutting down NFS services: succeeded
+E86,last server has exited
+E87,unexporting all filesystems
+E88,<*> -TERM succeeded
+E89,Received signal <*>; terminating.
+E90,Stopping MySQL: succeeded
+E91,Unmounting <*> filesystems: succeeded
+E92,ntpd exiting on signal <*>
+E93,Exiting...
+E94,Intel(R) Xeon(TM) CPU <*> stepping <*>
+E95,"<*> zone: <*> pages, LIFO batch:<*>"
+E96,Type: Direct-Access ANSI SCSI revision: <*>
+E97,Type: Processor <*> revision: <*>
+E98,Vendor: <*> Model: <*> Rev: <*>
+E99,BIOS-e820: <*> - <*> (usable)
+E100,BIOS-e820: <*> - <*> (ACPI data)
+E101,BIOS-e820: <*> - <*> (reserved)
+E102,<*> kernel module initialized successfully
+E103,- User ID: <*> Inc. (Kernel Module GPG key)
+E104,ACPI wakeup devices:
+E105,ACPI: (supports <*> <*>)
+E106,ACPI: <*> (<*> DELL PE BKC <*> MSFT <*>) @ <*>
+E107,ACPI: HPET id: <*> base: <*>
+E108,ACPI: INT_SRC_OVR (bus <*> bus_irq <*> global_irq <*> dfl dfl)
+E109,ACPI: IOAPIC <*> address[<*>] gsi_base[<*>])
+E110,ACPI: <*> used by override.
+E111,ACPI: Interpreter enabled
+E112,ACPI: LAPIC (acpi_id[<*>] lapic_id[<*>] enabled)
+E113,ACPI: LAPIC (acpi_id[<*>] lapic_id[<*>] disabled)
+E114,ACPI: LAPIC_NMI (acpi_id[<*>] high edge lint[<*>])
+E115,ACPI: Local APIC address <*>
+E116,ACPI: PCI Interrupt Link [LNKA] (IRQs <*> <*>) <*>
+E117,ACPI: PCI Interrupt Routing Table [\_SB_.PCI0.<*>._PRT]
+E118,ACPI: PCI Root Bridge [<*>] (<*>)
+E119,"ACPI: PCI interrupt <*> -> GSI <*> (level, low) -> IRQ <*>"
+E120,ACPI: Power Button (<*>) [<*>]
+E121,ACPI: Processor [<*>] (supports C1)
+E122,ACPI: RSDP (v000 <*> ) @ <*>
+E123,ACPI: Subsystem revision <*>
+E124,ACPI: Using IOAPIC for interrupt routing
+E125,BIOS-provided physical RAM map:
+E126,Booting processor <*> rip <*> rsp <*>
+E127,Bootmem setup node <*>
+E128,Brought up <*> CPUs
+E129,Built <*> zonelists
+E130,CPU0: Intel(R) Xeon(TM) CPU <*> stepping <*>
+E131,CPU: Hyper-Threading is disabled
+E132,CPU: L2 cache: <*>
+E133,"CPU: Trace cache: <*> uops, L1 D cache: <*>"
+E134,Calibrating delay loop... <*> BogoMIPS (lpj=<*>)
+E135,Capability LSM initialized as <*>
+E136,Checking aperture...
+E137,Console: colour <*>
+E138,Copyright (c) <*> Intel Corporation.
+E139,DMI <*> present.
+E140,Dentry cache hash table entries: <*> (order: <*> bytes)
+E141,Detected <*> MHz APIC timer.
+E142,<*>-cache hash table entries: <*> (order <*> bytes)
+E143,EXT3 FS on <*> internal journal
+E144,EXT3-fs: INFO: recovery required on readonly filesystem.
+E145,EXT3-fs: mounted filesystem with ordered data mode.
+E146,EXT3-fs: recovery complete.
+E147,EXT3-fs: write access <*> be enabled during recovery.
+E148,Faking a node at <*>
+E149,Freeing unused kernel memory: <*> freed
+E150,IA32 emulation $Id: <*> <*> $
+E151,IOAPIC[<*>]: apic_id <*> version <*> address <*> GSI <*>
+E152,"IP: routing cache hash table of <*> buckets, <*>"
+E153,Initializing <*>
+E154,Initializing Cryptographic API
+E155,Initializing IPsec netlink socket
+E156,Intel <*> detected.<6>pci_hotplug: PCI Hot Plug PCI Core version: <*>
+E157,Intel(R) PRO/1000 Network Driver - version <*>
+E158,Kernel command line: ro root=<*>=<*> <*> console=<*> console=<*> rhgb quiet
+E159,Linux agpgart interface <*> (c) Dave Jones
+E160,Linux version <*> (<*>) (gcc version <*> (<*>)) <*> SMP <*>
+E161,Loading keyring
+E162,"Mellanox Tavor Device Driver is creating device <*> (domain=<*>, bus=<*>, devfn=<*>)"
+E163,"Memory: <*> available (<*> kernel code, <*> reserved, <*> data, <*> init)"
+E164,NET: Registered protocol family <*>
+E165,No <*> configuration found
+E166,No mptable found.
+E167,On node <*> totalpages: <*>
+E168,PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+E169,PCI0 PALO PBLO VPR0 PBHI PICH
+E170,PCI: Probing PCI hardware (bus <*>)
+E171,PCI: Setting latency timer of device <*> to <*>
+E172,PCI: Transparent bridge - <*>
+E173,PCI: Using ACPI for IRQ routing
+E174,PCI: Using MMCONFIG at <*>
+E175,PCI: Using configuration type <*>
+E176,PCI: cache line size of <*> is not supported by device <*>
+E177,PID hash table entries: <*> (order: <*> bytes)
+E178,Placing software IO TLB between <*> - <*>
+E179,Probing IDE interface <*>...
+E180,Processor <*> APIC version <*>
+E181,RAMDISK driver initialized: <*> RAM disks of <*> size <*> blocksize
+E182,Real Time Clock Driver <*>
+E183,SCSI device sda: <*> <*>-byte hdwr sectors (<*> MB)
+E184,SCSI subsystem initialized
+E185,SELinux: Disabled at runtime.
+E186,SELinux: Initializing.
+E187,SELinux: Registering netfilter hooks
+E188,SELinux: Starting in permissive mode
+E189,Security Scaffold <*> initialized
+E190,"<*> driver $Revision: <*> $ <*> ports, IRQ sharing enabled"
+E191,Setting APIC routing to <*>
+E192,TCP: Hash tables configured (established <*> bind <*>)
+E193,"There is already a security framework initialized, register_security failed."
+E194,"Total HugeTLB memory allocated, <*>"
+E195,Total of <*> processors activated (<*> BogoMIPS).
+E196,USB Universal Host Controller Interface driver <*>
+E197,Uniform Multi-Platform E-IDE driver Revision: <*>
+E198,Using ACPI (<*>) for SMP configuration information
+E199,Using IO APIC NMI watchdog
+E200,Using cfq io scheduler
+E201,Using local APIC timer interrupts.
+E202,VFS: Disk quotas <*>
+E203,Warning: acpi_table_parse(<*>) returned <*>!
+E204,[KERNEL_IB][ib_mad_static_compute_base][<*>]Couldn't find a suitable network device; setting lid_base to <*>
+E205,activating NMI Watchdog ... done.
+E206,audit(<*>): initialized
+E207,audit: initializing netlink socket (<*>)
+E208,checking TSC synchronization across <*> CPUs: passed.
+E209,checking if image is <*>... it is
+E210,device-mapper: <*> initialised: <*>
+E211,divert: allocating divert_blk for <*>
+E212,divert: not allocating divert_blk for non-ethernet device <*>
+E213,drivers/usb/input/hid-core.c: <*>
+E214,e1000: <*>: e1000_probe: Intel(R) PRO/1000 Network Connection
+E215,e1000: <*>: e1000_watchdog: NIC Link is Up <*> Mbps Full Duplex
+E216,ehci_hcd <*>: <*> Host Controller
+E217,"ehci_hcd <*>: USB <*> enabled, EHCI <*> driver <*>"
+E218,ehci_hcd <*>: irq <*> pci mem <*>
+E219,"<*> <*>: new USB bus registered, assigned bus number <*>"
+E220,floppy0: no floppy controllers found
+E221,hub <*>: <*> ports detected
+E222,hub <*>: USB hub found
+E223,hw_random hardware driver <*> loaded
+E224,ide-floppy driver <*>
+E225,ide: Assuming <*> system bus speed for PIO modes; override with idebus=<*>
+E226,inserting floppy driver for <*>
+E227,ip_tables: (C) <*>
+E228,kjournald starting. Commit interval <*> seconds
+E229,klogd <*> log source = <*> started.
+E230,ksign: Installing public key data
+E231,md: ... autorun DONE.
+E232,md: Autodetecting RAID arrays.
+E233,md: autorun ...
+E234,"md: md driver <*> MAX_MD_DEVS=<*>, MD_SB_DISKS=<*>"
+E235,megaraid cmm: <*> (Release Date: Mon Mar <*> EST <*>)
+E236,megaraid: <*> (Release Date: Mon Mar <*> EST <*>)
+E237,megaraid: fw version:[<*>] bios version:[<*>]
+E238,megaraid: probe new device <*>: bus <*>:slot <*>:func <*>
+E239,mice: PS/2 mouse device common for all <*>
+E240,mtrr: <*> (<*>)
+E241,per-CPU timeslice cutoff: <*> usecs.
+E242,<*> : <*> driver
+E243,scsi[<*>]: scanning scsi channel <*> [Phy <*>] for non-raid devices
+E244,scsi[<*>]: scanning scsi channel <*> [virtual] for logical drives
+E245,sda: asking for cache data failed
+E246,sda: assuming drive cache: write through
+E247,selinux_register_security: Registering secondary module capability
+E248,serio: i8042 AUX port at <*> irq <*>
+E249,task migration cache decay timeout: <*> msecs.
+E250,testing NMI watchdog ... OK.
+E251,<*> Detected <*> MHz processor.
+E252,<*> Using <*> MHz HPET timer.
+E253,<*> Using HPET based timekeeping.
+E254,<*>: module license <*> taints kernel.
+E255,ttyS0 at I/O <*> (irq = <*>) is a <*>
+E256,uhci_hcd <*>: UHCI Host Controller
+E257,uhci_hcd <*>:1d.<*>: irq <*> io base <*>
+E258,usb <*>: new high speed USB device using address <*>
+E259,usbcore: registered new driver <*>
+E260,using <*> in <*> threads.
+E261,Version <*> Starting
+E262,restart.
+E263,Creating Topspin <*> entries:
+E264,"<*> clean, <*> files, <*> blocks"
+E265,<*>: recovering journal
+E266,Checking all file systems.
+E267,[<*> <*> -- <*>] fsck.ext3 -a <*>
+E268,Entering runlevel: <*>
+E269,bindcache: failed init IPS: <*> (Out of memory)
+E270,"pan_ips: error -- cfg target addresses, <*> (Out of memory), err_loc=<*>, <*>"
+E271,"pan_ips: error -- real init, <*> (Out of memory), err_loc=<*>, <*>"
+E272,debug: could not init rm_client: <*> (Out of memory)
+E273,<*> error: mount request rejected because client-realm clock skew exceeds <*> seconds
+E274,mount.panfs: cannot init pan_fm_util_path_util module: <*> (Out of memory)
+E275,Bringing up interface <*>: succeeded
+E276,Setting network parameters: succeeded
+E277,Checking filesystems succeeded
+E278,Checking root filesystem succeeded
+E279,Configuring kernel parameters: succeeded
+E280,Enabling local filesystem quotas: succeeded
+E281,Enabling swap space: succeeded
+E282,Remounting root filesystem in read-write mode: succeeded
+E283,Setting clock (localtime): <*> succeeded
+E284,Setting up Logical Volume Management: succeeded
+E285,smartd <*>
+E286,Configuration file <*> parsed.
+E287,"Device: <*> Bad IEC (SMART) mode page, err=<*>, skip device"
+E288,Device: <*> opened
+E289,Home page is <*>
+E290,Opened configuration file <*>
+E291,Unable to register SCSI device <*> at line <*> of file <*>
+E292,Unable to register device <*> (no Directive -d <*>). Exiting.
+E293,smartd version <*> [x86_64-redhat-linux-gnu] Copyright (C) <*> Bruce Allen
+E294,fs.file-max = <*>
+E295,kernel.<*> = <*>
+E296,net.core.<*> = <*>
+E297,net.ipv4.conf.default.accept_source_route = <*>
+E298,net.ipv4.conf.default.rp_filter = <*>
+E299,net.ipv4.neigh.default.gc_thresh1 = <*>
+E300,starting <*> daemon
+E301,Unmounting NFS filesystems (retry): succeeded
+E302,dcdbas device driver <*>
+E303,NET-SNMP version <*>
+E304,dcdipm device driver <*>
+E305,Instrumentation Service EventID: <*> Server <*> starting
+E306,Instrumentation Service EventID: <*> Server Administrator <*> complete
+E307,Disabled Privacy Extensions on device <*>
+E308,Server listening on :: port <*>.
+E309,error: Bind to port <*> on <*> failed: Address already in use.
+E310,Reading included configuration file: <*> [file=<*>] [line=<*>]
+E311,Started working: <*> available services
+E312,removing <*>
+E313,xinetd Version <*> started with <*> options compiled in.
+E314,(CRON) STARTUP (<*>)
+E315,[smux_accept] accepted fd <*> from <*>
+E316,accepted smux peer: oid <*> password <*> descr <*>
+E317,removed all generated mount points
+E318,lockd -KILL succeeded
+E319,failed to contact portmap (errno <*>).
+E320,sendmsg returned error <*>
+E321,Shutting down GANGLIA gmetad:
+E322,Stopping syslog-ng:
+E323,RPC call returned error <*>
+E324,syslog-ng version <*> going down
+E325,"connection from ""<*>"""
+E326,Kerberos password accepted for user <*> (<*>).
+E327,Password authentication for user <*> accepted.
+E328,Install: apply updates
+E329,Kickstart: Configure sysctl parameters
+E330,Kickstart: setup authorization schema
+E331,Kickstart Install: CAP tarball
+E332,Kickstart Install: OSCAR modules RPMS
+E333,Install: Removing tftpboot installation link from <*>
+E334,Package Release ID=<*> Package Description=<*> Support Log path=<*> Exit code =<*> <*> (Reboot required)
+E335,Got trap from peer on fd <*>
+E336,installing <*> drivers
+E337,PanFS Client version: <*> SMP
+E338,pan_common: init complete
+E339,pan_common: registered major number <*> for device panasas
+E340,"pan_kmod: registered subdev <*> (""<*>"")"
+E341,pan_trace: panfs trace buffer <*> added.
+E342,panfs mount: Byte range locking is turned <*>
+E343,panfs mount: Directory Caching is turned <*>
+E344,panfs mount: <*> Writes mode is enabled
+E345,"panfs mount: If you are running a <*> kernel, you may get an oops."
+E346,panfs mount: Read Ahead is turned ON at level <*>
+E347,panfs mount: loading a <*> CPU <*> kernel module on a <*> CPU
+E348,"<*>: no version for ""struct_module"" found: kernel tainted."
+E349,mount.panfs: started PanFS device [<*>]
+E350,Instrumentation Service EventID: <*> Temperature sensor returned to a normal value Sensor location: <*> Chassis location: <*> Previous state was: <*> Temperature sensor value (in Degrees Celsius): <*>
+E351,synchronisation lost
+E352,(root) CMD (<*>)
+E353,User <*> coming from <*> authenticated.
+E354,Now running on <*> privileges.
+E355,Device: <*> Temperature changed <*> Celsius to <*> Celsius since last report
+E356,STATS: dropped <*>
+E357,process_limit: processing hard nofile <*> for <*>
+E358,reading settings from '<*>'
+E359,time reset +<*> s
+E360,Received SNMP packet(s) from #<*>
+E361,CentOS-<*> (Kernel Module GPG key)
+E362,(supports <*> <*>)
+E363,<*> (v001 <*> <*>) @ <*>
+E364,HPET id: <*> base: <*>
+E365,INT_SRC_OVR (bus <*> bus_irq <*> global_irq <*> dfl dfl)
+E366,IOAPIC <*> address[<*>] gsi_base[<*>])
+E367,Interpreter enabled
+E368,LAPIC (acpi_id[<*>] lapic_id[<*>] enabled)
+E369,LAPIC_NMI (acpi_id[<*>] high edge lint[<*>])
+E370,Local APIC address <*>
+E371,PCI Interrupt Link [<*>] (IRQs <*> <*>) <*>
+E372,PCI Interrupt Routing Table [\_SB_.PCI0.<*>
+E373,PCI Root Bridge [<*>] (<*>)
+E374,"PCI interrupt <*> -> GSI <*> (level, low) -> IRQ <*>"
+E375,Power Button (<*>) [PWRF]
+E376,Processor [<*>] (supports C1)
+E377,Subsystem revision <*>
+E378,Using IOAPIC for interrupt routing
+E379,<*> - <*> (usable)
+E380,<*> - <*> (ACPI data)
+E381,<*> - <*> (reserved)
+E382,L2 cache: <*>
+E383,Physical Processor ID: <*>
+E384,"Trace cache: <*> uops, L1 D cache: <*>"
+E385,colour <*>
+E386,"<*> pages, LIFO batch:<*>"
+E387,<*> (order <*> bytes)
+E388,mounted filesystem with ordered data mode.
+E389,"routing cache hash table of <*> buckets, <*>"
+E390,PCI Hot Plug PCI Core version: <*>
+E391,root=<*>=<*> initrd=<*> console=<*> console=<*> fastboot BOOT_IMAGE=<*>
+E392,"<*> available (<*> kernel code, <*> reserved, <*> data, <*> init)"
+E393,Registered protocol family <*>
+E394,Using software bounce buffering for IO (SWIOTLB)
+E395,Probing PCI hardware (bus <*>)
+E396,Transparent bridge - <*>
+E397,Using MMCONFIG at <*>
+E398,Using configuration type <*>
+E399,<*> RAM disks of <*> size <*> blocksize
+E400,Compressed image found at block <*>
+E401,<*> <*>-byte hdwr sectors (<*> MB)
+E402,Disabled at runtime.
+E403,Registering netfilter hooks
+E404,Starting in permissive mode
+E405,Unregistering netfilter hooks
+E406,Hash tables configured (established <*> bind <*>)
+E407,Direct-Access ANSI SCSI revision: <*>
+E408,Processor ANSI SCSI revision: <*>
+E409,Disk quotas <*>
+E410,Mounted <*> (<*> filesystem).
+E411,MegaRAID Model: <*> Rev: <*>
+E412,PE/PV Model: <*> SCSI BP Rev: <*>
+E413,initialized
+E414,initializing netlink socket <*>
+E415,passed.
+E416,<*> (<*>) initialised: <*>
+E417,not allocating divert_blk for non-ethernet device <*>
+E418,no floppy controllers found
+E419,RNG not detected
+E420,Wait for ready failed before probe !
+E421,Unknown cmd <*> <*> <*> on <*>
+E422,(C) <*>
+E423,Installing public key data
+E424,... autorun DONE.
+E425,Autodetecting RAID arrays.
+E426,autorun ...
+E427,"md driver <*> MAX_MD_DEVS=<*>, MD_SB_DISKS=<*>"
+E428,<*> (Release Date: Fri Dec <*> EST <*>)
+E429,<*> (Release Date: Mon Sep <*> EDT <*>)
+E430,fw version:[<*>] bios version:[<*>]
+E431,probe new device <*>: bus <*>:slot <*>:func <*>
+E432,PS/2 mouse device common for all mice
+E433,<*> (<*>)
+E434,<*> usecs.
+E435,scanning scsi channel <*> [Phy <*>] for non-raid devices
+E436,scanning scsi channel <*> [virtual] for logical drives
+E437,Registering secondary module capability
+E438,i8042 AUX port at <*> irq <*>
+E439,syslog-ng version <*> starting
+E440,<*> msecs.
+E441,registered new driver <*>
+E442,probe of vesafb0 failed with error <*>
+E443,Warning: we failed to resolve data source name <*>
+E444,Cannot open file <*> for writing (<*>)
+E445,Changing permissions on special file <*>
+E446,ROOT LOGIN ON <*>
+E447,DEVPATH is not set
+E448,bad username <*>
+E449,"FAILED LOGIN <*> FROM (null) FOR , Authentication failure"
+E450,input: AT Translated Set <*> keyboard on isa<*>/serio<*>
+E451,Received TERM or STOP signal... shutting down...
+E452,Kernel log daemon terminating.
+E453,Kernel logging (proc) stopped.
+E454,"Serial: <*> driver $Revision: <*> $ <*> ports, IRQ sharing enabled"
+E455,hw_random: RNG not detected
+E456,Instrumentation Service EventID: <*> Temperature sensor <*> value Sensor location: <*> Chassis location: <*> Previous state was: <*> Temperature sensor value (in Degrees Celsius): <*>
+E457,[<*>]: Rediscover the subnet
+E458,[<*>]: async events require sweep
+E459,"[<*>]: Failed discover node test, node <*> port_num= <*> error code <*>"
+E460,[<*>]: Failed to GetPortInfo() - hop_count: <*> direct_path: <*>
+E461,[<*>]: Failed to GetNodeInfo() because of <*>
+E462,[<*>]: no routing required for port guid <*> lid <*>
+E463,[INFO]: Configuration caused by discovering new ports
+E464,"[<*>]: Set port GUID=<*>, port=<*> DOWN (port prefix <*> subnet_prefix <*>"
+E465,"[<*>]: Force port to go down due to LID conflict, node - GUID=<*>, port=<*>"
+E466,[<*>]: Topology changed
+E467,[trip Temperature is <*> Celsius]
+E468,Device: <*> initial Temperature is <*> Celsius
+E469,"Device: <*> is SMART capable. Adding to ""monitor"" list."
+E470,Monitoring <*> ATA and <*> SCSI devices
+E471,smartd has fork()ed into background mode. New PID=<*>.
+E472,Copyright (c) <*>
+E473,Fusion MPT SCSI Host driver <*>
+E474,Fusion MPT base driver <*>
+E475,SCSI device <*>: drive cache: <*>
+E476,ioc0: <*>: Capabilities=<*>
+E477,mptbase: Initiating <*> bringup
+E478,"scsi0 : ioc0: LSI53C1030, FwRev=<*>, Ports=<*>, MaxQ=<*>, IRQ=<*>"
+E479,<*>: no IPv6 routers present
+E480,[INFO]: Generate SM IN_SERVICE trap for GID=<*>
+E481,"[<*>]: Program port state, node=<*>, port= <*> current state <*> neighbor node=<*>, port= <*> current state <*>"
+E482,[<*>]: A new IB node <*> was discovered and assigned LID <*>
+E483,[INFO]: IB CliSessionThread PID= <*>
+E484,[/sbin/fsck.ext3 (<*>) -- <*>]
+E485,in your <*> file for the network segment
+E486,to which interface <*> is attached. **
+E487,"you want, please write a subnet declaration"
+E488,** Ignoring requests on <*> If this is not what
+E489,"pan_ips: error -- cfg target addresses, <*> (Out of memory), err_loc=<*>, <*> mount.panfs: pan_ips: error -- real init, <*> (Out of memory), err_loc=<*>, <*>"
+E490,System clock time adjusted to the past. Resetting next wakeup time.
+E491,<*> : TTY=<*> ; PWD=<*> ; USER=<*> ; COMMAND=/<*>
+E492,[<*>]: An existing IB node GUID <*> LID <*> was removed
+E493,"[<*>]: Active port(s) now in INIT state node=<*>, port=<*>, state=<*>, neighbor node=<*>, port=<*>, state=<*>"
+E494,[INFO]: Configuration caused by previous GET/SET operation failures
+E495,RTNETLINK answers: Network is unreachable
+E496,Mounting local filesystems: succeeded
+E497,mount.panfs warning: mount still trying to ping <*> Mount has been trying to ping for <*> seconds and may try for another <*> seconds
+E498,couldn't ping address <*> using <*> (pan_sock: timeout)
+E499,mount.panfs warning:
+E500,"mount.panfs warning: This mount still may succeed, but one or more local interfaces (listed below) failed communicate with the Panasas realm during mount. This suggests that a route cannot be established between these local interface(s) and the system. A client sends a list of IP addresses on which the Panasas storage system may establish a connection. If any one of these addresses should be excluded from the mount time check, use the 'callback-network-disallow' or 'callback-address-disallow' mount options. See 'man <*> mount.panfs' for more details on PanFS mount options. Excluding the interface from the check at mount time <*> avoid long running mount commands."
+E501,mount.panfs: failed local addresses: <*>
+E502,RPC: error <*> connecting to server <*>
+E503,recovery complete.
+E504,Remote host disconnected: Authentication cancelled by user.
+E505,authentication cancelled by user: '<*>'
+E506,Key exchange failed in remote: '<*>'
+E507,Remote host disconnected: Key exchange failed.
+E508,Public key <*> used.
+E509,Public key authentication for user <*> accepted.
+E510,LOGIN ON <*> BY <*>
+E511,<*> : TTY=<*> ; PWD=<*> ; USER=<*> ; COMMAND=<*> -
+E512,"[ib_sm_assign.c:<*>]: Clean up SA resources for port forced down due to subnet prefix change, node - GUID=<*>, port=<*>"
+E513,"[ib_sm_bringup.c:<*>]: Force port (node=<*>, port=<*>, state=<*>) to DOWN because (<*>) 1st sweep or (<*>) role change."
+E514,"[<*>]: Force neighbor port (node=<*>, port=<*>, state=<*>) to DOWN because (<*>) 1st sweep or (<*>) role change."
+E515,"[<*>]: switch lid change, node - GUID=<*>, port=<*>, neighbor (nil), changing lid from <*> back to original <*>"
+E516,[<*>]: Failed to set SwitchInfo on switch=<*>
+E517,[<*>]: Failed to set LFT to switch=<*>
+E518,Keyboard on <*> reports too many keys pressed.
+E519,[IB_NET][ipoib_sarp_rewrite_send]<*>[<*>]ib0: can't find hw address for hash <*>
+E520,mount.panfs warning: couldn't ping address <*>
+E521,using <*> (pan_sock: timeout)
+E522,[<*>]: Detect switch (LID= <*>) port state change
+E523,[<*>]: Switch reported state change
+E524,"Clearing orphaned inode <*> (uid=<*>, gid=<*>, mode=<*>, size=<*>)"
+E525,"[<*>]: Clean up SA resources for port forced down due to LID conflict, node - GUID=<*>, port=<*>"
+E526,"[<*>]: Active state mismatch GUID=<*>, port=<*>, state <*> GUID=<*>, port=<*>, state <*>"
+E527,[<*>]: IB node <*> port <*> is INIT state
+E528,[INFO]: Configuration caused by some ports in <*> state
+E529,"[<*>]: Force port (node=<*>, port=<*>) to DOWN because state(<*>) should be active but not."
+E530,"[<*>]: Force neighbor port (node=<*>, port=<*>) to DOWN because state(<*>) should be active but not."
+E531,"[<*>]: Skip node= <*> port= <*> bringup because topology is stale, no response"
+E532,Invalid user <*> from <*>
+E533,"pan_ips: error -- real init, <*> (Out of memory), err_loc=<*>, <*> mount.panfs: bindcache: failed init IPS: <*> (Out of memory)"
+E534,[WARN]: CLI output failed with error <*> Exiting thread.
+E535,"[<*>]: Failed to set LID on switch=<*>, because NO RESPONSE"
+E536,"[<*>]: Failed to get PortInfo - GUID=<*>, port=<*>"
+E537,[<*>]: Failed to discover management port - GUID=<*>
+E538,"[ib_sm_discovery.c:<*>]: Failed to discover port - GUID=<*>, port=<*>"
+E539,"[<*>]: No spine present in chassis, splitting switch_elem"
+E540,Idle timeout exceeded.
+E541,Active:<*> inactive:<*> dirty:<*> writeback:<*> unstable:<*> free:<*> slab:<*> mapped:<*> pagetables:<*>
+E542,Mem-info:
+E543,Node <*> DMA free:<*> min:4kB low:8kB high:12kB active:0kB inactive:0kB present:16384kB pages_scanned:<*> all_unreclaimable? yes
+E544,Node <*> DMA: <*> = <*>
+E545,Node <*> HighMem free:<*> min:<*> low:<*> high:<*> active:<*> inactive:<*> present:<*> pages_scanned:<*> all_unreclaimable? <*>
+E546,Node <*> HighMem per-cpu: <*>
+E547,Node <*> Normal free:<*> min:<*> low:<*> high:<*> active:<*> inactive:<*> present:<*> pages_scanned:<*> all_unreclaimable? yes
+E548,Node <*> Normal: <*> = <*>
+E549,Swap cache: add <*> delete <*> find <*> race <*>
+E550,cpu <*> cold: low <*> high <*> batch <*>
+E551,cpu <*> hot: low <*> high <*> batch <*>
+E552,oom-killer: gfp_mask=<*>
+E553,protections[]: <*>
+E554,<*> pages of RAM
+E555,<*> pages swap cached
+E556,<*> reserved pages
+E557,<*> pages shared
+E558,Free swap: <*>
+E559,(<*>) CMD (<*> > <*> <*>
+E560,Updated timestamp for job <*>' to <*>
+E561,"<*>: <*>: fl=<*>, mode=<*>: FIFO: dev=<*>, ino=<*>, nlink=<*>, u/gid=<*>, size=<*>"
+E562,"<*>: <*>: fl=<*>, mode=<*>: SOCK localhost->[[UNIX: <*>]]"
+E563,"<*>: SYSERR(root): queueup: cannot create queue file <*> euid=<*>, fd=-<*>, fp=<*>: No space left on device"
+E564,<*> SYSERR(root): returntosender: cannot select queue for postmaster
+E565,"<*>: low on space (SMTP-DAEMON needs <*> bytes + <*> blocks in <*>), max avail: <*>"
+E566,(root) MAIL (mailed <*> bytes of output but got status <*> )
+E567,"<*>: <*>: fl=<*>, mode=<*>: CHR: dev=<*>, ino=<*>, nlink=<*>, u/gid=<*>, size=<*>"
+E568,Trying to re-exec init
+E569,exiting
+E570,Lustre: Routing socket NAL unloaded (final mem <*>)
+E571,X11 connection from <*> (<*>)
+E572,Local password failed for user #<*>
+E573,PAM password failed for user #<*>
+E574,PAM transaction resulted in error.
+E575,authentication failure; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*>
+E576,check pass; user <*>
+E577,Lustre: <*>:(<*>()) Binding <*> to <*>
+E578,Lustre: <*>:(<*>()) previously skipped <*> similar messages
+E579,"WARNING: DNS lookup failed for ""<*>""."
+E580,smartd is exiting (exit status <*>)
+E581,smartd received signal <*>: Terminated
+E582,Lustre: <*>:(<*>()) showing stack for process <*>
+E583,LustreError: <*>:(<*>) OBD ioctl: device not setup <*>
+E584,LustreError: <*>:(<*>) ASSERTION(eco->eco_refcount == <*>) failed
+E585,LustreError: <*>:(module.c:<*>:kportal_assertion_failed()) LBUG
+E586,LustreError: dumping log to <*>
+E587,lctl R running task <*> (NOTLB)
+E588,Lustre: <*>:(<*>()) Invoked portals upcall <*>
+E589,LustreError: <*>:(<*>()) no device for: <*>
+E590,LustreError: <*>:(<*>()) OBD device <*> still set up
+E591,LustreError: <*>:(<*>) OBD <*> is still busy with <*> references
+E592,"You should stop active file system users, or use the --force option to cleanup."
+E593,LustreError: <*>:(<*>()) previously skipped <*> similar messages
+E594,<*>[<*>]: segfault at <*> rip <*> rsp <*> error <*>
+E595,peer disconnected: SNMPv2-SMI::enterprises.<*>
+E596,ACPI: PM-Timer IO Port: <*>
+E597,mount.panfs warning: mounting panfs in an untested environment!!
+E598,pan_kernel: expected release: <*> release is: <*>
+E599,"ts_ipoib device <*> does not seem to be present, delaying initialization."
+E600,Bringing up interface <*>: <*>
+E601,mount.panfs: panfs is not configured in the kernel
+E602,Instrumentation Service EventID: <*> Redundancy lost Redundancy unit: <*> Redundancy Chassis location: <*> Previous redundancy state was: <*>
+E603,Instrumentation Service EventID: <*> Power supply detected a failure Sensor location: <*> Status Chassis location: <*> Previous state was: <*> Power Supply type: <*> Power Supply state: <*>
+E604,Listener created on port <*>.
+E605,Daemon is running.
+E606,failed
+E607,no server suitable for synchronization found
+E608,wall: user <*> broadcasted <*> lines (<*> chars)
+E609,<*> route add <*> via <*> dev eth0
+E610,WARNING: Could not write <*>: No space left on device
+E611,segfault at <*> rip <*> rsp <*> error <*>
+E612,Instrumentation Service EventID: <*> Voltage sensor detected a failure value Sensor location: <*> Chassis location: Main System Chassis Previous state was: <*> Discrete voltage state: <*>
+E613,Instrumentation Service EventID: <*> Voltage sensor returned to a normal value Sensor location: <*> Chassis location: <*> Previous state was: <*> Discrete voltage state: <*>
+E614,WARNING: Could not chdir to home directory <*>: No such file or directory
+E615,WARNING: Setting tty modes failed: Invalid argument
+E616,"Red Hat, Inc. (Kernel Module GPG key)"
+E617,<*> (Release Date: Fri Jan <*> EST <*>)
+E618,USB support disabled
+E619,: server is down.
+E620,mount to NFS server <*> failed
+E621,Searching for <*> . .
+E622,Skipping customization. <*> not found.
+E623,Kerberos TGT authentication as user <*> accepted for <*>.
+E624,fs_client: Umounting <*> ...
+E625,fs_client_cap: done
+E626,fs_client_cap: starting to scrub the caps
+E627,fs_client_fm: All RPCs returned
+E628,"pan_kmod: done quiescing subdev <*> (""<*>"")"
+E629,many lost ticks.
+E630,Timed out waiting for hotplug event <*> Rebasing to <*>
+E631,/var:
+E632,EXT3-fs: <*>: orphan cleanup on readonly fs
+E633,ext3_orphan_cleanup: deleting unreferenced inode <*>
+E634,usb <*>: device not accepting address <*> error -<*>
+E635,Floppy drive(s): fd0 is <*>
+E636,/tmp: Clearing
+E637,/tmp<*>: Clearing
+E638,EXT3-fs: sda3: <*> orphan inodes deleted
+E639,Configuration file <*> parsed but has no entries (like <*>)
+E640,Unable to monitor any SMART enabled devices. Try debug (-d) option. Exiting...
+E641,- key was been created <*> seconds in future
+E642,"[<*>]: Failed to bring port to ACTIVE for node=<*>, port= <*> no response"
+E643,<*> (pan_sock: timeout)
+E644,"[<*>]: Failed to bring port to <*> for node=<*>, port= <*> mad status <*>"
+E645,"Found <*> no active local ports, check cables"
+E646,no servers reachable
+E647,Instrumentation Service EventID: <*> Fan sensor detected a failure value Sensor location: BMC FAN 4A RPM Chassis location: Main System Chassis Previous state was: Unknown Fan sensor value (in RPM): <*>
+E648,UDP: short packet: From <*> to <*>
+E649,Instrumentation Service EventID: <*> Memory device status is critical Memory device location: <*> Possible memory module event cause:Single bit error logging disabled
+E650,"Error accepting AF_UNIX connection, opened connections: <*> max: <*>"
+E651,Did not receive identification string from <*>
+E652,RPC: giant verf size: <*>
+E653,call_verify: auth check failed
+E654,file-max limit <*> reached
+E655,RRD_update (<*>): opening '<*>': Too many open files in system
+E656,Unable to write meta data for metric <*> to RRD
+E657,"THH(<*>): <*>: print_track_arr: idx=<*>, token=<*>, counter=<*>"
+E658,THH(<*>): <*>: <*>: Device in <*> state
+E659,"[KERNEL_IB][tsIbTavorPortQuery][<*>]<*>: VAPI_query_hca_port_prop failed, return code = -<*> (Fatal error (Local Catastrophic Error))"
+E660,can't open <*>: Too many open files in system
+E661,THH(<*>): <*>: get_fatal_err_syndrome: FW CATASTR ERRBUF[<*>] = <*>
+E662,THH(<*>): <*>[<*>]: XHH_hob_fatal_err_thread: FATAL ERROR DETECTED IN WAKE-UP
+E663,"THH(<*>): <*>[<*>]: XHH_hob_fatal_error: device=<*>, err_type=<*>, syndrome=<*>"
+E664,THH(<*>): <*>[<*>]: XHH_hob_halt_hca: HALT HCA returned <*>
+E665,THH(<*>): <*>[<*>]: XHH_hob_fatal_err_thread: RECEIVED FATAL ERROR WAKEUP
+E666,THH(<*>): <*>: XHH_hob_fatal_error: Fatal Event Syndrome = <*>
+E667,[KERNEL_IB][ib_mad_dispatch][<*>]mad_process failed (<*>) for InfiniHost0 port <*> QPN <*> (class <*> aid <*>)
+E668,[<*>]: Failed to get PortInfo from IB node <*> port <*>
+E669,[<*>]: IB node <*> port <*> had discovery timeout
+E670,[KERNEL_IB][ib_cache_update][<*>]port_query failed (<*>) for <*>
+E671,"[INFO]: Program switch port state to down, node=<*>, port= <*> due to non-responding CA"
+E672,Losing some ticks... checking if CPU frequency changed.
+E673,"nfs: server <*> not responding, still trying"
+E674,nfs: server <*> OK
+E675,call_verify: RPC call version mismatch!
+E676,Your time source seems to be <*> or some driver is hogging interupts
+E677,rip <*>
+E678,warning: many lost ticks.
+E679,TCP: drop open request from <*>
+E680,tput: No value for $TERM and no -T specified
+E681,tput:
+E682,<*> device driver unload failed for kernel <*>
+E683,pan_common: got <*> registering panasas at <*>
+E684,pan_common: load aborted
+E685,"panfs exception: at <*> (unknown), rollback: <*>"
+E686,dcdbas: BIOS Update phys addr: <*>
+E687,Package Release ID=<*> Package Description=<*> Support Log path=<*>
+E688,<*> general protection rip:<*> rsp:<*> error:<*>
+E689,Instrumentation Service EventID: <*> Log size is full Log type: <*>
+E690,Instrumentation Service EventID: <*> Log size is no longer near or at capacity Log type: <*>
+E691,mount.panfs: failed local addresses: #<*>
+E692,Frequency format error in <*>
+E693,Please make sure you have at least <*>
+E694,invcol Error: Not enough space available in <*> folder.
+E695,Instrumentation Service EventID: <*> Memory device status is non-critical Memory device location: <*> Possible memory module event cause:Single bit warning error rate exceeded
+E696,Node <*> Normal free:<*> min:<*> low:<*> high:<*> active:<*> inactive:<*> present:<*> pages_scanned:<*> all_unreclaimable? <*>
+E697,"<*>: page allocation failure. order:<*>, mode:<*>"
+E698,dcdbas failed to allocate memory for BIOS Update
+E699,Package Release ID=<*> Package Description=<*> Support Log path=<*> Exit code =<*> <*> (Failure)
+E700,BIOS update verification was successful. Version expected: <*> Version found: <*>
+E701,Instrumentation Service EventID: <*> Memory device status is critical Memory device location: <*> Possible memory module event cause:<*>
+E702,BIOS update verification failed. Version expected: <*> Version found: <*>
+E703,SCSI error : <*> return code = <*>
+E704,Instrumentation Service EventID: <*> Log size is near or at capacity Log type: <*>
+E705,"THH(<*>): CMD ERROR DUMP. opcode=<*>, opc_mod = <*> exec_time_micro=<*>"
+E706,THH(<*>): HCR dump END
+E707,"THH(<*>): HCR dump, starting at addr <*> size=<*>:"
+E708,THH(<*>): OUT MAILBOX dump END
+E709,"THH(<*>): OUT MAILBOX dump, starting at addr <*> size=<*>:"
+E710,THH(<*>): <*>[<*>]: Failed command <*> (TAVOR_IF_CMD_MAD_IFC): status=<*> (<*> - unexpected error - fatal)
+E711,THH(<*>): <*>[<*>]: list of outstanding tokens:
+E712,"THH(<*>): <*>[<*>]: outstanding i=<*>, token=<*>"
+E713,"THH(<*>): <*>: Command not completed after timeout: cmd=<*>, token=<*>, pid=<*>, go=<*>"
+E714,THH(<*>): <*>[<*>]: XHH_hob_query_port_prop: cmdif returned FATAL
+E715,THH(<*>): [XHH_qpm_process_local_mad]: ERROR on port <*>: <*>
+E716,VIPKL(<*>): [MM_create_mr]:MM_mr_get_keys failed
+E717,THH(<*>): <*>(<*>): [MM_create_mr]:MM_mr_get_keys failed
+E718,THH(<*>): <*>[<*>]: XHH_hob_register_KL(<*>): [MM_create_mr]:MM_mr_get_keys failed
+E719,THH(<*>): <*>: XHH_hob_register_mr: Device in FATAL state
+E720,[KERNEL_IB][ib_mad_dispatch][<*>]:<*> failed
+E721,THH(<*>): <*>[<*>]: <*>]: XHH_hob_register_mr: Device in FATAL state
+E722,VIPKL(<*>[<*>]: XHH_hob_register_mr: Device in FATAL state
+E723,Aborting journal on device <*>
+E724,Buffer I/O error on device <*> logical block <*>
+E725,<*> error (device <*>) in start_transaction: Journal has aborted
+E726,EXT3-fs error (device <*>): ext3_journal_start_sb: Detected aborted journal
+E727,Remounting filesystem read-only
+E728,"end_request: I/O error, dev sda, sector <*>"
+E729,ext3_abort called.
+E730,journal commit I/O error
+E731,lost page write due to I/O error on <*>
+E732,<*> error (device <*>) in <*>: IO failure
+E733,"EXT3-fs error (device <*>): ext3_get_inode_loc: unable to read inode block - inode=<*>, block=<*>"
+E734,__journal_remove_journal_head: freeing b_committed_data
+E735,printk: <*> messages suppressed.
+E736,can't open <*>: Read-only file system
+E737,recv_rply: [<*>] RPC status <*>
+E738,"Can't callback <*> (<*>), giving up."
+E739,"[<*>]: Failed to bring port to ACTIVE for node=<*>, port= <*> mad status <*>"
+E740,(root) BEGIN EDIT (root)
+E741,(root) <*> (root)
+E742,FAIL: rsync service_limit from=<*>
+E743,Kerberos authentication as <*> denied for <*>
+E744,Remote host disconnected: Disconnect requested by <*>
+E745,disconnected by application in remote: '<*>'
+E746,Failed password for <*> from <*> port <*> ssh2
+E747,process `omdiag' is using obsolete setsockopt SO_BSDCOMPAT
+E748,ioctl32(<*> Unknown cmd <*> on <*>
+E749,fatal: the Postfix mail system is not running
+E750,<*>: message-id=<*>
+E751,daemon started -- version <*>
+E752,<*>: uid=<*> from=<*>
+E753,warning: <*>: message has been queued for <*> days
+E754,starting the Postfix mail system
+E755,"<*>: from=<*>, size=<*>, nrcpt=<*> (queue active)"
+E756,"<*>: from=<*>, status=<*>, returned to sender"
+E757,Deleted: <*> messages
+E758,warning: qmgr_active_corrupt: save corrupt file queue active id <*>: No such file or directory
+E759,warning: qmgr_active_done_3_generic: remove <*> from active: No such file or directory
+E760,warning: open active <*>: No such file or directory
+E761,terminating on signal <*>
+E762,stopping the Postfix mail system
+E763,fatal: uid=<*>: malformed input
+E764,send response: Error building <*> representation (<*>)
+E765,sda3: <*> orphan inodes deleted
+E766,deleting unreferenced inode <*>
+E767,"warning: stdin: unexpected EOF in data, record type <*> length <*>"
+E768,EXT3-fs error (device <*>): ext3_get_inode_loc: <*> journal on device <*>.
+E769,<*> (<*>): rejecting I/O to offline device
+E770,"unable to read inode block - inode=<*>, block=<*>"
+E771,megaraid mbox: critical hardware error!
+E772,"megaraid: hw error, cannot reset"
+E773,megaraid: resetting the host...
+E774,scsi: Device offlined - not ready after error recovery: host <*> channel <*> id <*> lun <*>
+E775,gssapi authentication failed. Login to account <*> not allowed or account non-existent.
+E776,kerberos-<*> authentication failed. Login to account <*> not allowed or account non-existent.
+E777,Remote host disconnected: No further authentication methods available.
+E778,no more authentication methods on remote: '<*>'
+E779,DIALUP AT ttyS0 BY <*>
+E780,usb <*>: usbfs: USBDEVFS_CONTROL failed cmd <*> rqt <*> rq <*> len <*> ret <*>
+E781,Cannot open file <*> for writing (Too many open files)
+E782,"<*> accept() failed, <*>"
+E783,mount to NFS server <*> failed: server is down.
+E784,"mount.panfs warning: couldn't ping address <*> using <*>,"
+E785,[<*>]: Set LID failed because NO RESPONSE
+E786,"[<*>]: Failed to set LID to CA=<*>, port=<*>"
+E787,"[<*>]: Failed to discover port - GUID=<*>, port=<*>"
+E788,THH(<*>): IF_CMD_STAT_DDR_MEM_ERR - memory error
+E789,THH(<*>): <*>[<*>]: XHH_hob_create: CMD_error in XHH_cmd_SYS_EN (<*>)
+E790,THH(<*>): modprobe[<*>]: <*> Failed creating THH hob for device <*> in index <*>
+E791,Tavor HCA Driver: probe of <*> failed with error <*>
+E792,Bootdata ok (command line is ro root=LABEL=/<*> tsc console==<*> console=<*> rhgb quiet)
+E793,"[ib_sm_discovery.c:<*>]: Failed to get PORT GUID for CA=<*>, port=<*>, no response"
+E794,"[<*>]: Failed to negotiate MTU, op_vl for node=<*>, port= <*> no response"
+E795,mount.panfs error: cannot find object indicated by path <*> (<*> (<*>: <*>))
+E796,pan_kernel: expected release: <*>.EL.rootsmp release is: <*> mount.panfs: mount.panfs warning: mounting panfs in an untested environment!!
+E797,"usb <*>: USB disconnect, address <*>"
+E798,tftpd: read: Connection refused
+E799,active:<*> present:<*> pages_scanned:<*> all_unreclaimable? <*>
+E800,Node <*> min:<*> low:<*> high:<*> active:<*> inactive:<*> present:<*> pages_scanned:<*> all_unreclaimable? <*>
+E801,Call Trace:<*> <*>
+E802,<*> inactive:<*> present:<*> pages_scanned:<*> all_unreclaimable? <*>
+E803,high <*> batch <*>
+E804,protectih <*>
+E805,<*> HighMem per-cpu: empty
+E806,"rpc: request timed out, request <*> pan_rm_get_active_mgrs_per_chunk_fast_rpc_v1 (sync), to <*>"
+E807,<*> pages_scanned:<*> all_unreclaimable? <*>
+E808,<*> min:128kB low:256kB high:384kB active:0kB inactive:0kB present:0kB pages_scanned:<*> all_unreclaimable? no
+E809,low <*> high <*> batch <*>
+E810,<ffffffffa0470d04>{:panfs:pan_sock_linux_kernel_sock_c <*>
+E811,Lustre: Lustre Lite Client File System; <*>
+E812,Local disconnected: Connection closed by remote host.
+E813,pan_ips: error -- cmd_destroy: destroying aborted (rc=<*> (IPS: session got unknown error callback)) command <*> (<*>)
+E814,pan_ips: error -- cmd_destroy: invoking callback on aborted (rc=<*> (IPS: session got unknown error callback)) command <*>
+E815,rpc: poll response for unknown request <*>
+E816,cannot lock <*> - another mom running
+E817,pbs_mom <*>
+E818,MOSAL(<*>): file_p = <*>
+E819,MOSAL(<*>): map_list = <*>
+E820,MOSAL(<*>): <*>: dump iobuf at <*> :
+E821,MOSAL(<*>): pid=<*>
+E822,MOSAL(<*>): req_perm = <*> | WRITE
+E823,MOSAL(<*>): xhpl[<*>]: <*>: MOSAL_mlock_iobuf failed - MT_ENORSC
+E824,MOSAL(<*>): <*>: priv_mosal_mlock: could not find mm=<*> (pid=<*>) in the hash
+E825,MOSAL(<*>): <*>[<*>]: MOSAL_mlock_iobuf: Failed (<*>) priv_mosal_mlock for addr=<*> size=<*>
+E826,THH(<*>): XHH_mrwm_register_internal: rc=<*>
+E827,"THH(<*>): <*>[<*>]: MOSAL_iobuf_register failed: va=<*>, size=<*> (-<*>:MT_ENORSC"
+E828,VIPKL(<*>): Inside CQM_create_cq: Unable to register HH CQ. hh_ret = <*>
+E829,"<*>: SYSERR(root): collect: Cannot write <*> (<*>, uid=<*>, gid=<*>): Read-only file system"
+E830,"<*>: SYSERR(root): queueup: cannot create queue file <*> euid=<*>, fd=-<*>, fp=<*>: Read-only file system"
+E831,<*>: host <*>[<*>] said: <*> (in reply to MAIL FROM command)
+E832,Package Release ID=<*> Package Description=<*> <*> Support Log path=/<*> Exit code = <*> (<*>)
+E833,root login denied for user '<*>'.
+E834,loaded (max <*> devices)
+E835,Microsoft Joliet Level <*>
+E836,e1000: <*> e1000_watchdog: NIC Link is Down
+E837,Hyper-Threading is disabled
+E838,Bootdata ok (command line is initrd=/<*> console=<*> console=<*> BOOT_IMAGE=/<*> )
+E839,Kernel command line: initrd=<*> console=<*> console=<*> BOOT_IMAGE=<*>
+E840,SysRq : HELP : loglevel0-<*> reBoot Crash tErm kIll saK showMem powerOff showPc unRaw Sync showTasks Unmount shoWcpus
+E841,[<*>]: Failed to GetSwitchInfo(guid=<*> LID=<*>) for checking SwitchInfo:port_state_change
+E842,[<*>]: hop_count: <*> direct_path: <*>
+E843,RAMDISK: Compressed image found at block <*>
+E844,checking if image is <*> isn't (no cpio magic); looks like an <*>
+E845,nfs warning: mount version older than kernel
+E846,"mount: according to mtab, <*> is already mounted on <*>"
+E847,mount: <*> already mounted or <*> busy
+E848,mount.panfs: couldn't create mtab lock file: <*> errno: <*>
+E849,dcevt32d startup <*>
+E850,dcsnmp32d startup <*>
+E851,dcstor32d startup <*>
+E852,omsad32 startup <*>
+E853,mount: special device LABEL=<*> does not exist
+E854,access denied for user <*>' from <*>
+E855,(root) CMD (<*> <*> > /dev/null)
+E856,Could not open lock file <*> disallowing console access
+E857,[<*>]: Failed to set MFT to zero for switch=<*>
+E858,<*>: Initial APIC ID: <*> Physical Processor ID: <*>
+E859,(root) CMD (<*> <*> <*> > <*>)
+E860,error binding to socket: Address already in use
+E861,NOTE: snmpd must be restarted to activate changes to <*>
+E862,error creating <*>: No space left on device
+E863,<*>: disagrees about version of symbol struct_module
+E864,<*> Keyboard on <*> reports too many keys pressed.
+E865,<*> key generation succeeded
+E866,Determining IP information for <*>...
+E867,ensuring time is synced
+E868,<*> : updated <*>
+E869,DHCPACK from <*>
+E870,DHCPDISCOVER on eth0 to <*> port <*> interval <*>
+E871,DHCPREQUEST on eth0 to <*> port <*>
+E872,bound to <*> -- renewal in <*> seconds.
+E873,done.
+E874,DHCPREQUEST for <*> from <*> via eth1: unknown lease <*>.
+E875,Kickstart: convert to static ip on boot
+E876,loop: loaded (max <*> devices)
+E877,"EXT2-fs warning: mounting unchecked fs, running e2fsck is recommended"
+E878,Can't find a valid FAT filesystem on dev <*>
+E879,rpc.statd startup <*>
+E880,open (<*>): Stale NFS file handle
+E881,System type not supported
+E882,"Failed to start message bus: The pid file <*> exists, if the message bus is not running, remove this file"
+E883,messagebus <*>
+E884,can't open <*>: Stale NFS file handle
+E885,DHCPOFFER from <*> dhclient: DHCPREQUEST on eth0 to <*> port <*>
+E886,"the NTP socket is in use, exiting"
+E887,getpwnam failed for <*>
+E888,Instrumentation Service EventID: <*> Voltage sensor detected a failure value Sensor location: BMC <*> PG Chassis location: Main System Chassis Previous state was: Unknown Discrete voltage state: Bad
+E889,Instrumentation Service EventID: <*> Voltage sensor detected a failure value Sensor location: <*> Riser <*> Chassis location: <*> Previous state was: <*> Discrete voltage state: <*>
+E890,Instrumentation Service EventID: <*> Voltage sensor returned to a normal value Sensor location: <*> Riser <*> Chassis location: <*> Previous state was: <*> Discrete voltage state: <*>
+E891,Instrumentation Service EventID: <*> Voltage sensor detected a failure value Sensor location: <*> VCORE Chassis location: <*> Chassis Previous state was: <*> (Normal) Discrete voltage state: <*>
+E892,Instrumentation Service EventID: <*> Voltage sensor <*> a <*> value Sensor location: <*> Chassis location: Main System Chassis Previous state was: <*> Discrete voltage state: <*>
+E893,Instrumentation Service EventID: <*> Voltage sensor <*> value Sensor location: BMC <*> PG Chassis location: Main System Chassis Previous state was: <*> Discrete voltage state: <*>
+E894,Instrumentation Service EventID: <*> Voltage sensor returned to a normal value Sensor location: BMC <*> PG Chassis location: Main System Chassis Previous state was: <*> (<*>) Discrete voltage state: <*>
+E895,Instrumentation Service EventID: <*> Voltage sensor detected a failure value Sensor location: <*> VCORE Chassis location: <*> Chassis Previous state was: <*> Discrete voltage state: <*>
+E896,error: lastlog_get_entry: Error reading from <*>: Input/output error
+E897,syslogin_perform_logout: logout() returned an error
+E898,Received disconnect from <*>: <*>: Corrupted MAC on input.
+E899,Kickstart Install: Setup to become a Tbird <*> node
+E900,"mount: <*> failed, reason given by server: Permission denied"
+E901,Kickstart: <*>
+E902,THH(<*>): XHH_mrwm_register_mr: rc=<*>
+E903,THH(<*>): <*>[<*>]: alloc_reg_pages: rFAILED register_pages
+E904,Aborted
+E905,Can't open timestamp file for job <*>: Read-only file system
+E906,<*>: SYSERR(root): Error writing control file <*>: No space left on device
+E907,<*>: SYSERR(root): putbody: write error: No space left on device
+E908,processor at <*>
+E909,disk at <*>
+E910,<*>: mkdir failed: Read-only file system
+E911,Authentication refused: bad ownership or modes for directory <*>
+E912,<*> bad udp checksums in <*> packets
+E913,bogus UDP packet length: <*>
+E914,"Uhhuh. NMI received. Dazed and confused, but trying to continue"
+E915,You probably have a hardware problem with your RAM chips
+E916,Instrumentation Service EventID: <*> Memory device status is <*> Memory device location: <*> Possible memory module event cause:<*>
+E917,can't open <*>: Permission denied
+E918,Failed password for invalid user <*> from ::ffff:<*> port <*> ssh2
+E919,<*> more authentication failure; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*>
+E920,Disconnecting: Corrupted MAC on input.
+E921,"panfs exception: at <*> (fmm: object ID/name mismatch), rollback: <*>"
+E922,pan_sam: I-<*>: error report: cap_handle=<*> op=<*> op_offset=<*> op_length=<*> action_mask=<*> cap_offset=<*> cap_length=<*>
+E923,pan_sam: I-<*>: error report: failure <*>: <*>(OBSD) osd_op=<*> offset=<*> length=<*> error=<*> (OBSD: Object not found)
+E924,"panfs exception: at <*> (SM: object not found), rollback: <*>"
+E925,FATAL: Error inserting ts_ipoib (<*>): No such device
+E926,ts_ip2pr: Unknown symbol <*>
+E927,execvp: No such file or directory
+E928,<*> startup failed
+E929,INFO: located parameter '<*>'
+E930,INFO: parameter <*> assigned int value <*>
+E931,INFO: starting Moab Workload Manager version <*> ##################
+E932,INFO: detected array index '<*>'
+E933,INFO: parameter <*> not processed
+E934,INFO: string <*> -> <*>
+E935,WARNING: cannot load checkpoint file '<*>'
+E936,ERROR: unexpected <*> 'SYSCFG' detected
+E937,INFO: CLASSCFG[<*>] set to FSWEIGHT <*>
+E938,INFO: CLASSCFG[nw] set to MAXNODE=<*>
+E939,INFO: new class <*> added
+E940,<*> INFO: filename only returned '<*>'
+E941,12/06 <*> INFO: pathname returned '/<*>'
+E942,INFO: child process in background
+E943,INFO: executing scheduler from <*> under UID <*> GID <*>
+E944,INFO: new file <*> opened
+E945,INFO: opened service socket on port <*>
+E946,MAcct[<*>] <*>
+E947,MJobTraceBuffer[<*>] <*>
+E948,MJob[<*>] <*>
+E949,MNode[<*>] <*>
+E950,MRsv[<*>] <*>
+E951,SRsv[ <*>] <*>
+E952,starting moab-<*>.3b1-snap.<*> version Moab Workload Manager (PID: <*>) on <*>
+E953,INFO: <*>
+E954,WARNING: cannot load FS file <*> for slot <*>
+E955,WARNING: cannot open FS data file '<*>'
+E956,INFO: parent is exiting
+E957,INFO: node min value: <*> distance: <*> step: <*>
+E958,INFO: node steps eliminated: <*>
+E959,INFO: starting new day: <*>
+E960,WARNING: cannot create statfile '<*>'
+E961,INFO: PBS data updated for iteration <*>
+E962,WARNING: cannot record <*> stats
+E963,"[<*>] <*>: (P:<*>,S:<*>,M:<*>,D:<*>) [<*>][<*>][[<*>]]<*> C:[<*>] <*>"
+E964,INFO: P[ALL]: Total <*> Up <*> Idle <*> Active <*>
+E965,INFO: current util[<*>]: <*> (<*>%) PH: <*>% active jobs: <*> of <*> (completed: <*>)
+E966,Unknown username <*> in message bus configuration file
+E967,"megaraid abort: <*>[<*>], fw owner"
+E968,megaraid mbox: Wait for <*> commands to complete:<*>
+E969,megaraid mbox: reset sequence completed successfully
+E970,megaraid: <*> outstanding commands. Max wait <*> sec
+E971,megaraid: aborting-<*> cmd=<*> <*> t=<*> l=0>
+E972,THH(<*>): <*>[<*>]: XHH_cmd_eventh: could not find context by token. token=<*>
+E973,FATAL ERROR: Creating listener failed: port <*> probably already in use!
+E974,<*> INFO: pathname returned '<*>'
+E975,nfs_statfs: statfs error = <*>
+E976,LoginGraceTime exceeded.
+E977,EXT3-fs error (device <*>): ext3_find_entry: reading directory <*> offset <*>
+E978,Service <*> failed to start and is deactivated.
+E979,bind failed (Address already in use (errno = <*>)). service = <*>
+E980,modprobe: Can't locate module <*>
+E981,"eadmin1: <*> Fault Status assert (Drive Array,Slot/Connector Number: <*>)"
+E982,warning: master_wakeup_timer_event: service <*>: Too many open files in system
+E983,fatal: scan_dir_push: open directory <*>: Too many open files in system
+E984,warning: process <*> pid <*> exit status <*>
+E985,warning: <*> bad command startup -- throttling
+E986,<*> error (device <*>): <*>: Abort forced by user
+E987,[CONF]: [super]: copy running-config <*>:startup-config
+E988,[CONF]: [super]: config no ib sm subnet-prefix <*>
+E989,[CONF]: [super]: config ib sm subnet-prefix <*>
+E990,[INFO]: IB MGR sent save config command to SM (<*>)
+E991,Instrumentation Service EventID: <*> BMC Ambient Temp Main System Chassis <*>
+E992,[CONF]: [super]: config ntp server-one <*>
+E993,[CONF]: [super]: syslog-server <*>
+E994,"THH(<*>): handle_eqe_ib_events: QP event on qpn= <*> event type is VAPI_LOCAL_WQ_ACCESS_VIOL_ERROR (<*>), syndrome=<*>"
+E995,tty1: can't exec <*>: Input/output error
+E996,[FATAL]: _ib_smSetSmCapability: ioctl(TS_IB_IOCSPORTINFO) code=<*>
+E997,mount: can't get address for <*>
+E998,The <*> profile is still in active development and requires
+E999,some packages still in <*> or <*> and is not yet ready for user testing.
+E1000,"sam raid obsd error on read: local_status <*> (RPC: No response within the timeout period), obsd_error <*> (Success) virtual object <*> index <*> stor_op <*> component device <*>(OBSD)"
+E1001,"obsd_client: obsd_client: command timed out SETATTR options=<*> obj_id=<*>-xGf5edfff4-<*> get_attributes=<*> set_attributes=<*> realmname panfs1 dev_id=<*> flags=<*> res_buffer=(<*>) callback(<*>, <*> <*>) allocated_by_sam=<*>"
+E1002,pan_ips: error -- IPS command timeout command timed out expire_time=<*> now=<*> lifetime=<*> grace_timeouts=<*> cd=<*> session=<*> (initiator:<*> <-> target-OSD:<*>) id=(<*>)
+E1003,pan_ips: error -- cmd_destroy: destroying aborted (rc=<*> (IPS: command timed out)) command <*>
+E1004,pan_ips: error -- cmd_destroy: destroying timed out command cd=<*>
+E1005,pan_ips: error -- cmd_destroy: invoking callback on aborted (rc=<*> (IPS: command timed out)) command <*>
+E1006,"obsd_client: obsd_client: command timed out <*> options=<*> obj_id=<*>-xGf5edfff4-<*> starting_byte=<*> length=<*> get_attributes=<*> realmname panfs1 dev_id=<*> flags=<*> res_buffer=(<*>) callback(<*>, <*> <*>) allocated_by_sam=<*>"
+E1007,"obsd_client: obsd_client: command timed out READ options=<*> obj_id=<*>-xGf5edfff4-<*> starting_byte=<*> length=<*> get_attributes=<*> realmname panfs1 dev_id=<*> flags=<*> res_buffer=(<*>) callback(<*>, <*> <*>) allocated_by_sam=<*>"
+E1008,"pan_ips: error -- cmd login netaddr connection create done, <*> (pan_sock: timeout), err_loc=<*> <*> target_address=<*>"
+E1009,"server <*> not responding, still trying"
+E1010,pan_sam: I-<*>: error report: failure <*>: <*>(OBSD) osd_op=<*> offset=<*> length=<*> error=<*> (RPC: No response within the timeout period)
+E1011,pan_rpc_native_poll_req: unable to send poll pkt <*> (pan_sock: broken pipe)
+E1012,"rpc: pan_rpc_request_timeout_engine poll request failed, state <*> event <*> action <*> rc=<*> (pan_sock: connection reset by peer)"
+E1013,"rpc: pan_rpc_request_timeout_engine poll request failed, state <*> event <*> action <*> rc=<*> (pan_sock: broken pipe)"
+E1014,"rpc: request timed out, request <*> (async), to (peer addr not available)"
+E1015,pan_ips: error -- IPS command timeout command timed out expire_time=<*> now=<*> lifetime=<*> grace_timeouts=<*> cd=<*> session=<*> (connection info not avail <*> <*>: <*> not <*>)) id=<*>)
+E1016,"pan_ips: error -- cmd <*> (pan_sock: connection reset by peer), err_loc=<*>, <*>"
+E1017,pan_ips: error -- cmd_timeout_task_query: couldn't send task_query <*> (pan_sock: connection reset by peer)
+E1018,"pan_ips: error -- tx sched dequeue and send mod, <*> (pan_sock: connection reset by peer), err_loc=<*>, <*>"
+E1019,"pan_ips: error -- tx sched send next, <*> (pan_sock: connection reset by peer), err_loc=<*>, <*>"
+E1020,"pan_ips: error -- tx sched send, <*> (pan_sock: connection reset by peer), err_loc=<*>, <*>"
+E1021,"sam raid obsd error on write: local_status <*> (rmm: The requested service is unavailable due to the fact that the blade it resides upon is currently not available, the realm is offline, or the service itself is not active), obsd_error <*> (Success) virtual object <*> index <*> stor_op <*> component device <*>(OBSD)"
+E1022,"pan_sam: I-<*>: error report: failure <*>: <*>(<*>) osd_op=<*> offset=<*> length=<*> error=<*> (<*>: The requested service is unavailable due to the fact that the blade it resides upon is currently not available, the realm is offline, or the service itself is not active)"
+E1023,pan_sam: I-<*>: unable to report I/O error(s) to SM <*>(SM): <*> (SM: object is currently unavailable due to OSD failures)
+E1024,fs_client: end_write_length > pannode->attribs.cached_length (<*> > <*>)
+E1025,"obsd_client: obsd_client: command timed out GETATTR options=<*> obj_id=<*>-xGf5edfff4-<*> get_attributes=<*> realmname panfs1 dev_id=<*> flags=<*> res_buffer=(<*>) callback(<*>, <*> <*>) allocated_by_sam=<*>"
+E1026,server <*> OK
+E1027,fs_client_writepage: llapi_io_sync failed (<*> (<*>)); data <*> be dropped
+E1028,"panfs exception: at <*> <*> (SM: unspecified internal error), rollback: <*>"
+E1029,fs_client_release: last call to write_page on object <*> failed with <*> (SM: unspecified internal error); data <*> be dropped (line <*>)
+E1030,"pan_rpc: Unable to send reply: peer addr not available <*> (RPC: binding was already destroyed, it has already been released)"
+E1031,CR2: <*> CR3: <*> CR4: <*>
+E1032,CS: <*> DS: <*> ES: <*> CR0: <*>
+E1033,FS: <*>(<*>) GS:<*>(<*>) knlGS:<*>
+E1034,Modules linked in: <*>
+E1035,Oops: <*> [<*>] SMP
+E1036,PML4 <*> PGD <*> PMD <*>
+E1037,Pid: <*> comm: kpanfs_dispatch Tainted: PF <*>
+E1038,Process <*> (pid: <*> threadinfo <*> task <*>)
+E1039,R10: <*> R11: <*> R12: <*>
+E1040,R13: <*> R14: <*> R15: <*>
+E1041,RAX: <*> RBX: <*> RCX: <*>
+E1042,RBP: <*> R08: <*> R09: <*>
+E1043,RDX: <*> RSI: <*> RDI: <*>
+E1044,RSP: <*> EFLAGS: <*>
+E1045,Unable to handle kernel <*> pointer dereference at <*> RIP:
+E1046,"pan_ips: error -- cmd login netaddr connection create done, <*> (pan_sock: network unreachable), err_loc=<*> <*> target_address=<*>"
+E1047,"pan_ips: error -- nexus initiator connect callback, <*> (pan_sock: network unreachable), err_loc=<*>, <*>"
+E1048,Osa: Leaf <*> is reporting fiber latch fault condition on port <*>
+E1049,Osa: Leaf <*> is reporting fiber latch overcurrent condition on port <*> of the (Invalid Ptr)
+E1050,execvp: Permission denied
+E1051,Unmounting PanFS filesystems: <*>
+E1052,umount2: Device or resource busy
+E1053,umount: <*>: device is busy
+E1054,"Unable to listen for broadcasts, no broadcast interfaces available"
+E1055,"bind() fd <*> family <*> port <*> addr ::, <*>=<*> flags=<*> fails: Address already in use"
+E1056,sendto(<*>): Bad file descriptor
+E1057,"obj_id: <*> mgr_id: <*> cb_id: <*> cb_type: <*> desired_cb_type: <*> offset:<*>, length:<*>, flags:<*>, args_flags: <*>"
+E1058,"panfs exception: at <*> (ptp: Node not yet ready to respond), rollback: <*>"
+E1059,"panfs exception: at <*> (ptp: Node not yet ready to respond), unknown error:(<*>), rollback: <*>"
+E1060,"pan_ips: error -- cmd <*> (pan_sock: timeout), err_loc=<*>, <*>"
+E1061,"pan_ips: error -- tx sched dequeue and send mod, <*> (pan_sock: timeout), err_loc=<*>, <*>"
+E1062,"pan_ips: error -- tx sched send next, <*> (pan_sock: timeout), err_loc=<*>, <*>"
+E1063,"pan_ips: error -- tx sched send, <*> (pan_sock: timeout), err_loc=<*>, <*>"
+E1064,fs_client_release: last call to write_page on object <*> failed with <*> (fs client: Interrupted system call); data <*> be dropped (line <*>)
+E1065,fs_client_writepage: llapi_io_sync failed (<*> (<*>: <*>)); data <*> be dropped
+E1066,pan_ips: error -- cmd_destroy: invoking callback on aborted (rc=<*> (pan_sock: <*>)) command <*>
+E1067,"pan_ips: error -- worker initiator write callback, <*> (pan_sock: timeout), err_loc=<*>, <*>"
+E1068,<*>: <*>: sender notify: Warning: could not send message for past <*> hours
+E1069,[<*>]: Failed to read MFT for switch=<*>
+E1070,foo
+E1071,mount: fs type <*> not supported by kernel
+E1072,<*>: Losing <*>: savemail panic
+E1073,<*>: SYSERR(root): savemail: cannot save rejected email anywhere
+E1074,recv_rply: can't decode RPC message!
+E1075,[CONF]: [super]: config <*>
+E1076,[CONF]: [super]: config snmp-server enable traps authentication <*>
+E1077,Device: <*> SMART Failure: <*>
+E1078,Sending warning via mail to <*> ...
+E1079,Warning via mail to <*>: successful
+E1080,"panfs exception: at l_supe.c:<*>, <*> (rmm: Rejecting mount request from client with badly unsynced clock.), unknown error:(<*>), rollback: <*>"
+E1081,panfs mount: error: problem contacting up realm <*> (rmm: Rejecting mount request from client with badly unsynced clock.)
+E1082,Osa: MAX7311: getPortValue failed port=<*> location=<*> ra=<*>
+E1083,NOQUEUE: SYSERR(root): can not chdir(<*>): Permission denied
+E1084,Kerberos authentication as user <*> accepted for <*>
+E1085,"Info fld=<*>, Current sda: sense key Hardware Error"
+E1086,command = <*> Unit Ready <*>
+E1087,mptscsih: ioc0: attempting task abort! (sc=<*>)
+E1088,<*> : destination target <*> lun <*>
+E1089,command = <*> (<*>) <*> db <*>
+E1090,mptbase: ioc0: IOCStatus(<*>): SCSI Task Terminated
+E1091,EXT3-fs error (device <*>): read_inode_bitmap: Cannot read inode bitmap - block_group = <*> inode_bitmap = <*>
+E1092,Lustre: <*>:(import.c:<*>:ptlrpc_set_import_discon()) OSC_#<*>: connection lost to <*>
+E1093,"LustreError: <*>:(<*>()) ### lock timed out (enqueued <*> ago), entering recovery for <*> ns: <*> lock: <*> lrc: <*> mode: --/<*> res: <*> rrc: <*> type: EXT [<*>] (req <*>) flags: <*> remote: <*> expref: <*> pid: <*>"
+E1094,LustreError: Connection to service <*> via nid <*> was lost; in progress operations using this service <*> wait for recovery to complete.
+E1095,Lustre: Connection restored to service <*> using nid <*>.
+E1096,<*> device driver built for kernel <*>
+E1097,statd running as root. chown <*> to <*>
+E1098,dcdbas device driver build failed for kernel <*> DKS failed to find kernel source at <*> DKS requires kernel source to build device drivers.
+E1099,FATAL: Could not load <*>: No such file or directory
+E1100,Server listening on <*> port <*>.
+E1101,dcdbas device driver build failed for kernel <*> Check <*> for build error.
+E1102,invcol Error: Cannot create directory <*> Please ensure there
+E1103,is enough space.
+E1104,VIPKL(<*>): <*>: make_iobuf: MOSAL_iobuf_register failed: va=<*>=<*>
+E1105,Bootdata ok (command line is initrd=<*> console=<*> console=<*> quiet BOOT_IMAGE=<*> )
+E1106,Kernel command line: initrd=<*> console=<*> console=<*> quiet BOOT_IMAGE=<*>
+E1107,VIPKL( failed
+E1108,FATAL state

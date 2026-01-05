@@ -1,0 +1,273 @@
+EventId,EventTemplate
+E1,Registered signal handlers for <*>
+E2,Changing view acls to: <*>
+E3,Changing modify acls to: <*>
+E4,"SecurityManager: authentication disabled; ui acls disabled; users with view permissions: Set(yarn, curi); users with modify permissions: Set(yarn, curi)"
+E5,Slf4jLogger started
+E6,Starting remoting
+E7,Remoting started; listening on addresses :[<*>]
+E8,Successfully started service <*> on port <*>
+E9,Created local directory at <*>
+E10,MemoryStore started with capacity <*>
+E11,Connecting to driver: <*>
+E12,Successfully registered with driver
+E13,Starting executor ID <*> on host <*>
+E14,Server created on <*>
+E15,Trying to register BlockManager
+E16,Registered BlockManager
+E17,Got assigned task <*>
+E18,Running task <*> in stage <*> (TID <*>)
+E19,Started reading broadcast <*>
+E20,Block <*> stored as bytes in memory (estimated size <*> free <*> <*>)
+E21,Reading broadcast variable <*> took <*> ms
+E22,"Block <*> stored as values in memory (estimated size <*> KB, free <*> KB)"
+E23,Input split: <*>
+E24,"mapred.<*> is deprecated. Instead, use mapreduce.<*>"
+E25,Times: total = <*> boot = <*> init = <*> finish = <*>
+E26,Finished task <*> in stage <*> (TID <*>). <*> bytes result sent to driver
+E27,Driver commanded a shutdown
+E28,MemoryStore cleared
+E29,BlockManager stopped
+E30,An unknown (mesos-slave-<*>) driver disconnected.
+E31,Driver <*> disassociated! Shutting down.
+E32,Shutdown hook called
+E33,Shutting down remote daemon.
+E34,ApplicationAttemptId: <*>
+E35,Starting the user application in a separate Thread
+E36,Waiting for spark context initialization
+E37,Running Spark version <*>
+E38,Registering MapOutputTracker
+E39,Adding filter: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+E40,Started SelectChannelConnector@<*>
+E41,Started SparkUI at <*>
+E42,"Registering block manager <*> with <*> GB RAM, BlockManagerId(driver, <*>)"
+E43,ApplicationMaster registered as NettyRpcEndpointRef(<*>)
+E44,Connecting to ResourceManager at mesos-master-<*>
+E45,Registering the ApplicationMaster
+E46,"Will request <*> executor containers, each with <*> cores and <*> MB memory including <*> MB overhead"
+E47,"Container request (host: Any, capability: <*> vCores:<*>)"
+E48,Started progress reporter thread with (heartbeat : <*> initial allocation : <*>) intervals
+E49,Received new token for : <*>
+E50,Launching container <*> for on host <*>
+E51,Launching ExecutorRunnable. driverUrl: <*> executorHostname: <*>
+E52,Starting Executor Container
+E53,"Received <*> containers from YARN, launching executors on <*> of them."
+E54,Setting up ContainerLaunchContext
+E55,Preparing Local resources
+E56,"Prepared Local resources Map(__spark__.jar -> resource <*> size: <*> timestamp: <*> type: FILE visibility: PRIVATE, <*> -> resource <*> size: <*> timestamp: <*> type: FILE visibility: PRIVATE, <*> -> resource <*> size: <*> timestamp: <*> type: FILE visibility: PRIVATE)"
+E57,Opening proxy : mesos-slave-<*>
+E58,Opening proxy : mesos-<*>
+E59,Registered executor NettyRpcEndpointRef(null) (mesos-slave-<*>) with ID <*>
+E60,Registered executor NettyRpcEndpointRef(null) (mesos-<*>) with ID <*>
+E61,"Registering block manager <*> with <*> GB RAM, BlockManagerId(<*>, <*> <*>)"
+E62,SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: <*>
+E63,YarnClusterScheduler.postStartHook done
+E64,Added <*> in memory on <*> (size: <*> free: <*> <*>)
+E65,Created broadcast <*> from <*> at <*>
+E66,Total input paths to process : <*>
+E67,Starting job: collect at <*>
+E68,Got job <*> (collect at <*>) with <*> output partitions
+E69,Final stage: ResultStage <*> (collect at <*>)
+E70,Missing parents: List(<*>)
+E71,"Submitting ResultStage <*> at collect at pnmf4.py:<*>), which has no missing parents"
+E72,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at collect at <*>)
+E73,Adding task set <*> with <*> tasks
+E74,"Starting task <*> in stage <*> (TID <*> mesos-<*>, partition <*> bytes)"
+E75,Finished task <*> in stage <*> (TID <*>) in <*> ms on mesos-<*> (<*>)
+E76,ResultStage <*> (collect at <*>) finished in <*> s
+E77,"Removed TaskSet <*> whose tasks have all completed, from pool"
+E78,Job <*> finished: collect at <*> took <*> s
+E79,Invoking stop() from shutdown hook
+E80,stopped o.s.j.s.<*>
+E81,Stopped Spark web UI at <*>
+E82,Asking each executor to shut down
+E83,MapOutputTrackerMasterEndpoint stopped!
+E84,BlockManagerMaster stopped
+E85,OutputCommitCoordinator stopped!
+E86,Successfully stopped SparkContext
+E87,Unregistering ApplicationMaster with SUCCEEDED
+E88,Remote daemon shut down; proceeding with flushing <*>.
+E89,Waiting for application to be successfully unregistered.
+E90,Remoting shut down.
+E91,Deleting staging directory <*>
+E92,Deleting directory <*>
+E93,An unknown <*> driver disconnected.
+E94,Block <*> stored as <*> in memory (estimated size <*> free <*>)
+E95,Exception in connection from <*>
+E96,Still have <*> requests outstanding when connection from mesos-slave-<*> is closed
+E97,Failed while starting block fetches
+E98,Retrying fetch <*> for <*> outstanding blocks after <*> ms
+E99,Found inactive connection to <*> creating a new one.
+E100,Exception while beginning fetch of <*> outstanding blocks (after <*> retries)
+E101,"Failed to fetch remote block <*> from BlockManagerId(<*>, <*> <*>) (failed attempt <*>)"
+E102,RECEIVED SIGNAL <*>: SIGTERM
+E103,Executor is trying to kill task <*> in stage <*> (TID <*>)
+E104,Executor killed task <*> in stage <*> (TID <*>)
+E105,Still have <*> requests outstanding when connection from <*> is closed
+E106,Exception while beginning fetch of <*> outstanding blocks
+E107,Incomplete task interrupted: Attempting to kill Python Worker
+E108,Failed to send RPC <*> to mesos-slave-<*>: java.nio.channels.ClosedChannelException
+E109,Error sending message [message = <*>(<*>)] in <*> attempts
+E110,org.apache.spark.SparkException: Exception while starting container <*> on host <*>
+E111,"Completed container <*> on host: <*> (state: COMPLETE, exit status: <*>)"
+E112,Container marked as failed: <*> on host: <*> Exit status: -<*>. Diagnostics: Container <*> since it was <*>
+E113,Asked to remove non-existent executor <*>
+E114,"Removed <*> on <*> in memory (size: <*> KB, free: <*> GB)"
+E115,Cleaned accumulator <*>
+E116,Starting job: count at <*>
+E117,Registering RDD <*> (reduceByKey at <*>)
+E118,Parents of final stage: List(ShuffleMapStage <*>)
+E119,Stage <*> contains a task of very large size (<*>). The maximum recommended task size is <*> KB.
+E120,Lost task <*> in stage <*> (TID <*>): org.apache.spark.api.python.PythonException: Traceback (most recent call last):
+E121,Lost task <*> in stage <*> (TID <*>) on executor <*>: org.apache.spark.api.python.PythonException (Traceback (most recent call last):
+E122,Disabling executor <*>
+E123,Executor lost: <*> (epoch <*>)
+E124,Trying to remove executor <*> from BlockManagerMaster.
+E125,Container killed by YARN for exceeding memory limits. <*> GB of <*> GB virtual memory used. Consider boosting spark.yarn.executor.memoryOverhead.
+E126,Lost executor <*> on mesos-slave-<*>: Container killed by YARN for exceeding memory limits. <*> GB of <*> GB virtual memory used. Consider boosting spark.yarn.executor.memoryOverhead.
+E127,"Removing block manager BlockManagerId(<*>, mesos-slave-<*>, <*>)"
+E128,Removed <*> successfully in <*>
+E129,Lost task <*> in stage <*> (TID <*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Container killed by YARN for exceeding memory limits. <*> GB of <*> GB <*> used. Consider boosting spark.yarn.executor.memoryOverhead.
+E130,Task <*> in stage <*> failed <*> times; aborting job
+E131,Cancelling stage <*>
+E132,Stage <*> was cancelled
+E133,ShuffleMapStage <*> (reduceByKey at <*>) failed in <*> s
+E134,Job <*> failed: count at <*> took <*> s
+E135,Lost task <*> in stage <*> (TID <*>): TaskKilled (killed intentionally)
+E136,User application exited with status <*>
+E137,Final app status: <*> exitCode: <*> (reason: User application exited with status <*>)
+E138,Error while invoking RpcHandler#receive() for one-way message.
+E139,Exception in task <*> in stage <*> (TID <*>)
+E140,"Removing block manager BlockManagerId(<*>, <*> <*>)"
+E141,Lost executor <*> on mesos-<*>: Container killed by YARN for exceeding memory limits. <*> GB of <*> GB virtual memory used. Consider boosting spark.yarn.executor.memoryOverhead.
+E142,Error sending result <*> to <*>; closing connection
+E143,Message RemoteProcessDisconnected(<*>) dropped.
+E144,Unregistering ApplicationMaster with FAILED (diag message: User application exited with status <*>)
+E145,"Error sending message [message = <*>(<*>,[<*>;@<*>(<*>, <*> <*>))] in <*> attempts"
+E146,"Submitting ResultStage <*> (PythonRDD[<*>] at count at <*>), which has no missing parents"
+E147,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at count at <*>)
+E148,Starting job: runJob at PythonRDD.scala:<*>
+E149,"Submitting ResultStage <*> (<*> at <*> at <*>), which has no missing parents"
+E150,Submitting <*> missing tasks from ResultStage <*> (PythonRDD[<*>] at <*>)
+E151,Removing RDD <*>
+E152,"Partition <*> not found, computing it"
+E153,Found block <*> locally
+E154,File Output Committer Algorithm version is <*>
+E155,Saved output of task <*> to <*>
+E156,<*>: Committed
+E157,Waiting for Spark driver to be reachable.
+E158,Driver now available: <*>
+E159,"Add WebUI Filter. AddWebUIFilter(<*>,Map(PROXY_HOSTS -> <*> PROXY_URI_BASES -> <*>),/<*>_<*>_<*>)"
+E160,Driver terminated or disconnected! Shutting down. mesos-master-<*>
+E161,Updating epoch to <*> and clearing cache
+E162,Don't have map outputs for shuffle <*> fetching them
+E163,Doing the fetch; tracker endpoint = <*>(<*>)
+E164,Got the output locations
+E165,Getting <*> non-empty blocks out of <*> blocks
+E166,Started <*> remote fetches in <*> ms
+E167,Exception while deleting local spark dir: <*>
+E168,"Registering block manager <*> with <*> MB RAM, BlockManagerId(driver, <*> <*>)"
+E169,ShuffleMapStage <*> (reduceByKey at <*>) finished in <*> s
+E170,looking for newly runnable stages
+E171,running: Set()
+E172,waiting: Set(ResultStage <*>)
+E173,failed: Set()
+E174,Asked to send map output locations for shuffle <*> to mesos-slave-<*>
+E175,Size of output statuses for shuffle <*> is <*> bytes
+E176,Asked to send map output locations for shuffle <*> to mesos-<*>
+E177,Removed <*> on <*> in memory (size: <*> free: <*>)
+E178,ShuffleMapStage <*> (aggregateByKey at <*>) finished in <*> s
+E179,Submitting <*> missing tasks from ResultStage <*> (MapPartitionsRDD[<*>] at saveAsTextFile at <*>:-<*>)
+E180,Removing RDD <*> from persistence list
+E181,Cleaned shuffle <*>
+E182,Cleaned RDD <*>
+E183,Connection to <*> has been quiet for <*> ms while there are outstanding requests. Assuming connection is dead; please adjust spark.network.timeout if this is wrong.
+E184,Error sending message <*> in <*> attempts
+E185,Failed to send RPC <*> to <*>: <*>
+E186,Ignoring response for RPC <*> from mesos-master-<*> (<*> bytes) since it is not outstanding
+E187,Container marked as failed: <*> on host: <*> Exit status: <*> Diagnostics: <*> container-<*>.
+E188,Driver terminated or disconnected! Shutting down. <*>
+E189,Exception in createBlockOutputStream
+E190,Abandoning <*>
+E191,"Excluding datanode DatanodeInfoWithStorage[<*>,DISK]"
+E192,"SecurityManager: authentication disabled; ui acls disabled; users with view permissions: Set(yarn, yxsu); users with modify permissions: Set(yarn, yxsu)"
+E193,Using REPL class URI: <*>
+E194,"ensureFreeSpace(<*>) called with curMem=<*>, maxMem=<*>"
+E195,Lost an executor <*> (already removed): Pending loss reason.
+E196,"SparkListenerBus has already stopped! Dropping event SparkListenerBlockUpdated(BlockUpdatedInfo(BlockManagerId(<*>, <*> <*>),<*>))"
+E197,Uncaught exception in thread Thread[Executor task launch worker-<*>]
+E198,"[Container in shutdown] Uncaught exception in thread Thread[Executor task launch worker-<*>,main]"
+E199,Python worker exited unexpectedly (crashed)
+E200,This may have been caused by a prior exception:
+E201,Told to re-register on heartbeat
+E202,BlockManager re-registering with master
+E203,Reporting <*> blocks to the <*>
+E204,Missing an output location for shuffle <*>
+E205,Error occurred while fetching local blocks
+E206,Got told to re-register updating block <*>
+E207,Failed to get block(s) from mesos-<*>
+E208,Lost task <*> in stage <*> (TID <*>): java.lang.OutOfMemoryError: Requested array size exceeds VM limit
+E209,Marking ResultStage <*> (collect at <*>) as failed due to a fetch failure from ShuffleMapStage <*> (reduceByKey at <*>)
+E210,ResultStage <*> (collect at <*>) failed in <*> s
+E211,Resubmitting ShuffleMapStage <*> (reduceByKey at <*>) and ResultStage <*> (collect at <*>) due to fetch failure
+E212,Resubmitting failed stages
+E213,Container marked as failed: <*> on host: <*> Exit status: <*> Diagnostics: Container killed on request. Exit code is <*>
+E214,Lost executor <*> on mesos-<*>: Container marked as failed: <*> on host: mesos-<*>. Exit status: <*> Diagnostics: Container killed on request. Exit code is <*>
+E215,Lost task <*> in stage <*> (TID <*> <*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Container marked as failed: <*> on host: <*> Exit status: <*> Diagnostics: Container killed on request. Exit code is <*>
+E216,"ShuffleMapStage <*> is now unavailable on executor <*> (<*>, false)"
+E217,Resubmitting ShuffleMapStage <*> (reduceByKey at <*>) because some of its tasks had failed: <*>
+E218,Lost task <*> in stage <*> (TID <*> <*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Container marked as failed: <*> on host: <*> Exit status: <*> Diagnostics: Exception from container-launch.
+E219,"Lost task <*> in stage <*> (TID <*> mesos-slave-<*>): FetchFailed(null, shuffleId=<*>, mapId=<*> reduceId=<*>, message=<*>"
+E220,"Final app status: FAILED, exitCode: <*> (reason: Max number of executor failures (<*>) reached)"
+E221,Unregistering ApplicationMaster with FAILED (diag message: Max number of executor failures <*> reached)
+E222,Lost task <*> in stage <*> (TID <*>) on executor <*>: java.lang.OutOfMemoryError <*> [duplicate <*>]
+E223,Error sending result <*> to mesos-slave-<*>; closing connection
+E224,Issue communicating with driver in heartbeater
+E225,Ignored failure: java.io.IOException: Connection from <*> closed
+E226,Uncaught exception:
+E227,"Final app status: FAILED, exitCode: <*> (reason: Uncaught exception: org.apache.spark.rpc.RpcTimeoutException: Cannot receive any reply in <*> seconds. This timeout is controlled by <*>)"
+E228,Unregistering ApplicationMaster with FAILED (diag message: Uncaught exception: org.apache.spark.rpc.RpcTimeoutException: Cannot receive any reply in <*> seconds. This timeout is controlled by <*>)
+E229,"error=<*>, No such file or directory"
+E230,"Lost task <*> in stage <*> (TID <*>): java.io.IOException: Cannot run program ""<*>"": error=<*>, No such file or directory"
+E231,Retrying connect to server: <*> Already tried <*> time(s); maxRetries=<*>
+E232,Attempted to get executor loss reason for executor id <*> at RPC address <*> but got no response. Marking as slave lost.
+E233,Lost executor <*> on mesos-master-<*>: Slave lost
+E234,Interrupted while trying for connection
+E235,Reporter thread fails <*> time(s) in a row.
+E236,"java.io.InterruptedIOException: Interrupted while waiting for IO on channel java.nio.channels.SocketChannel[connection-pending remote=<*>]. <*> millis timeout left.; Host Details : local host is: ""<*>""; destination host is: ""<*>"":<*>;"
+E237,Removing executor <*> with no recent heartbeats: <*> ms exceeds timeout <*> ms
+E238,Lost executor <*> on mesos-slave-<*>: Executor heartbeat timed out after <*> ms
+E239,Lost task <*> in stage <*> (TID <*>): ExecutorLostFailure (executor <*> exited caused by one of the running tasks) Reason: Executor heartbeat timed out after <*> ms
+E240,Requesting to kill executor(s) <*>
+E241,Driver requested to kill executor(s) <*>.
+E242,Lost executor <*> on mesos-slave-<*>: Container <*> exited from explicit termination request.
+E243,Host added was in lost list earlier: <*>
+E244,Ignoring task-finished event for <*> in stage <*> because task <*> has already completed successfully
+E245,Total size of serialized results of <*> tasks (<*> GB) is bigger than spark.driver.maxResultSize (<*> GB)
+E246,"Lost task <*> in stage <*> (TID <*> mesos-master-<*>): FetchFailed(null, shuffleId=<*>, mapId=<*> reduceId=<*>, message=<*>"
+E247,Lost executor <*> on mesos-<*>: Executor heartbeat timed out after <*> ms
+E248,Lost executor <*> on mesos-<*>: Container <*> exited from explicit termination request.
+E249,Putting block <*> failed
+E250,Error cleaning broadcast <*>
+E251,Failed to remove broadcast <*> with removeFromMaster = <*> - Cannot receive any reply in <*> seconds. This timeout is controlled by <*>
+E252,Failed to connect to driver at <*> retrying ...
+E253,"Final app status: FAILED, exitCode: <*> (reason: Uncaught exception: org.apache.spark.SparkException: Failed to connect to driver!)"
+E254,'float' and <*>
+E255,<*> and 'float'
+E256,'NoneType' and <*>
+E257,"Error sending message [message = UpdateBlockInfo(BlockManagerId(<*>, mesos-slave-<*>, <*>),<*>,StorageLevel(false, false, false, false, <*>),<*>)] in <*> attempts"
+E258,Total size of serialized results of <*> tasks (<*> MB) is bigger than spark.driver.maxResultSize (<*> MB)
+E259,"Finished task <*> in stage <*> (TID <*>). Result is larger than maxResultSize (<*> MB > <*> MB), dropping it."
+E260,Another thread is loading <*> waiting for it to finish...
+E261,Finished waiting for <*>
+E262,Error while invoking RpcHandler#receive() on RPC id <*>
+E263,waiting: Set(ShuffleMapStage <*> ResultStage <*>)
+E264,ResultStage <*> (count at <*>) failed in <*> s
+E265,"Resubmitted ShuffleMapTask(<*>, <*>), so marking it as still running"
+E266,Failed to remove broadcast <*> with removeFromMaster = <*> - Connection reset by peer
+E267,Failed to fetch block <*> and will not retry (<*>)
+E268,Failed to send RPC <*> to <*>: <*>: Broken pipe
+E269,java.io.IOException: Broken pipe
+E270,Ignoring response for RPC <*> from <*> (<*> bytes) since it is not outstanding
+E271,Ignored failure: java.io.IOException: Failed to send RPC <*> to mesos-slave-<*>: java.nio.channels.ClosedChannelException
+E272,"Task <*> failed because while it was being computed, its executorexited for a reason unrelated to the task. Not counting this failure towards the maximum number of failures for the task."

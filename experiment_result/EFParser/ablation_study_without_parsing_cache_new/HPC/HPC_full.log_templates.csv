@@ -1,0 +1,77 @@
+EventId,EventTemplate
+E1,<*> failed to configure resourcemgmt subsystem err = <*>
+E2,wait (command <*>)
+E3,boot (command <*>)
+E4,halt (command <*>)
+E5,clusterAddMember (command <*>)
+E6,risBoot (command <*>)
+E7,bootGenvmunix (command <*>)
+E8,member_delete (command <*>)
+E9,haltcluster (command <*>)
+E10,Command has completed successfully
+E11,Targeting domains:<*> and nodes:<*>
+E12,psu failure\ ambient=<*>
+E13,PSU status ( <*> )
+E14,ambient=<*> threshold exceeded
+E15,Temperature (<*>) exceeds warning threshold
+E16,ClusterFileSystem: There is no server for ServerFileSystem domain <*>
+E17,NIFF: node <*> detected a failed network connection on network <*> via interface <*>
+E18,ServerFileSystem: An ServerFileSystem domain panic has occurred on <*>
+E19,Fan speeds ( <*> )
+E20,fan failure\ ambient=<*>
+E21,Command has been aborted
+E22,Command Failed on: <*>
+E23,Failed subcommands <*>
+E24,power/control <*>
+E25,no recent update
+E26,update received
+E27,Link error
+E28,Link in reset
+E29,Link ok
+E30,Link error on broadcast tree Interconnect-<*>
+E31,ServerFileSystem: ServerFileSystem domain <*> is full
+E32,ServerFileSystem domain <*> is full
+E33,ClusterFileSystem: ServerFileSystem domain <*> is no longer served by node <*>
+E34,running
+E35,configured out
+E36,blocked
+E37,not responding
+E38,starting
+E39,closing
+E40,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E41,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok>
+E42,active
+E43,inconsistent nodesets <*> <ok> <*> <ok>
+E44,responding
+E45,unknown
+E46,warning
+E47,critical
+E48,normal
+E49,ambient=<*>
+E50,boot (command <*>) Error: Unknown We failed to determine the state of this node
+E51,halt (command <*>) Error: timeout waiting for SRM prompt
+E52,boot (command <*>) Error: Console-Busy Port already in use
+E53,Linkerror event interval expired
+E54,clusterAddMember (command <*>) Error: cluster_add_member failed unexpectedly\ check <*> <ABORT code errored: kill: <*>: no such process>
+E55,risBoot (command <*>) Error: Timed out while waiting for SRM prompt: <ABORT code completed>
+E56,risBoot (command <*>) Error: failed to RIS boot: <ABORT code completed>
+E57,bootGenvmunix (command <*>) Error: Timeout waiting for system to come up: <ABORT code completed>
+E58,member_delete (command <*>) Error: <*> is NOT a member of cluster <*>
+E59,bootGenvmunix (command <*>) Error: node returned to srm while booting: <ABORT code completed>
+E60,boot (command <*>) Error: HALT asserted\ cannot continue
+E61,boot (command <*>) Error: timeout waiting for Loading LMF licenses
+E62,boot (command <*>) Error: timeout while booting.
+E63,boot (command <*>) Error: node went to SRM while trying to boot
+E64,haltcluster (command <*>) Error: timeout waiting for SRM prompts
+E65,Command Cancelled - cluster would lose quorum
+E66,clusterAddMember (command <*>) Error: Cannot run clusterAddMember\ because <*> connection state is REFUSED and needs to be SRM
+E67,boot (command <*>) Error: node went to SRM while booting
+E68,haltcluster (command <*>) Error: haltcluster: bad spawn id
+E69,member_delete (command <*>) Error: node is up according to cluster_get_info
+E70,link errors remain current
+E71,boot (command <*>) Error: System could not find kernel
+E72,wait (command <*>) Error: Unknown We failed to determine the state of this node
+E73,boot (command <*>) Error: CMF-Port This node\047s port is not connected
+E74,wait (command <*>) Error: Console-Busy Port already in use
+E75,NIFF: node <*> has detected an available network connection on network <*> via interface <*>
+E76,Component State Change: Component <*> is in the available state (HWID=<*>)

@@ -1,0 +1,81 @@
+EventID,EventTemplate,Occurrence
+E1,Received connection request <*>,10429
+E2,Interrupting SendWorker,10390
+E3,Send worker leaving thread,10390
+E4,"Connection broken for <*>, my id = <*>, error =",10388
+E5,Interrupted while waiting for message on queue,10386
+E6,Cannot open channel to <*> at election address <*>,2584
+E7,Accepted socket connection from <*>,2020
+E8,Connection request from old client <*>; will be dropped if server is in r-o mode,1861
+E9,Established session <*> with negotiated timeout <*> for client <*>,1856
+E10,Client attempting to establish new session at <*>,1790
+E11,Processed session termination for sessionid: <*>,1790
+E12,"Expiring session <*>, timeout of <*> exceeded",1762
+E13,Closed socket connection for client <*> which had sessionid <*>,1749
+E14,caught end of stream exception,1670
+E15,Notification time out: <*>,1322
+E16,Unexpected exception causing shutdown while sock still open,590
+E17,******* GOODBYE <*> ********,590
+E18,Server environment:<*>,432
+E19,"Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), LOOKING (my state)",293
+E20,Exception causing close of session <*> due to java.io.IOException: ZooKeeperServer not running,159
+E21,Closed socket connection for client <*> (no session established for client),159
+E22,"Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)",155
+E23,Snapshotting: <*> to <*>,65
+E24,Reading snapshot <*>,60
+E25,Shutting down,58
+E26,"Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), FOLLOWING (my state)",57
+E27,Revalidating client: <*>,55
+E28,LOOKING,49
+E29,"New election. My id = <*>, proposed zxid=<*>",49
+E30,Created server with tickTime <*> minSessionTimeout <*> maxSessionTimeout <*> datadir <*> snapdir <*>,49
+E31,TCP NoDelay set to: <*>,39
+E32,Reading configuration from: <*>,36
+E33,Defaulting to majority quorums,36
+E34,autopurge.snapRetainCount set to <*>,36
+E35,autopurge.purgeInterval set to <*>,36
+E36,Purge task is not scheduled.,36
+E37,Starting quorum peer,36
+E38,binding to port <*>,36
+E39,tickTime set to <*>,36
+E40,minSessionTimeout set to <*>,36
+E41,maxSessionTimeout set to <*>,36
+E42,initLimit set to <*>,36
+E43,My election bind port: <*>,36
+E44,"Server environment:zookeeper.version=<*>--<*>, built on <*> <*> GMT",36
+E45,Server environment:host.name=<*>,36
+E46,FOLLOWING,34
+E47,FOLLOWING - LEADER ELECTION TOOK - <*>,34
+E48,Follower sid: <*> : info : org.apache.zookeeper.server.quorum.QuorumPeer$QuorumServer@<*>,34
+E49,Synchronizing with Follower sid:<*> maxCommittedLog=<*> minCommittedLog=<*> peerLastZxid=<*>,34
+E50,Getting a diff from the leader <*>,28
+E51,Got zxid <*> expected <*>,28
+E52,Sending DIFF,28
+E53,Unexpected Exception:,27
+E54,Creating new log file: log.<*>,25
+E55,"Have smaller server identifier, so dropping the connection: (<*>, <*>)",20
+E56,Got user-level KeeperException when processing sessionid:<*> type:<*> cxid:<*> zxid:<*> txntype:<*> reqpath:<*> Error Path:<*> Error:KeeperErrorCode = NodeExists for <*>,19
+E57,LEADING,15
+E58,LEADING - LEADER ELECTION TOOK - <*>,15
+E59,Commiting zxid <*> from <*> not first!,15
+E60,First is <*>,15
+E61,Have quorum of supporters; starting up and setting last processed zxid: <*>,15
+E62,shutting down,13
+E63,shutdown of request processor complete,13
+E64,CommitProcessor exited loop!,13
+E65,SyncRequestProcessor exited!,13
+E66,Exception when following the leader,11
+E67,shutdown called,11
+E68,FollowerRequestProcessor exited loop!,11
+E69,Exception causing close of session <*> due to java.io.IOException: Connection reset by peer,8
+E70,"Unexpected exception, tries=<*>, connecting to <*>",8
+E71,Sending SNAP,6
+E72,Sending snapshot last zxid of peer is <*> zxid of leader is <*> zxid of db as <*>,6
+E73,Getting a snapshot from leader,6
+E74,Exception when using channel: for <*> my id = <*> error = java.net.SocketException: Broken pipe,4
+E75,currentEpoch not found! Creating with a reasonable default of <*>. This should only happen when you are upgrading your installation,3
+E76,acceptedEpoch not found! Creating with a reasonable default of <*>. This should only happen when you are upgrading your installation,3
+E77,Shutdown called,2
+E78,exception while shutting down acceptor: java.net.SocketException: Socket closed,2
+E79,PrepRequestProcessor exited loop!,2
+E80,SessionTrackerImpl exited loop!,2

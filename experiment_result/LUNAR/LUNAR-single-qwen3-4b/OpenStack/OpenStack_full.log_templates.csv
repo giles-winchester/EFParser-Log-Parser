@@ -1,0 +1,49 @@
+EventId,EventTemplate
+E1,"<*> ""GET <*> <*>"" status: <*> len: <*> time: <*>"
+E2,[instance: <*>] Creating image
+E3,[instance: <*>] VM Stopped (Lifecycle Event)
+E4,"While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor."
+E5,[instance: <*>] VM Started (Lifecycle Event)
+E6,[instance: <*>] VM Paused (Lifecycle Event)
+E7,[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.
+E8,image <*> at (/var/lib/nova/instances/_base/<*>): checking
+E9,image <*> at (<*>): in use: on this node <*> on other nodes sharing this instance storage
+E10,Active base files: <*>
+E11,Creating event network-vif-plugged:<*> for instance <*>
+E12,"<*> ""POST <*> <*>"" status: <*> len: <*> time: <*>"
+E13,[instance: <*>] VM Resumed (Lifecycle Event)
+E14,[instance: <*>] Instance spawned successfully.
+E15,[instance: <*>] Took <*> seconds to spawn the instance on the hypervisor.
+E16,[instance: <*>] Took <*> seconds to build instance.
+E17,"<*> ""DELETE /v2/<*>/servers/<*> <*>"" status: <*> len: <*> time: <*>"
+E18,[instance: <*>] Terminating instance
+E19,[instance: <*>] Instance destroyed successfully.
+E20,[instance: <*>] Deleting instance files /var/lib/nova/instances/<*>_del
+E21,[instance: <*>] Deletion of <*> complete
+E22,[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.
+E23,[instance: <*>] Took <*> seconds to deallocate network for instance.
+E24,HTTP exception thrown: No instances found for any event
+E25,Unknown base file: <*>
+E26,Removable base files: <*>
+E27,Removing base or swap file: <*>
+E28,"[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU"
+E29,"[instance: <*>] Total memory: <*> MB, used: <*> MB"
+E30,"[instance: <*>] memory limit: <*> MB, free: <*> MB"
+E31,"[instance: <*>] Total disk: <*> GB, used: <*> GB"
+E32,"[instance: <*>] disk limit not specified, defaulting to unlimited"
+E33,"[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU"
+E34,"[instance: <*>] vcpu limit not specified, defaulting to unlimited"
+E35,[instance: <*>] Claim successful
+E36,Auditing locally available compute resources for node <*>
+E37,Total usable vcpus: <*> total allocated vcpus: <*>
+E38,Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[]
+E39,Compute_service record updated for cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us:cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us
+E40,Successfully synced instances from host '<*>'.
+E41,The instance sync for host <*> did not match. Re-created its InstanceList.
+E42,Base or swap file too young to remove: <*>
+E43,couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported
+E44,Running instance usage audit for host <*> from <*> to <*> instances.
+E45,Error during <*>
+E46,Bad response code while validating token: <*>
+E47,"Identity response: <!DOCTYPE HTML PUBLIC ""-//IETF//DTD HTML <*>.0//EN"">"
+E48,Unable to validate token: Failed to fetch token data from identity server

@@ -1,0 +1,40 @@
+EventID,EventTemplate,Occurrence
+E1,Failed password for <*> from <*> port <*> ssh2,140768
+E2,pam_unix(sshd:auth): authentication failure; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*> user=<*>,140701
+E3,Connection closed by <*> [preauth],68958
+E4,Received disconnect from <*>: <*>: Bye Bye [preauth],46593
+E5,PAM service(sshd) ignoring max retries; <*> > <*>,37963
+E6,Disconnecting: Too many authentication failures for <*> [preauth],37298
+E7,message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2],36967
+E8,PAM <*> more authentication failures; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*> user=<*>,36966
+E9,pam_unix(sshd:auth): check pass; user unknown,19852
+E10,Failed password for invalid user <*> from <*> port <*> ssh2,19852
+E11,reverse mapping checking getaddrinfo for <*>[<*>] failed - POSSIBLE BREAK-IN ATTEMPT!,18909
+E12,Invalid user <*> from <*>,14581
+E13,input_userauth_request: invalid user <*> [preauth],14581
+E14,fatal: Read from socket failed: Connection reset by peer <*>,952
+E15,error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth],930
+E16,Did not receive identification string from <*>,838
+E17,Received disconnect from <*>: <*>: Closed due to user request. [preauth],592
+E18,"Address <*> maps to <*>, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!",497
+E19,Accepted password for <*> from <*> port <*> ssh2,182
+E20,pam_unix(sshd:session): session opened for user <*> by (uid=<*>),182
+E21,pam_unix(sshd:session): session closed for user <*>,182
+E22,error: Received disconnect from <*>: <*>: com.jcraft.jsch.JSchException: Auth fail [preauth],176
+E23,Received disconnect from <*>: <*>: [preauth],108
+E24,"Received disconnect from <*>: <*>: <*>, <*> [<*>]",92
+E25,Received disconnect from <*>: <*>: Client disconnecting normally [preauth],81
+E26,Received disconnect from <*>: <*>: disconnect [preauth],60
+E27,Received disconnect from <*>: <*>: disconnected by user,34
+E28,Bad protocol version identification <*> from <*> <*>,21
+E29,fatal: no hostkey alg <*>,6
+E30,error: connect_to <*> port <*>: failed.,6
+E31,error: Received disconnect from <*>: <*>: Authentication cancelled by user. [preauth],4
+E32,fatal: Write failed: Connection reset by peer <*>,3
+E33,error: Received disconnect from <*>: <*>: com.jcraft.jsch.JSchException: timeout in waiting for rekeying process. [preauth],3
+E34,Received disconnect from <*>: <*>: Disconnect requested by Windows SSH Client.,3
+E35,error: Received disconnect from <*>: <*>: org.vngx.jsch.userauth.AuthCancelException: User authentication canceled by user [preauth],2
+E36,Bad packet length <*>. [preauth],1
+E37,Disconnecting: Packet corrupt <*>,1
+E38,Corrupted <*> on input. [preauth],1
+E39,Bad protocol version identification 'CONNECT <*> <*>' from <*> port <*>,1

@@ -1,0 +1,1343 @@
+Start to parse logs
+[PARAM]: pad_query: False
+[PARAM]: add_skip_sim: False
+[PARAM]: cluster_method: TopKToken
+[PARAM]: cluster_topk: 3
+[PARAM]: sample_method: lcu_sampling
+[PARAM]: lcu_sample_size: 3
+[PARAM]: lcu_lamb: 0.6
+Save dir: ./saved_results/LUNAR-single
+Input dir: ././datasets/OpenStack
+Output dir: ./saved_results/LUNAR-single/OpenStack
+# Variable Examples: 
+- `/var/www/html/xxx` -> `{directory}`
+- `/var/lib/zookeeper/log.000000001` -> `{file}`
+- `blk_-1234567832142354978` -> `{blk_id}`
+- `com.huawei.health.manager.Service@32a6bf8` -> `{api}`
+- `2017-07-02 15:46:40.536` -> `{time}`
+- `192.168.0.1:8008` -> `{ip_or_url}`
+
+======================== Prompt ========================
+VarExam
+# Basic Requirements:
+- I will provide multiple log messages, each delimited by backticks.
+- You must identify and extract all dynamic variables in each log with {placeholder} and output static log templates.
+- Identify the semantics of variables and compare the differences between logs to identify potential dynamic variables if they belong to the same template.
+- Preserve any dynamic variables already marked by `<*>` or `{placeholder}`.
+- Pay attention to the slightly different strings among logs, which have high possibility to be dynamic variable.
+- Do not convert non-variables, especially when only one log is presented in the group.
+# Advices on variables:
+- Common variables: numbers, IP addresses, URLs, file paths, directories, hex values, usernames, etc.
+- Full directory with filename, complex url with server address or domain should be recognize as one variable.
+# Advices on non-variables:
+- Error messages/types, java exceptions, detailed commands or interrupted messages are NOT dynamic variables as they contain important information.
+- Specific actions or status words are NOT dynamic variables.
+# Variable Examples: 
+- `/var/www/html/xxx` -> `{directory}`
+- `/var/lib/zookeeper/log.000000001` -> `{file}`
+- `blk_-1234567832142354978` -> `{blk_id}`
+- `com.huawei.health.manager.Service@32a6bf8` -> `{api}`
+- `2017-07-02 15:46:40.536` -> `{time}`
+- `192.168.0.1:8008` -> `{ip_or_url}`
+# Output Constraints: 
+- For each log line, output corresponding log template starting with LogTemplate[idx], no other line break. 
+- Each input log's template is delimited by backticks. 
+
+======================== Prompt ========================
+Parsing file: ././datasets/OpenStack/OpenStack_full.log_structured.csv
+Clustering load data
+Clustering add regex before preprocess
+Clustering by log length: 15
+Clustering by log length: [8, 24348, 17912, 19090, 2, 5546, 15449, 100798, 1739, 8545, 2065, 30, 45, 12043, 12]
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 8/8/8 Logs. Last cluster logs: 8
+--- Finished 2nd Level Clustering by top-3 tokens: 5 clusters, Total/Min/Max: 24348/2064/15094 Logs. Last cluster logs: 2065
+--- Finished 2nd Level Clustering by top-3 tokens: 3 clusters, Total/Min/Max: 17912/1739/12043 Logs. Last cluster logs: 1739
+--- Finished 2nd Level Clustering by top-3 tokens: 6 clusters, Total/Min/Max: 19090/502/10331 Logs. Last cluster logs: 502
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 2/2/2 Logs. Last cluster logs: 2
+--- Finished 2nd Level Clustering by top-3 tokens: 4 clusters, Total/Min/Max: 5546/2/2066 Logs. Last cluster logs: 2
+--- Finished 2nd Level Clustering by top-3 tokens: 5 clusters, Total/Min/Max: 15449/995/6195 Logs. Last cluster logs: 995
+--- Finished 2nd Level Clustering by top-3 tokens: 2 clusters, Total/Min/Max: 100798/2065/98733 Logs. Last cluster logs: 2065
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 1739/1739/1739 Logs. Last cluster logs: 1739
+--- Finished 2nd Level Clustering by top-3 tokens: 4 clusters, Total/Min/Max: 8545/2/4130 Logs. Last cluster logs: 2
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 2065/2065/2065 Logs. Last cluster logs: 2065
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 30/30/30 Logs. Last cluster logs: 30
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 45/45/45 Logs. Last cluster logs: 45
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 12043/12043/12043 Logs. Last cluster logs: 12043
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 12/12/12 Logs. Last cluster logs: 12
+Clustering (min_cluster_size=100) by length and 1st 3 tokens: 37 clusters
+Clustering results: [8, 2066, 15094, 2064, 3059, 2065, 12043, 4130, 1739, 10331, 2065, 2064, 2064, 2064, 502, 2, 2066, 1739, 1739, 2, 2064, 6195, 2065, 4130, 995, 98733, 2065, 1739, 4049, 4130, 364, 2, 2065, 30, 45, 12043, 12]
+Iteration 0
+Sample 3 from current logs bucket: ID: 25, Len: 10, Bucket Size: 98733, Total Buckets: 37
+Sampling from 90105 logs, Sim Level: 5, MaxSim to anchor: 0.8182. Anchor: `10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail <*>" status: 200 len: 1583 time: 0.1919448`, MaxSim Log: `10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail <*>" status: 200 len: 1583 time: 0.1995330`.
+	============  Query  ====================
+	Log[1]: `10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail <*>" status: 200 len: 1583 time: 0.1919448`
+	Log[2]: `10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/639becd4-ec8d-4ee6-b27b-a9e71077a03b <*>" status: 200 len: 1708 time: 0.2014220`
+	Log[3]: `10.11.10.1 "GET /v2/e9746973ac574c6b8a9e8857f56a7608/servers/detail?all_tenants=True&changes-since=2017-05-17T09%3A54%3A58.645239%2B00%3A00 <*>" status: 200 len: 23370 time: 0.3337281`
+total_query_times = 1
+total_tokens_consumed = 936
+	============ Response ====================
+LogTemplate[1]: `10.11.10.1 "GET /v2/{project_id}/servers/detail <*>" status: 200 len: {length} time: {time}`
+LogTemplate[2]: `10.11.10.1 "GET /v2/{project_id}/servers/{server_id} <*>" status: 200 len: {length} time: {time}`
+LogTemplate[3]: `10.11.10.1 "GET /v2/{project_id}/servers/detail?all_tenants=True&changes-since={timestamp} <*>" status: 200 len: {length} time: {time}`
+	============ PostProcess ====================
+	Post Template: `<*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET /v2/<*>/servers/detail?all_tenants=True&changes-since=<*> <*>" status: <*> len: <*> time: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>
+[UpdateBucket] Logs: This iter found: 67363, total: 67363/207632, remain: 140269. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 100798 -> 33435, remain buckets: 37
+Update Success: Time for one update logs: 2.542833089828491, template `<*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>`
+========================================================================================
+
+
+Iteration 1
+Sample 3 from current logs bucket: ID: 25, Len: 10, Bucket Size: 31370, Total Buckets: 37
+Sampling from 31226 logs, Sim Level: 4, MaxSim to anchor: 0.6667. Anchor: `10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61 <*>" status: 200 len: 1708 time: 0.2011580`, MaxSim Log: `10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3416d0fa-6f0f-41ce-9c0a-59ae9a735da8 <*>" status: 200 len: 1708 time: 0.1938121`.
+	============  Query  ====================
+	Log[1]: `10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61 <*>" status: 200 len: 1708 time: 0.2011580`
+	Log[2]: `10.11.10.1 "GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/images/0673dd71-34c5-4fbb-86c4-40623fbe45b4 <*>" status: 200 len: 868 time: 0.1494110`
+	Log[3]: `10.11.10.1 "GET /v2/e9746973ac574c6b8a9e8857f56a7608/servers/detail?all_tenants=True&changes-since=2017-05-17T06%3A14%3A59.138689%2B00%3A00 <*>" status: 200 len: 23222 time: 0.2552092`
+total_query_times = 2
+total_tokens_consumed = 1906
+	============ Response ====================
+LogTemplate[1]: `10.11.10.1 "GET /v2/{project_id}/servers/{server_id} <*>" status: 200 len: {length} time: {time}`
+LogTemplate[2]: `10.11.10.1 "GET /v2/{project_id}/images/{image_id} <*>" status: 200 len: {length} time: {time}`
+LogTemplate[3]: `10.11.10.1 "GET /v2/{project_id}/servers/detail?all_tenants=True&changes-since={timestamp} <*>" status: 200 len: {length} time: {time}`
+	============ PostProcess ====================
+	Post Template: `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET /v2/<*>/images/<*> <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET /v2/<*>/servers/detail?all_tenants=True&changes-since=<*> <*>" status: <*> len: <*> time: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>
+[UpdateBucket] Logs: This iter found: 2419, total: 69782/207632, remain: 137850. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 33435 -> 31016, remain buckets: 37
+[TemplateDB] Try Merge: `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>` | `<*> "GET /v2/<*>/servers/detail <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+[TemplateDB] Merged: -> `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+[TemplateBaseUpdate] Update previous logs with merged template, succeed/all: 69782/69782, in child Bucket [25, 26]
+Update Success: Time for one update logs: 2.518794059753418, template `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+========================================================================================
+
+
+Iteration 2
+Sample 3 from current logs bucket: ID: 25, Len: 10, Bucket Size: 28951, Total Buckets: 37
+Sampling from 28807 logs, Sim Level: 5, MaxSim to anchor: 0.8182. Anchor: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.0929029`, MaxSim Log: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.1026800`.
+	============  Query  ====================
+	Log[1]: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.0929029`
+	Log[2]: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 404 len: 296 time: 0.0895369`
+	Log[3]: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 404 len: 296 time: 0.0876758`
+total_query_times = 3
+total_tokens_consumed = 2716
+	============ Response ====================
+LogTemplate[1]: `10.11.10.1 "POST /v2/{uuid}/os-server-external-events <*>"" status: {status} len: {length} time: {time}`
+LogTemplate[2]: `10.11.10.1 "POST /v2/{uuid}/os-server-external-events <*>"" status: {status} len: {length} time: {time}`
+	============ PostProcess ====================
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>
+[UpdateBucket] Logs: This iter found: 0, total: 69782/207632, remain: 137850. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 31016 -> 31016, remain buckets: 37
+Update failed: Template can not match logs `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`. Retry query
+Update failed. Retry 0 times when updating is not successful
+Sample 3 from current logs bucket: ID: 25, Len: 10, Bucket Size: 28951, Total Buckets: 37
+Sampling from 28807 logs, Sim Level: 5, MaxSim to anchor: 0.8182. Anchor: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.0929029`, MaxSim Log: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.1026800`.
+	============  Query  ====================
+	Log[1]: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.0929029`
+	Log[2]: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 404 len: 296 time: 0.0860860`
+	Log[3]: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 404 len: 296 time: 0.0916219`
+total_query_times = 4
+total_tokens_consumed = 3526
+	============ Response ====================
+LogTemplate[1]: `10.11.10.1 "POST /v2/{uuid}/os-server-external-events <*>"" status: {status} len: {length} time: {time}`
+LogTemplate[2]: `10.11.10.1 "POST /v2/{uuid}/os-server-external-events <*>"" status: {status} len: {length} time: {time}`
+	============ PostProcess ====================
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>
+[UpdateBucket] Logs: This iter found: 0, total: 69782/207632, remain: 137850. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 31016 -> 31016, remain buckets: 37
+Update failed: Template can not match logs `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`. Retry query
+Update failed. Retry 1 times when updating is not successful
+Sample 3 from current logs bucket: ID: 25, Len: 10, Bucket Size: 28951, Total Buckets: 37
+Sampling from 28807 logs, Sim Level: 5, MaxSim to anchor: 0.8182. Anchor: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.0929029`, MaxSim Log: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.1026800`.
+	============  Query  ====================
+	Log[1]: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 200 len: 380 time: 0.0929029`
+	Log[2]: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 404 len: 296 time: 0.0832109`
+	Log[3]: `10.11.10.1 "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: 404 len: 296 time: 0.0881760`
+total_query_times = 5
+total_tokens_consumed = 4336
+	============ Response ====================
+LogTemplate[1]: `10.11.10.1 "POST /v2/{uuid}/os-server-external-events <*>"" status: {status} len: {length} time: {time}`
+LogTemplate[2]: `10.11.10.1 "POST /v2/{uuid}/os-server-external-events <*>"" status: {status} len: {length} time: {time}`
+	============ PostProcess ====================
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>
+[UpdateBucket] Logs: This iter found: 0, total: 69782/207632, remain: 137850. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 31016 -> 31016, remain buckets: 37
+Update failed: Template can not match logs `<*> "POST /v2/<*>/os-server-external-events <*>"" status: <*> len: <*> time: <*>`. Retry query
+Update failed. Retry 2 times failed. Try to get a compromise response
+	Post Template: `<*> "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: <*> len: <*> time: <*>`
+[UpdateBucket] Logs: This iter found: 4129, total: 73911/207632, remain: 133721. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 31016 -> 26887, remain buckets: 37
+Update Success: Time for one update logs: 0.7839748859405518, template `<*> "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: <*> len: <*> time: <*>`
+========================================================================================
+
+
+Iteration 3
+Sample 3 from current logs bucket: ID: 25, Len: 10, Bucket Size: 24822, Total Buckets: 37
+Sampling from 24813 logs, Sim Level: 5, MaxSim to anchor: 0.6667. Anchor: `10.11.11.225,10.11.10.1 "GET /openstack/2012-08-10/meta_data.json <*>" status: 200 len: 264 time: 0.2246630`, MaxSim Log: `10.11.11.226,10.11.10.1 "GET /openstack/2012-08-10/meta_data.json <*>" status: 200 len: 264 time: 0.2296920`.
+	============  Query  ====================
+	Log[1]: `10.11.11.225,10.11.10.1 "GET /openstack/2012-08-10/meta_data.json <*>" status: 200 len: 264 time: 0.2246630`
+	Log[2]: `10.11.11.225,10.11.10.1 "GET /openstack/2013-10-17/vendor_data.json <*>" status: 200 len: 124 time: 0.2405910`
+	Log[3]: `10.11.11.225,10.11.10.1 "GET /openstack/2013-10-17 <*>" status: 200 len: 157 time: 0.4092629`
+total_query_times = 6
+total_tokens_consumed = 5202
+	============ Response ====================
+LogTemplate[1]: `10.11.11.225,10.11.10.1 "GET /openstack/{date}-<*>/meta_data.json <*>" status: 200 len: {length} time: {time}`
+LogTemplate[2]: `10.11.11.225,10.11.10.1 "GET /openstack/{date}-<*>/vendor_data.json <*>" status: 200 len: {length} time: {time}`
+LogTemplate[3]: `10.11.11.225,10.11.10.1 "GET /openstack/{date}-<*>/<*>" status: 200 len: {length} time: {time}`
+	============ PostProcess ====================
+	Post Template: `<*> "GET /openstack/<*>/meta_data.json <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET /openstack/<*>/vendor_data.json <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET /openstack/<*>" status: <*> len: <*> time: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> "GET /openstack/<*>/meta_data.json <*>" status: <*> len: <*> time: <*>
+[UpdateBucket] Logs: This iter found: 5386, total: 79297/207632, remain: 128335. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 26887 -> 21501, remain buckets: 37
+[TemplateDB] Try Merge: `<*> "GET /openstack/<*>/meta_data.json <*>" status: <*> len: <*> time: <*>` | `<*> "GET /v2/<*>/servers/<*> <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "GET <*> <*>" status: <*> len: <*> time: <*>`
+[TemplateDB] Merged: -> `<*> "GET <*> <*>" status: <*> len: <*> time: <*>`
+[TemplateBaseUpdate] Update previous logs with merged template, succeed/all: 75168/75168, in child Bucket [25, 26]
+[UpdateBucket] Logs: This iter found: 15307, total: 94604/207632, remain: 113028. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 21501 -> 6194, remain buckets: 37
+[TemplateDB] Update Indexes: 75168 -> 90475 for `<*> "GET <*> <*>" status: <*> len: <*> time: <*>`
+[TemplateBaseUpdate] Match unparsed logs 15307 with new template `<*> "GET <*> <*>" status: <*> len: <*> time: <*>`
+Update Success: Time for one update logs: 2.961019992828369, template `<*> "GET /openstack/<*>/meta_data.json <*>" status: <*> len: <*> time: <*>`
+========================================================================================
+
+
+Iteration 4
+Sample 3 from current logs bucket: ID: 2, Len: 4, Bucket Size: 15094, Total Buckets: 37
+Sampling from 1 logs, Sim Level: 1, MaxSim to anchor: 0.6000. Anchor: `Active base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`, MaxSim Log: `Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`.
+	============  Query  ====================
+	Log[1]: `Active base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`
+	Log[2]: `Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`
+total_query_times = 7
+total_tokens_consumed = 5808
+	============ Response ====================
+LogTemplate[1]: Active base files: {file}  
+LogTemplate[2]: Removable base files: {file}
+	============ PostProcess ====================
+	Post Template: `Active base files: <*>`
+	Post Template: `Removable base files: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Active base files: <*>
+[UpdateBucket] Logs: This iter found: 12035, total: 106639/207632, remain: 100993. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 24348 -> 12313, remain buckets: 37
+Update Success: Time for one update logs: 0.22336220741271973, template `Active base files: <*>`
+========================================================================================
+
+
+Iteration 5
+Sample 3 from current logs bucket: ID: 6, Len: 5, Bucket Size: 12043, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): checking`
+total_query_times = 8
+total_tokens_consumed = 6379
+	============ Response ====================
+LogTemplate[1] = "image <*> at ({directory}): checking"
+	============ PostProcess ====================
+	Post Template: `image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): checking`
+	============ Aggregate ====================
+	Aggregated Template:  image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): checking
+[UpdateBucket] Logs: This iter found: 12043, total: 118682/207632, remain: 88950. 
+[UpdateBucket] Buckets: Checked 3 ([6, 7, 8]), Parent Bucket size: 17912 -> 5869, remain buckets: 36
+Update Success: Time for one update logs: 0.04458189010620117, template `image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): checking`
+========================================================================================
+
+
+Iteration 6
+Sample 3 from current logs bucket: ID: 35, Len: 19, Bucket Size: 12043, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): in use: on this node 1 local, 0 on other nodes sharing this instance storage`
+total_query_times = 9
+total_tokens_consumed = 6993
+	============ Response ====================
+LogTemplate[1] = "image {uuid} at ({file}) : in use: on this node {local_count} local, {remote_count} on other nodes sharing this instance storage"
+	============ PostProcess ====================
+	Post Template: `image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): in use: on this node <*> local, <*> on other nodes sharing this instance storage`
+	============ Aggregate ====================
+	Aggregated Template:  image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): in use: on this node <*> local, <*> on other nodes sharing this instance storage
+[UpdateBucket] Logs: This iter found: 12043, total: 130725/207632, remain: 76907. 
+[UpdateBucket] Buckets: Checked 1 ([35]), Parent Bucket size: 12043 -> 0, remain buckets: 35
+Update Success: Time for one update logs: 0.3574540615081787, template `image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): in use: on this node <*> local, <*> on other nodes sharing this instance storage`
+========================================================================================
+
+
+Iteration 7
+Sample 3 from current logs bucket: ID: 9, Len: 6, Bucket Size: 10331, Total Buckets: 37
+Sampling from 8264 logs, Sim Level: 2, MaxSim to anchor: 0.7143. Anchor: `[instance: 2b590f10-49fd-4ec9-ae41-19596c2f4b25] VM Stopped (Lifecycle Event)`, MaxSim Log: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] VM Stopped (Lifecycle Event)`.
+	============  Query  ====================
+	Log[1]: `[instance: 2b590f10-49fd-4ec9-ae41-19596c2f4b25] VM Stopped (Lifecycle Event)`
+	Log[2]: `[instance: 095fe68d-69b3-4beb-8c71-f7b76b37669a] VM Paused (Lifecycle Event)`
+	Log[3]: `[instance: 7eb500e0-477a-4997-b827-d28ab286cf0c] VM Resumed (Lifecycle Event)`
+total_query_times = 10
+total_tokens_consumed = 7667
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] VM {vm_status} (Lifecycle Event)`
+LogTemplate[2]: `[instance: {instance_id}] VM {vm_status} (Lifecycle Event)`
+LogTemplate[3]: `[instance: {instance_id}] VM {vm_status} (Lifecycle Event)`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] VM <*> (Lifecycle Event)`
+	Post Template: `[instance: <*>] VM <*> (Lifecycle Event)`
+	Post Template: `[instance: <*>] VM <*> (Lifecycle Event)`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] VM <*> (Lifecycle Event)
+[UpdateBucket] Logs: This iter found: 10331, total: 141056/207632, remain: 66576. 
+[UpdateBucket] Buckets: Checked 6 ([9, 10, 11, 12, 13, 14]), Parent Bucket size: 19090 -> 8759, remain buckets: 34
+Update Success: Time for one update logs: 0.2072908878326416, template `[instance: <*>] VM <*> (Lifecycle Event)`
+========================================================================================
+
+
+Iteration 8
+Sample 3 from current logs bucket: ID: 21, Len: 9, Bucket Size: 6195, Total Buckets: 37
+Sampling from 6194 logs, Sim Level: 3, MaxSim to anchor: 0.8000. Anchor: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total memory: 64172 MB, used: 512.00 MB`, MaxSim Log: `[instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] Total memory: 64172 MB, used: 512.00 MB`.
+	============  Query  ====================
+	Log[1]: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total memory: 64172 MB, used: 512.00 MB`
+	Log[2]: `[instance: 9bc4b9d9-a9ad-4974-aad9-b8bcba1223bb] Total memory: 64172 MB, used: 512.00 MB`
+	Log[3]: `[instance: ae651dff-c7ad-43d6-ac96-bbcd820ccca8] Total memory: 64172 MB, used: 512.00 MB`
+total_query_times = 11
+total_tokens_consumed = 8413
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] Total memory: 64172 MB, used: 512.00 MB`  
+LogTemplate[2]: `[instance: {instance_id}] Total memory: 64172 MB, used: 512.00 MB`  
+LogTemplate[3]: `[instance: {instance_id}] Total memory: 64172 MB, used: 512.00 MB`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Total memory: <*> MB, used: <*> MB`
+	Post Template: `[instance: <*>] Total memory: <*> MB, used: <*> MB`
+	Post Template: `[instance: <*>] Total memory: <*> MB, used: <*> MB`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Total memory: <*> MB, used: <*> MB
+[UpdateBucket] Logs: This iter found: 2065, total: 143121/207632, remain: 64511. 
+[UpdateBucket] Buckets: Checked 5 ([20, 21, 22, 23, 24]), Parent Bucket size: 15449 -> 13384, remain buckets: 34
+Update Success: Time for one update logs: 0.11754107475280762, template `[instance: <*>] Total memory: <*> MB, used: <*> MB`
+========================================================================================
+
+
+Iteration 9
+Sample 3 from current logs bucket: ID: 7, Len: 5, Bucket Size: 4130, Total Buckets: 37
+Sampling from 4129 logs, Sim Level: 2, MaxSim to anchor: 0.6667. Anchor: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Instance spawned successfully.`, MaxSim Log: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Instance destroyed successfully.`.
+	============  Query  ====================
+	Log[1]: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Instance spawned successfully.`
+	Log[2]: `[instance: daaa2970-89ba-4330-8e5b-774c6d636570] Instance spawned successfully.`
+	Log[3]: `[instance: 95fc77cf-1dcf-4266-92f9-1ce84659c40b] Instance spawned successfully.`
+total_query_times = 12
+total_tokens_consumed = 9063
+	============ Response ====================
+LogTemplate[1]: `[instance: {uuid}] Instance spawned successfully.`  
+LogTemplate[2]: `[instance: {uuid}] Instance spawned successfully.`  
+LogTemplate[3]: `[instance: {uuid}] Instance spawned successfully.`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Instance spawned successfully.`
+	Post Template: `[instance: <*>] Instance spawned successfully.`
+	Post Template: `[instance: <*>] Instance spawned successfully.`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Instance spawned successfully.
+[UpdateBucket] Logs: This iter found: 2066, total: 145187/207632, remain: 62445. 
+[UpdateBucket] Buckets: Checked 3 ([6, 7, 8]), Parent Bucket size: 5869 -> 3803, remain buckets: 34
+Update Success: Time for one update logs: 0.0747079849243164, template `[instance: <*>] Instance spawned successfully.`
+========================================================================================
+
+
+Iteration 10
+Sample 3 from current logs bucket: ID: 21, Len: 9, Bucket Size: 4130, Total Buckets: 37
+Sampling from 4129 logs, Sim Level: 3, MaxSim to anchor: 0.8000. Anchor: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total disk: 15 GB, used: 0.00 GB`, MaxSim Log: `[instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] Total disk: 15 GB, used: 0.00 GB`.
+	============  Query  ====================
+	Log[1]: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total disk: 15 GB, used: 0.00 GB`
+	Log[2]: `[instance: 7689473f-99be-46c8-b68f-6deaa040a0ef] Total disk: 15 GB, used: 0.00 GB`
+	Log[3]: `[instance: 3c36a177-d3f9-4a56-bc54-ca63a5b47191] Total disk: 15 GB, used: 0.00 GB`
+total_query_times = 13
+total_tokens_consumed = 9792
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] Total disk: 15 GB, used: 0.00 GB`  
+LogTemplate[2]: `[instance: {instance_id}] Total disk: 15 GB, used: 0.00 GB`  
+LogTemplate[3]: `[instance: {instance_id}] Total disk: 15 GB, used: 0.00 GB`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Total disk: <*> GB, used: <*> GB`
+	Post Template: `[instance: <*>] Total disk: <*> GB, used: <*> GB`
+	Post Template: `[instance: <*>] Total disk: <*> GB, used: <*> GB`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Total disk: <*> GB, used: <*> GB
+[UpdateBucket] Logs: This iter found: 2065, total: 147252/207632, remain: 60380. 
+[UpdateBucket] Buckets: Checked 5 ([20, 21, 22, 23, 24]), Parent Bucket size: 13384 -> 11319, remain buckets: 34
+Update Success: Time for one update logs: 0.06752204895019531, template `[instance: <*>] Total disk: <*> GB, used: <*> GB`
+========================================================================================
+
+
+Iteration 11
+Sample 3 from current logs bucket: ID: 23, Len: 9, Bucket Size: 4130, Total Buckets: 37
+Sampling from 4129 logs, Sim Level: 2, MaxSim to anchor: 0.8000. Anchor: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] disk limit not specified, defaulting to unlimited`, MaxSim Log: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] vcpu limit not specified, defaulting to unlimited`.
+	============  Query  ====================
+	Log[1]: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] disk limit not specified, defaulting to unlimited`
+	Log[2]: `[instance: b6b48139-c1d8-4c8b-900f-aedf214bd035] disk limit not specified, defaulting to unlimited`
+	Log[3]: `[instance: 8db376c1-d77c-49a6-8ef9-75e34c1b0c5b] vcpu limit not specified, defaulting to unlimited`
+total_query_times = 14
+total_tokens_consumed = 10482
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] disk limit not specified, defaulting to unlimited`  
+LogTemplate[2]: `[instance: {instance_id}] disk limit not specified, defaulting to unlimited`  
+LogTemplate[3]: `[instance: {instance_id}] vcpu limit not specified, defaulting to unlimited`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] disk limit not specified, defaulting to unlimited`
+	Post Template: `[instance: <*>] disk limit not specified, defaulting to unlimited`
+	Post Template: `[instance: <*>] vcpu limit not specified, defaulting to unlimited`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] disk limit not specified, defaulting to unlimited
+[UpdateBucket] Logs: This iter found: 2065, total: 149317/207632, remain: 58315. 
+[UpdateBucket] Buckets: Checked 5 ([20, 21, 22, 23, 24]), Parent Bucket size: 11319 -> 9254, remain buckets: 34
+Update Success: Time for one update logs: 0.1086580753326416, template `[instance: <*>] disk limit not specified, defaulting to unlimited`
+========================================================================================
+
+
+Iteration 12
+Sample 3 from current logs bucket: ID: 29, Len: 12, Bucket Size: 4130, Total Buckets: 37
+Sampling from 4129 logs, Sim Level: 3, MaxSim to anchor: 0.8333. Anchor: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 20.58 seconds to spawn the instance on the hypervisor.`, MaxSim Log: `[instance: 88d627ba-f040-43e4-be85-78e8f91aa971] Took 20.58 seconds to spawn the instance on the hypervisor.`.
+	============  Query  ====================
+	Log[1]: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 20.58 seconds to spawn the instance on the hypervisor.`
+	Log[2]: `[instance: 02162715-e3b2-451f-aa4a-c0888ef3d4b4] Took 20.78 seconds to spawn the instance on the hypervisor.`
+	Log[3]: `[instance: f6bb9bfc-1af5-4c06-a41a-7dcdde5c54ca] Took 1.01 seconds to destroy the instance on the hypervisor.`
+total_query_times = 15
+total_tokens_consumed = 11172
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] Took {time} seconds to spawn the instance on the hypervisor.`  
+LogTemplate[2]: `[instance: {instance_id}] Took {time} seconds to destroy the instance on the hypervisor.`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Took <*> seconds to spawn the instance on the hypervisor.`
+	Post Template: `[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.`
+	Post Template: `[instance: <*>] Took <*> seconds to spawn the instance on the hypervisor.`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Took <*> seconds to spawn the instance on the hypervisor.
+[UpdateBucket] Logs: This iter found: 2066, total: 151383/207632, remain: 56249. 
+[UpdateBucket] Buckets: Checked 4 ([28, 29, 30, 31]), Parent Bucket size: 8545 -> 6479, remain buckets: 34
+Update Success: Time for one update logs: 0.10385680198669434, template `[instance: <*>] Took <*> seconds to spawn the instance on the hypervisor.`
+========================================================================================
+
+
+Iteration 13
+Sample 3 from current logs bucket: ID: 25, Len: 10, Bucket Size: 4129, Total Buckets: 37
+Sampling from 4122 logs, Sim Level: 2, MaxSim to anchor: 0.6667. Anchor: `10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61 <*>" status: 204 len: 203 time: 0.2484462`, MaxSim Log: `10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3416d0fa-6f0f-41ce-9c0a-59ae9a735da8 <*>" status: 204 len: 203 time: 0.2591450`.
+	============  Query  ====================
+	Log[1]: `10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/3edec1e4-9678-4a3a-a21b-a145a4ee5e61 <*>" status: 204 len: 203 time: 0.2484462`
+	Log[2]: `10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/899606e0-71f5-4ef8-8e45-43d7fa5f1c41 <*>" status: 204 len: 203 time: 0.2621491`
+	Log[3]: `10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/a3aaa863-e401-4bfb-880e-9308a34f924b <*>" status: 204 len: 203 time: 0.2628541`
+total_query_times = 16
+total_tokens_consumed = 12182
+	============ Response ====================
+LogTemplate[1]: `10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/{uuid} <*>" status: 204 len: 203 time: {time}`
+LogTemplate[2]: `10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/{uuid} <*>" status: 204 len: 203 time: {time}`
+LogTemplate[3]: `10.11.10.1 "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/{uuid} <*>" status: 204 len: 203 time: {time}`
+	============ PostProcess ====================
+	Post Template: `<*> "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/<*> <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/<*> <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/<*> <*>" status: <*> len: <*> time: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/<*> <*>" status: <*> len: <*> time: <*>
+[UpdateBucket] Logs: This iter found: 2064, total: 153447/207632, remain: 54185. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 6194 -> 4130, remain buckets: 34
+Update Success: Time for one update logs: 0.13663005828857422, template `<*> "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/<*> <*>" status: <*> len: <*> time: <*>`
+========================================================================================
+
+
+Iteration 14
+Sample 3 from current logs bucket: ID: 28, Len: 12, Bucket Size: 4049, Total Buckets: 37
+Sampling from 2065 logs, Sim Level: 1, MaxSim to anchor: 0.8462. Anchor: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] During sync_power_state the instance has a pending task (spawning). Skip.`, MaxSim Log: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] During sync_power_state the instance has a pending task (spawning). Skip.`.
+	============  Query  ====================
+	Log[1]: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] During sync_power_state the instance has a pending task (spawning). Skip.`
+	Log[2]: `[instance: b97c7eba-56c7-46f9-aeb8-7a7d96b2a65b] During sync_power_state the instance has a pending task (spawning). Skip.`
+	Log[3]: `[instance: cdea30c4-212c-4184-b6c8-4f4d7b6c9928] During sync_power_state the instance has a pending task (spawning). Skip.`
+total_query_times = 17
+total_tokens_consumed = 12906
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] During sync_power_state the instance has a pending task (spawning). Skip.`  
+LogTemplate[2]: `[instance: {instance_id}] During sync_power_state the instance has a pending task (spawning). Skip.`  
+LogTemplate[3]: `[instance: {instance_id}] During sync_power_state the instance has a pending task (spawning). Skip.`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.`
+	Post Template: `[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.`
+	Post Template: `[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.
+[UpdateBucket] Logs: This iter found: 4049, total: 157496/207632, remain: 50136. 
+[UpdateBucket] Buckets: Checked 4 ([28, 29, 30, 31]), Parent Bucket size: 6479 -> 2430, remain buckets: 33
+Update Success: Time for one update logs: 0.09565114974975586, template `[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.`
+========================================================================================
+
+
+Iteration 15
+Sample 3 from current logs bucket: ID: 2, Len: 4, Bucket Size: 3059, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`
+total_query_times = 18
+total_tokens_consumed = 13443
+	============ Response ====================
+LogTemplate[1]: Removable base files: {file}
+	============ PostProcess ====================
+	Post Template: `Removable base files: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Removable base files: <*>
+[UpdateBucket] Logs: This iter found: 3059, total: 160555/207632, remain: 47077. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 12313 -> 9254, remain buckets: 32
+[TemplateDB] Try Merge: `Removable base files: <*>` | `Active base files: <*>`
+[TemplateDB] Reject Merge, Remain Template: `Removable base files: <*>`
+Update Success: Time for one update logs: 0.07541298866271973, template `Removable base files: <*>`
+========================================================================================
+
+
+Iteration 16
+Sample 3 from current logs bucket: ID: 4, Len: 4, Bucket Size: 3059, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`
+total_query_times = 19
+total_tokens_consumed = 13978
+	============ Response ====================
+LogTemplate[1]: Unknown base file: {file}
+	============ PostProcess ====================
+	Post Template: `Unknown base file: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Unknown base file: <*>
+[UpdateBucket] Logs: This iter found: 3059, total: 163614/207632, remain: 44018. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 9254 -> 6195, remain buckets: 31
+Update Success: Time for one update logs: 0.06484103202819824, template `Unknown base file: <*>`
+========================================================================================
+
+
+Iteration 17
+Sample 3 from current logs bucket: ID: 1, Len: 4, Bucket Size: 2066, Total Buckets: 37
+Sampling from 2065 logs, Sim Level: 1, MaxSim to anchor: 0.6000. Anchor: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Creating image`, MaxSim Log: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Creating image`.
+	============  Query  ====================
+	Log[1]: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Creating image`
+	Log[2]: `[instance: ccf44534-e5df-4000-915b-1aee2741b654] Creating image`
+	Log[3]: `[instance: da48d9ca-4fb6-4f62-a961-118a1c33b51e] Creating image`
+total_query_times = 20
+total_tokens_consumed = 14621
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] Creating image`  
+LogTemplate[2]: `[instance: {instance_id}] Creating image`  
+LogTemplate[3]: `[instance: {instance_id}] Creating image`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Creating image`
+	Post Template: `[instance: <*>] Creating image`
+	Post Template: `[instance: <*>] Creating image`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Creating image
+[UpdateBucket] Logs: This iter found: 2066, total: 165680/207632, remain: 41952. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 6195 -> 4129, remain buckets: 30
+Update Success: Time for one update logs: 0.047553062438964844, template `[instance: <*>] Creating image`
+========================================================================================
+
+
+Iteration 18
+Sample 3 from current logs bucket: ID: 16, Len: 8, Bucket Size: 2066, Total Buckets: 37
+Sampling from 2065 logs, Sim Level: 2, MaxSim to anchor: 0.7778. Anchor: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 21.38 seconds to build instance.`, MaxSim Log: `[instance: 0b997993-29df-4b07-bcc7-093231fd673e] Took 21.38 seconds to build instance.`.
+	============  Query  ====================
+	Log[1]: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 21.38 seconds to build instance.`
+	Log[2]: `[instance: a58efdd3-dff1-4b67-8d34-4c9aeb7b90a3] Took 21.10 seconds to build instance.`
+	Log[3]: `[instance: 389fb123-b285-44d4-9e6c-0db14f5b1840] Took 20.26 seconds to build instance.`
+total_query_times = 21
+total_tokens_consumed = 15306
+	============ Response ====================
+LogTemplate[1]: `[instance: <*>] Took {time} seconds to build instance.`  
+LogTemplate[2]: `[instance: <*>] Took {time} seconds to build instance.`  
+LogTemplate[3]: `[instance: <*>] Took {time} seconds to build instance.`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Took <*> seconds to build instance.`
+	Post Template: `[instance: <*>] Took <*> seconds to build instance.`
+	Post Template: `[instance: <*>] Took <*> seconds to build instance.`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Took <*> seconds to build instance.
+[UpdateBucket] Logs: This iter found: 2066, total: 167746/207632, remain: 39886. 
+[UpdateBucket] Buckets: Checked 4 ([16, 17, 18, 19]), Parent Bucket size: 5546 -> 3480, remain buckets: 29
+Update Success: Time for one update logs: 0.05381917953491211, template `[instance: <*>] Took <*> seconds to build instance.`
+========================================================================================
+
+
+Iteration 19
+Sample 3 from current logs bucket: ID: 5, Len: 4, Bucket Size: 2065, Total Buckets: 37
+Sampling from 2064 logs, Sim Level: 1, MaxSim to anchor: 0.6000. Anchor: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Claim successful`, MaxSim Log: `[instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] Claim successful`.
+	============  Query  ====================
+	Log[1]: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Claim successful`
+	Log[2]: `[instance: 23fe7624-6201-42e0-b209-e766c20ac299] Claim successful`
+	Log[3]: `[instance: 538146d5-6b34-4536-836f-dbadd8b0c20e] Claim successful`
+total_query_times = 22
+total_tokens_consumed = 15952
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] Claim successful`  
+LogTemplate[2]: `[instance: {instance_id}] Claim successful`  
+LogTemplate[3]: `[instance: {instance_id}] Claim successful`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Claim successful`
+	Post Template: `[instance: <*>] Claim successful`
+	Post Template: `[instance: <*>] Claim successful`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Claim successful
+[UpdateBucket] Logs: This iter found: 2065, total: 169811/207632, remain: 37821. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 4129 -> 2064, remain buckets: 28
+Update Success: Time for one update logs: 0.043386220932006836, template `[instance: <*>] Claim successful`
+========================================================================================
+
+
+Iteration 20
+Sample 3 from current logs bucket: ID: 10, Len: 6, Bucket Size: 2065, Total Buckets: 37
+Sampling from 2064 logs, Sim Level: 1, MaxSim to anchor: 0.5000. Anchor: `Creating event network-vif-plugged:95fcdc5e-3159-4e86-968a-13a2a06e9e89 for instance 3edec1e4-9678-4a3a-a21b-a145a4ee5e61`, MaxSim Log: `Creating event network-vif-plugged:623f8dac-b4d6-4f0f-aa15-f941548beb5b for instance 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8`.
+	============  Query  ====================
+	Log[1]: `Creating event network-vif-plugged:95fcdc5e-3159-4e86-968a-13a2a06e9e89 for instance 3edec1e4-9678-4a3a-a21b-a145a4ee5e61`
+	Log[2]: `Creating event network-vif-plugged:7b888ea8-ce59-40da-8bf7-2396c8e2336b for instance 4b9b9666-0b7e-410f-8d64-4da099990102`
+	Log[3]: `Creating event network-vif-plugged:498e4475-de64-4edc-88b3-e1c4b14e0792 for instance 6fc3fd6d-f9fa-4daf-8199-70b455b4ac58`
+total_query_times = 23
+total_tokens_consumed = 16724
+	============ Response ====================
+LogTemplate[1]: Creating event network-vif-plugged:{uuid} for instance {uuid}  
+LogTemplate[2]: Creating event network-vif-plugged:{uuid} for instance {uuid}  
+LogTemplate[3]: Creating event network-vif-plugged:{uuid} for instance {uuid}
+	============ PostProcess ====================
+	Post Template: `Creating event network-vif-plugged:<*> for instance <*>`
+	Post Template: `Creating event network-vif-plugged:<*> for instance <*>`
+	Post Template: `Creating event network-vif-plugged:<*> for instance <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Creating event network-vif-plugged:<*> for instance <*>
+[UpdateBucket] Logs: This iter found: 2065, total: 171876/207632, remain: 35756. 
+[UpdateBucket] Buckets: Checked 6 ([9, 10, 11, 12, 13, 14]), Parent Bucket size: 8759 -> 6694, remain buckets: 27
+Update Success: Time for one update logs: 0.05478501319885254, template `Creating event network-vif-plugged:<*> for instance <*>`
+========================================================================================
+
+
+Iteration 21
+Sample 3 from current logs bucket: ID: 21, Len: 9, Bucket Size: 2065, Total Buckets: 37
+Sampling from 2064 logs, Sim Level: 1, MaxSim to anchor: 0.8000. Anchor: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total vcpu: 16 VCPU, used: 0.00 VCPU`, MaxSim Log: `[instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] Total vcpu: 16 VCPU, used: 0.00 VCPU`.
+	============  Query  ====================
+	Log[1]: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Total vcpu: 16 VCPU, used: 0.00 VCPU`
+	Log[2]: `[instance: f3e31806-db83-4534-96b8-99059474cb15] Total vcpu: 16 VCPU, used: 0.00 VCPU`
+	Log[3]: `[instance: eb05e235-911d-41ab-8179-d5ea280cb76d] Total vcpu: 16 VCPU, used: 0.00 VCPU`
+total_query_times = 24
+total_tokens_consumed = 17470
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] Total vcpu: 16 VCPU, used: 0.00 VCPU`  
+LogTemplate[2]: `[instance: {instance_id}] Total vcpu: 16 VCPU, used: 0.00 VCPU`  
+LogTemplate[3]: `[instance: {instance_id}] Total vcpu: 16 VCPU, used: 0.00 VCPU`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU`
+	Post Template: `[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU`
+	Post Template: `[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU
+[UpdateBucket] Logs: This iter found: 2065, total: 173941/207632, remain: 33691. 
+[UpdateBucket] Buckets: Checked 5 ([20, 21, 22, 23, 24]), Parent Bucket size: 9254 -> 7189, remain buckets: 26
+Update Success: Time for one update logs: 0.06514692306518555, template `[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU`
+========================================================================================
+
+
+Iteration 22
+Sample 3 from current logs bucket: ID: 22, Len: 9, Bucket Size: 2065, Total Buckets: 37
+Sampling from 2064 logs, Sim Level: 1, MaxSim to anchor: 0.8000. Anchor: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] memory limit: 96258.00 MB, free: 95746.00 MB`, MaxSim Log: `[instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] memory limit: 96258.00 MB, free: 95746.00 MB`.
+	============  Query  ====================
+	Log[1]: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] memory limit: 96258.00 MB, free: 95746.00 MB`
+	Log[2]: `[instance: 0e893750-3717-47a4-bd6c-de29e42d9d21] memory limit: 96258.00 MB, free: 95746.00 MB`
+	Log[3]: `[instance: c721eb1b-0346-44d9-ac87-56fb20413d07] memory limit: 96258.00 MB, free: 95746.00 MB`
+total_query_times = 25
+total_tokens_consumed = 18260
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] memory limit: 96258.00 MB, free: 95746.00 MB`  
+LogTemplate[2]: `[instance: {instance_id}] memory limit: 96258.00 MB, free: 95746.00 MB`  
+LogTemplate[3]: `[instance: {instance_id}] memory limit: 96258.00 MB, free: 95746.00 MB`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] memory limit: <*> MB, free: <*> MB`
+	Post Template: `[instance: <*>] memory limit: <*> MB, free: <*> MB`
+	Post Template: `[instance: <*>] memory limit: <*> MB, free: <*> MB`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] memory limit: <*> MB, free: <*> MB
+[UpdateBucket] Logs: This iter found: 2065, total: 176006/207632, remain: 31626. 
+[UpdateBucket] Buckets: Checked 5 ([20, 21, 22, 23, 24]), Parent Bucket size: 7189 -> 5124, remain buckets: 25
+Update Success: Time for one update logs: 0.056574344635009766, template `[instance: <*>] memory limit: <*> MB, free: <*> MB`
+========================================================================================
+
+
+Iteration 23
+Sample 3 from current logs bucket: ID: 23, Len: 9, Bucket Size: 2065, Total Buckets: 37
+Sampling from 2064 logs, Sim Level: 1, MaxSim to anchor: 0.8000. Anchor: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] vcpu limit not specified, defaulting to unlimited`, MaxSim Log: `[instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] vcpu limit not specified, defaulting to unlimited`.
+	============  Query  ====================
+	Log[1]: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] vcpu limit not specified, defaulting to unlimited`
+	Log[2]: `[instance: 5e67edd1-301b-4966-878a-f47db6ae9082] vcpu limit not specified, defaulting to unlimited`
+	Log[3]: `[instance: bc6766e6-0ec4-447f-a9e7-868a05e54842] vcpu limit not specified, defaulting to unlimited`
+total_query_times = 26
+total_tokens_consumed = 18953
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] vcpu limit not specified, defaulting to unlimited`  
+LogTemplate[2]: `[instance: {instance_id}] vcpu limit not specified, defaulting to unlimited`  
+LogTemplate[3]: `[instance: {instance_id}] vcpu limit not specified, defaulting to unlimited`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] vcpu limit not specified, defaulting to unlimited`
+	Post Template: `[instance: <*>] vcpu limit not specified, defaulting to unlimited`
+	Post Template: `[instance: <*>] vcpu limit not specified, defaulting to unlimited`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] vcpu limit not specified, defaulting to unlimited
+[UpdateBucket] Logs: This iter found: 2065, total: 178071/207632, remain: 29561. 
+[UpdateBucket] Buckets: Checked 5 ([20, 21, 22, 23, 24]), Parent Bucket size: 5124 -> 3059, remain buckets: 24
+[TemplateDB] Try Merge: `[instance: <*>] vcpu limit not specified, defaulting to unlimited` | `[instance: <*>] disk limit not specified, defaulting to unlimited`
+[TemplateDB] Reject Merge, Remain Template: `[instance: <*>] vcpu limit not specified, defaulting to unlimited`
+Update Success: Time for one update logs: 0.044448137283325195, template `[instance: <*>] vcpu limit not specified, defaulting to unlimited`
+========================================================================================
+
+
+Iteration 24
+Sample 3 from current logs bucket: ID: 25, Len: 10, Bucket Size: 2065, Total Buckets: 37
+Sampling from 2058 logs, Sim Level: 1, MaxSim to anchor: 0.8182. Anchor: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4893100`, MaxSim Log: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4452009`.
+	============  Query  ====================
+	Log[1]: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4893100`
+	Log[2]: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4332509`
+	Log[3]: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4653800`
+total_query_times = 27
+total_tokens_consumed = 19783
+	============ Response ====================
+LogTemplate[1]: `10.11.10.1 "POST /v2/{uuid}/servers <*>"" status: 202 len: 733 time: {time}`
+LogTemplate[2]: `10.11.10.1 "POST /v2/{uuid}/servers <*>"" status: 202 len: 733 time: {time}`
+LogTemplate[3]: `10.11.10.1 "POST /v2/{uuid}/servers <*>"" status: 202 len: 733 time: {time}`
+	============ PostProcess ====================
+	Post Template: `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>
+[UpdateBucket] Logs: This iter found: 0, total: 178071/207632, remain: 29561. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 4130 -> 4130, remain buckets: 24
+Update failed: Template can not match logs `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`. Retry query
+Update failed. Retry 0 times when updating is not successful
+Sample 3 from current logs bucket: ID: 25, Len: 10, Bucket Size: 2065, Total Buckets: 37
+Sampling from 2058 logs, Sim Level: 1, MaxSim to anchor: 0.8182. Anchor: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4893100`, MaxSim Log: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4452009`.
+	============  Query  ====================
+	Log[1]: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4893100`
+	Log[2]: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4571331`
+	Log[3]: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4883451`
+total_query_times = 28
+total_tokens_consumed = 20613
+	============ Response ====================
+LogTemplate[1]: `10.11.10.1 "POST /v2/{uuid}/servers <*>"" status: 202 len: 733 time: {time}`
+LogTemplate[2]: `10.11.10.1 "POST /v2/{uuid}/servers <*>"" status: 202 len: 733 time: {time}`
+LogTemplate[3]: `10.11.10.1 "POST /v2/{uuid}/servers <*>"" status: 202 len: 733 time: {time}`
+	============ PostProcess ====================
+	Post Template: `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>
+[UpdateBucket] Logs: This iter found: 0, total: 178071/207632, remain: 29561. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 4130 -> 4130, remain buckets: 24
+Update failed: Template can not match logs `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`. Retry query
+Update failed. Retry 1 times when updating is not successful
+Sample 3 from current logs bucket: ID: 25, Len: 10, Bucket Size: 2065, Total Buckets: 37
+Sampling from 2058 logs, Sim Level: 1, MaxSim to anchor: 0.8182. Anchor: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4893100`, MaxSim Log: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4452009`.
+	============  Query  ====================
+	Log[1]: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4893100`
+	Log[2]: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4757330`
+	Log[3]: `10.11.10.1 "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: 202 len: 733 time: 0.4919529`
+total_query_times = 29
+total_tokens_consumed = 21443
+	============ Response ====================
+LogTemplate[1]: `10.11.10.1 "POST /v2/{uuid}/servers <*>"" status: 202 len: 733 time: {time}`
+LogTemplate[2]: `10.11.10.1 "POST /v2/{uuid}/servers <*>"" status: 202 len: 733 time: {time}`
+LogTemplate[3]: `10.11.10.1 "POST /v2/{uuid}/servers <*>"" status: 202 len: 733 time: {time}`
+	============ PostProcess ====================
+	Post Template: `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>
+[UpdateBucket] Logs: This iter found: 0, total: 178071/207632, remain: 29561. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 4130 -> 4130, remain buckets: 24
+Update failed: Template can not match logs `<*> "POST /v2/<*>/servers <*>"" status: <*> len: <*> time: <*>`. Retry query
+Update failed. Retry 2 times failed. Try to get a compromise response
+	Post Template: `<*> "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: <*> len: <*> time: <*>`
+[UpdateBucket] Logs: This iter found: 2065, total: 180136/207632, remain: 27496. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 4130 -> 2065, remain buckets: 23
+[TemplateDB] Try Merge: `<*> "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: <*> len: <*> time: <*>` | `<*> "POST /v2/e9746973ac574c6b8a9e8857f56a7608/os-server-external-events <*>" status: <*> len: <*> time: <*>`
+	Post Template: `<*> "POST /v2/<*>s <*>" status: <*> len: <*> time: <*>`
+[TemplateDB] Merged: -> `<*> "POST /v2/<*>s <*>" status: <*> len: <*> time: <*>`
+[TemplateBaseUpdate] Update previous logs with merged template, succeed/all: 6194/6194, in child Bucket [25, 26]
+[UpdateBucket] Logs: This iter found: 0, total: 180136/207632, remain: 27496. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 2065 -> 2065, remain buckets: 23
+[TemplateDB] Update Indexes: 6194 -> 6194 for `<*> "POST /v2/<*>s <*>" status: <*> len: <*> time: <*>`
+[TemplateBaseUpdate] Match unparsed logs 0 with new template `<*> "POST /v2/<*>s <*>" status: <*> len: <*> time: <*>`
+Update Success: Time for one update logs: 0.3935689926147461, template `<*> "POST /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers <*>" status: <*> len: <*> time: <*>`
+========================================================================================
+
+
+Iteration 25
+Sample 3 from current logs bucket: ID: 26, Len: 10, Bucket Size: 2065, Total Buckets: 37
+Sampling from 2064 logs, Sim Level: 2, MaxSim to anchor: 0.8182. Anchor: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 0.47 seconds to deallocate network for instance.`, MaxSim Log: `[instance: 969dbe7f-36a6-422b-988b-31f9e0ccd93d] Took 0.47 seconds to deallocate network for instance.`.
+	============  Query  ====================
+	Log[1]: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 0.47 seconds to deallocate network for instance.`
+	Log[2]: `[instance: f6a102cb-e269-4fa8-860f-19a3d13d60f5] Took 0.49 seconds to deallocate network for instance.`
+	Log[3]: `[instance: a6c5e900-d575-4447-a815-3e156c84aa90] Took 0.48 seconds to deallocate network for instance.`
+total_query_times = 30
+total_tokens_consumed = 22150
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] Took {time} seconds to deallocate network for instance.`  
+LogTemplate[2]: `[instance: {instance_id}] Took {time} seconds to deallocate network for instance.`  
+LogTemplate[3]: `[instance: {instance_id}] Took {time} seconds to deallocate network for instance.`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Took <*> seconds to deallocate network for instance.`
+	Post Template: `[instance: <*>] Took <*> seconds to deallocate network for instance.`
+	Post Template: `[instance: <*>] Took <*> seconds to deallocate network for instance.`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Took <*> seconds to deallocate network for instance.
+[UpdateBucket] Logs: This iter found: 2065, total: 182201/207632, remain: 25431. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 2065 -> 0, remain buckets: 22
+Update Success: Time for one update logs: 0.0783228874206543, template `[instance: <*>] Took <*> seconds to deallocate network for instance.`
+========================================================================================
+
+
+Iteration 26
+Sample 3 from current logs bucket: ID: 32, Len: 13, Bucket Size: 2065, Total Buckets: 37
+Sampling from 2064 logs, Sim Level: 1, MaxSim to anchor: 0.8571. Anchor: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU`, MaxSim Log: `[instance: 874ffb7b-49b3-4c6d-a2e9-35bf272650b1] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU`.
+	============  Query  ====================
+	Log[1]: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU`
+	Log[2]: `[instance: 742ab614-4a45-4f6c-ad4a-d5d8b4019687] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU`
+	Log[3]: `[instance: ae1b0e0f-4a94-4633-8b96-90cabc110cc7] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU`
+total_query_times = 31
+total_tokens_consumed = 22927
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU`  
+LogTemplate[2]: `[instance: {instance_id}] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU`  
+LogTemplate[3]: `[instance: {instance_id}] Attempting claim: memory 2048 MB, disk 20 GB, vcpus 1 CPU`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU`
+	Post Template: `[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU`
+	Post Template: `[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU
+[UpdateBucket] Logs: This iter found: 2065, total: 184266/207632, remain: 23366. 
+[UpdateBucket] Buckets: Checked 1 ([32]), Parent Bucket size: 2065 -> 0, remain buckets: 21
+Update Success: Time for one update logs: 0.07871580123901367, template `[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU`
+========================================================================================
+
+
+Iteration 27
+Sample 3 from current logs bucket: ID: 3, Len: 4, Bucket Size: 2064, Total Buckets: 37
+Sampling from 2063 logs, Sim Level: 1, MaxSim to anchor: 0.6000. Anchor: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Terminating instance`, MaxSim Log: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Terminating instance`.
+	============  Query  ====================
+	Log[1]: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Terminating instance`
+	Log[2]: `[instance: 1838368d-272b-40fd-bb55-dbd4c73e041f] Terminating instance`
+	Log[3]: `[instance: 8b833660-f31e-4e9a-9383-bea36641ead8] Terminating instance`
+total_query_times = 32
+total_tokens_consumed = 23574
+	============ Response ====================
+LogTemplate[1]: `[instance: {uuid}] Terminating instance`  
+LogTemplate[2]: `[instance: {uuid}] Terminating instance`  
+LogTemplate[3]: `[instance: {uuid}] Terminating instance`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Terminating instance`
+	Post Template: `[instance: <*>] Terminating instance`
+	Post Template: `[instance: <*>] Terminating instance`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Terminating instance
+[UpdateBucket] Logs: This iter found: 2064, total: 186330/207632, remain: 21302. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 2064 -> 0, remain buckets: 20
+Update Success: Time for one update logs: 0.03744816780090332, template `[instance: <*>] Terminating instance`
+========================================================================================
+
+
+Iteration 28
+Sample 3 from current logs bucket: ID: 7, Len: 5, Bucket Size: 2064, Total Buckets: 37
+Sampling from 2063 logs, Sim Level: 1, MaxSim to anchor: 0.6667. Anchor: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Instance destroyed successfully.`, MaxSim Log: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Instance destroyed successfully.`.
+	============  Query  ====================
+	Log[1]: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Instance destroyed successfully.`
+	Log[2]: `[instance: 6440ef0c-777f-4baa-9b16-a1732697eda2] Instance destroyed successfully.`
+	Log[3]: `[instance: 3767ce86-aa8a-4339-b38f-e4c3d166a4f9] Instance destroyed successfully.`
+total_query_times = 33
+total_tokens_consumed = 24226
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] Instance destroyed successfully.`
+
+LogTemplate[2]: `[instance: {instance_id}] Instance destroyed successfully.`
+
+LogTemplate[3]: `[instance: {instance_id}] Instance destroyed successfully.`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Instance destroyed successfully.`
+	Post Template: `[instance: <*>] Instance destroyed successfully.`
+	Post Template: `[instance: <*>] Instance destroyed successfully.`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Instance destroyed successfully.
+[UpdateBucket] Logs: This iter found: 2064, total: 188394/207632, remain: 19238. 
+[UpdateBucket] Buckets: Checked 3 ([6, 7, 8]), Parent Bucket size: 3803 -> 1739, remain buckets: 19
+[TemplateDB] Try Merge: `[instance: <*>] Instance destroyed successfully.` | `[instance: <*>] Instance spawned successfully.`
+[TemplateDB] Reject Merge, Remain Template: `[instance: <*>] Instance destroyed successfully.`
+Update Success: Time for one update logs: 0.05502676963806152, template `[instance: <*>] Instance destroyed successfully.`
+========================================================================================
+
+
+Iteration 29
+Sample 3 from current logs bucket: ID: 11, Len: 6, Bucket Size: 2064, Total Buckets: 37
+Sampling from 2063 logs, Sim Level: 1, MaxSim to anchor: 0.5000. Anchor: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Deleting instance files /var/lib/nova/instances/3edec1e4-9678-4a3a-a21b-a145a4ee5e61_del`, MaxSim Log: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Deleting instance files /var/lib/nova/instances/3416d0fa-6f0f-41ce-9c0a-59ae9a735da8_del`.
+	============  Query  ====================
+	Log[1]: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Deleting instance files /var/lib/nova/instances/3edec1e4-9678-4a3a-a21b-a145a4ee5e61_del`
+	Log[2]: `[instance: 4d61ac5d-5d6b-408e-af5b-3d686dd8a608] Deleting instance files /var/lib/nova/instances/4d61ac5d-5d6b-408e-af5b-3d686dd8a608_del`
+	Log[3]: `[instance: 06a31a3b-9b96-420d-98ba-3afe7ef4a14c] Deleting instance files /var/lib/nova/instances/06a31a3b-9b96-420d-98ba-3afe7ef4a14c_del`
+total_query_times = 34
+total_tokens_consumed = 25019
+	============ Response ====================
+LogTemplate[1]: [instance: {instance_id}] Deleting instance files {directory}/{instance_id}_del  
+LogTemplate[2]: [instance: {instance_id}] Deleting instance files {directory}/{instance_id}_del  
+LogTemplate[3]: [instance: {instance_id}] Deleting instance files {directory}/{instance_id}_del
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Deleting instance files <*>_del`
+	Post Template: `[instance: <*>] Deleting instance files <*>_del`
+	Post Template: `[instance: <*>] Deleting instance files <*>_del`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Deleting instance files <*>_del
+[UpdateBucket] Logs: This iter found: 2064, total: 190458/207632, remain: 17174. 
+[UpdateBucket] Buckets: Checked 6 ([9, 10, 11, 12, 13, 14]), Parent Bucket size: 6694 -> 4630, remain buckets: 18
+Update Success: Time for one update logs: 0.10774922370910645, template `[instance: <*>] Deleting instance files <*>_del`
+========================================================================================
+
+
+Iteration 30
+Sample 3 from current logs bucket: ID: 12, Len: 6, Bucket Size: 2064, Total Buckets: 37
+Sampling from 2063 logs, Sim Level: 1, MaxSim to anchor: 0.5000. Anchor: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Deletion of /var/lib/nova/instances/3edec1e4-9678-4a3a-a21b-a145a4ee5e61_del complete`, MaxSim Log: `[instance: 3416d0fa-6f0f-41ce-9c0a-59ae9a735da8] Deletion of /var/lib/nova/instances/3416d0fa-6f0f-41ce-9c0a-59ae9a735da8_del complete`.
+	============  Query  ====================
+	Log[1]: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Deletion of /var/lib/nova/instances/3edec1e4-9678-4a3a-a21b-a145a4ee5e61_del complete`
+	Log[2]: `[instance: 6e3a1fbb-c5f4-4dbf-8456-f6002179cbd1] Deletion of /var/lib/nova/instances/6e3a1fbb-c5f4-4dbf-8456-f6002179cbd1_del complete`
+	Log[3]: `[instance: 90de6690-65d7-45fb-ad47-4fa41183bc45] Deletion of /var/lib/nova/instances/90de6690-65d7-45fb-ad47-4fa41183bc45_del complete`
+total_query_times = 35
+total_tokens_consumed = 25820
+	============ Response ====================
+LogTemplate[1]: `[instance: {uuid}] Deletion of /var/lib/nova/instances/{uuid}_del complete`  
+LogTemplate[2]: `[instance: {uuid}] Deletion of /var/lib/nova/instances/{uuid}_del complete`  
+LogTemplate[3]: `[instance: {uuid}] Deletion of /var/lib/nova/instances/{uuid}_del complete`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Deletion of /var/lib/nova/instances/<*>_del complete`
+	Post Template: `[instance: <*>] Deletion of /var/lib/nova/instances/<*>_del complete`
+	Post Template: `[instance: <*>] Deletion of /var/lib/nova/instances/<*>_del complete`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Deletion of /var/lib/nova/instances/<*>_del complete
+[UpdateBucket] Logs: This iter found: 2064, total: 192522/207632, remain: 15110. 
+[UpdateBucket] Buckets: Checked 6 ([9, 10, 11, 12, 13, 14]), Parent Bucket size: 4630 -> 2566, remain buckets: 17
+Update Success: Time for one update logs: 0.07533788681030273, template `[instance: <*>] Deletion of /var/lib/nova/instances/<*>_del complete`
+========================================================================================
+
+
+Iteration 31
+Sample 3 from current logs bucket: ID: 13, Len: 6, Bucket Size: 2064, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Removing base or swap file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`
+total_query_times = 36
+total_tokens_consumed = 26361
+	============ Response ====================
+LogTemplate[1] = "Removing base or swap file: {file}"
+	============ PostProcess ====================
+	Post Template: `Removing base or swap file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`
+	============ Aggregate ====================
+	Aggregated Template:  Removing base or swap file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+[UpdateBucket] Logs: This iter found: 2064, total: 194586/207632, remain: 13046. 
+[UpdateBucket] Buckets: Checked 6 ([9, 10, 11, 12, 13, 14]), Parent Bucket size: 2566 -> 502, remain buckets: 16
+Update Success: Time for one update logs: 0.014972925186157227, template `Removing base or swap file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`
+========================================================================================
+
+
+Iteration 32
+Sample 3 from current logs bucket: ID: 20, Len: 9, Bucket Size: 2064, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `HTTP exception thrown: No instances found for any event`
+total_query_times = 37
+total_tokens_consumed = 26861
+	============ Response ====================
+LogTemplate[1]`HTTP exception thrown: No instances found for any event`
+	============ PostProcess ====================
+	Post Template: `HTTP exception thrown: No instances found for any event`
+	============ Aggregate ====================
+	Aggregated Template:  HTTP exception thrown: No instances found for any event
+[UpdateBucket] Logs: This iter found: 2064, total: 196650/207632, remain: 10982. 
+[UpdateBucket] Buckets: Checked 5 ([20, 21, 22, 23, 24]), Parent Bucket size: 3059 -> 995, remain buckets: 15
+Update Success: Time for one update logs: 0.016100168228149414, template `HTTP exception thrown: No instances found for any event`
+========================================================================================
+
+
+Iteration 33
+Sample 3 from current logs bucket: ID: 29, Len: 12, Bucket Size: 2064, Total Buckets: 37
+Sampling from 2063 logs, Sim Level: 2, MaxSim to anchor: 0.8333. Anchor: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 0.99 seconds to destroy the instance on the hypervisor.`, MaxSim Log: `[instance: 1b403aac-3d6e-49de-aacf-4548fb97f58d] Took 0.99 seconds to destroy the instance on the hypervisor.`.
+	============  Query  ====================
+	Log[1]: `[instance: 3edec1e4-9678-4a3a-a21b-a145a4ee5e61] Took 0.99 seconds to destroy the instance on the hypervisor.`
+	Log[2]: `[instance: 8d64da06-29bb-466f-be46-5d8be6fbc34f] Took 1.04 seconds to destroy the instance on the hypervisor.`
+	Log[3]: `[instance: 3490a32b-77d9-49db-89cd-6ce50986f4b4] Took 1.00 seconds to destroy the instance on the hypervisor.`
+total_query_times = 38
+total_tokens_consumed = 27579
+	============ Response ====================
+LogTemplate[1]: `[instance: {instance_id}] Took {duration} seconds to destroy the instance on the hypervisor.`  
+LogTemplate[2]: `[instance: {instance_id}] Took {duration} seconds to destroy the instance on the hypervisor.`  
+LogTemplate[3]: `[instance: {instance_id}] Took {duration} seconds to destroy the instance on the hypervisor.`
+	============ PostProcess ====================
+	Post Template: `[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.`
+	Post Template: `[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.`
+	Post Template: `[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.`
+	============ Aggregate ====================
+	Aggregated Template:  [instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.
+[UpdateBucket] Logs: This iter found: 2064, total: 198714/207632, remain: 8918. 
+[UpdateBucket] Buckets: Checked 4 ([28, 29, 30, 31]), Parent Bucket size: 2430 -> 366, remain buckets: 14
+[TemplateDB] Try Merge: `[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.` | `[instance: <*>] Took <*> seconds to spawn the instance on the hypervisor.`
+[TemplateDB] Reject Merge, Remain Template: `[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.`
+Update Success: Time for one update logs: 0.07017898559570312, template `[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.`
+========================================================================================
+
+
+Iteration 34
+Sample 3 from current logs bucket: ID: 8, Len: 5, Bucket Size: 1739, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Compute_service record updated for cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us:cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us`
+total_query_times = 39
+total_tokens_consumed = 28113
+	============ Response ====================
+LogTemplate[1] = "Compute_service record updated for {ip_or_url}:{ip_or_url}"
+	============ PostProcess ====================
+	Post Template: `Compute_service record updated for cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us:cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us`
+	============ Aggregate ====================
+	Aggregated Template:  Compute_service record updated for cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us:cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us
+[UpdateBucket] Logs: This iter found: 1739, total: 200453/207632, remain: 7179. 
+[UpdateBucket] Buckets: Checked 3 ([6, 7, 8]), Parent Bucket size: 1739 -> 0, remain buckets: 13
+Update Success: Time for one update logs: 0.0408170223236084, template `Compute_service record updated for cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us:cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us`
+========================================================================================
+
+
+Iteration 35
+Sample 3 from current logs bucket: ID: 17, Len: 8, Bucket Size: 1739, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Auditing locally available compute resources for node cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us`
+total_query_times = 40
+total_tokens_consumed = 28629
+	============ Response ====================
+LogTemplate[1] = "Auditing locally available compute resources for node {node}"
+	============ PostProcess ====================
+	Post Template: `Auditing locally available compute resources for node cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us`
+	============ Aggregate ====================
+	Aggregated Template:  Auditing locally available compute resources for node cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us
+[UpdateBucket] Logs: This iter found: 1739, total: 202192/207632, remain: 5440. 
+[UpdateBucket] Buckets: Checked 4 ([16, 17, 18, 19]), Parent Bucket size: 3480 -> 1741, remain buckets: 12
+Update Success: Time for one update logs: 0.03952598571777344, template `Auditing locally available compute resources for node cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us`
+========================================================================================
+
+
+Iteration 36
+Sample 3 from current logs bucket: ID: 18, Len: 8, Bucket Size: 1739, Total Buckets: 37
+Sampling from 1 logs, Sim Level: 1, MaxSim to anchor: 0.7500. Anchor: `Total usable vcpus: 16, total allocated vcpus: 1`, MaxSim Log: `Total usable vcpus: 16, total allocated vcpus: 0`.
+	============  Query  ====================
+	Log[1]: `Total usable vcpus: 16, total allocated vcpus: 1`
+	Log[2]: `Total usable vcpus: 16, total allocated vcpus: 0`
+total_query_times = 41
+total_tokens_consumed = 29191
+	============ Response ====================
+LogTemplate[1]: Total usable vcpus: {number}, total allocated vcpus: {number}  
+LogTemplate[2]: Total usable vcpus: {number}, total allocated vcpus: {number}
+	============ PostProcess ====================
+	Post Template: `Total usable vcpus: <*> total allocated vcpus: <*>`
+	Post Template: `Total usable vcpus: <*> total allocated vcpus: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Total usable vcpus: <*> total allocated vcpus: <*>
+[UpdateBucket] Logs: This iter found: 1739, total: 203931/207632, remain: 3701. 
+[UpdateBucket] Buckets: Checked 4 ([16, 17, 18, 19]), Parent Bucket size: 1741 -> 2, remain buckets: 11
+Update Success: Time for one update logs: 0.03353691101074219, template `Total usable vcpus: <*> total allocated vcpus: <*>`
+========================================================================================
+
+
+Iteration 37
+Sample 3 from current logs bucket: ID: 27, Len: 11, Bucket Size: 1739, Total Buckets: 37
+Sampling from 1 logs, Sim Level: 1, MaxSim to anchor: 0.5714. Anchor: `Final resource view: name=cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=64172MB used_ram=2560MB phys_disk=15GB used_disk=20GB total_vcpus=16 used_vcpus=1 pci_stats=[]`, MaxSim Log: `Final resource view: name=cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=64172MB used_ram=512MB phys_disk=15GB used_disk=0GB total_vcpus=16 used_vcpus=0 pci_stats=[]`.
+	============  Query  ====================
+	Log[1]: `Final resource view: name=cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=64172MB used_ram=2560MB phys_disk=15GB used_disk=20GB total_vcpus=16 used_vcpus=1 pci_stats=[]`
+	Log[2]: `Final resource view: name=cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=64172MB used_ram=512MB phys_disk=15GB used_disk=0GB total_vcpus=16 used_vcpus=0 pci_stats=[]`
+total_query_times = 42
+total_tokens_consumed = 29924
+	============ Response ====================
+LogTemplate[1]: Final resource view: name={name} phys_ram=64172MB used_ram={used_ram}MB phys_disk=15GB used_disk=20GB total_vcpus=16 used_vcpus=1 pci_stats=[]  
+LogTemplate[2]: Final resource view: name={name} phys_ram=64172MB used_ram={used_ram}MB phys_disk=15GB used_disk={used_disk}GB total_vcpus=16 used_vcpus={used_vcpus} pci_stats=[]
+	============ PostProcess ====================
+	Post Template: `Final resource view: name=<*> phys_ram=64172MB used_ram=<*> phys_disk=15GB used_disk=20GB total_vcpus=<*> used_vcpus=<*> pci_stats=[]`
+	Post Template: `Final resource view: name=<*> phys_ram=64172MB used_ram=<*> phys_disk=15GB used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[]`
+	============ Aggregate ====================
+	Aggregated Template:  Final resource view: name=<*> phys_ram=64172MB used_ram=<*> phys_disk=15GB used_disk=20GB total_vcpus=<*> used_vcpus=<*> pci_stats=[]
+[UpdateBucket] Logs: This iter found: 1357, total: 205288/207632, remain: 2344. 
+[UpdateBucket] Buckets: Checked 1 ([27]), Parent Bucket size: 1739 -> 382, remain buckets: 11
+Update Success: Time for one update logs: 0.048191070556640625, template `Final resource view: name=<*> phys_ram=64172MB used_ram=<*> phys_disk=15GB used_disk=20GB total_vcpus=<*> used_vcpus=<*> pci_stats=[]`
+========================================================================================
+
+
+Iteration 38
+Sample 3 from current logs bucket: ID: 24, Len: 9, Bucket Size: 995, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`
+total_query_times = 43
+total_tokens_consumed = 30471
+	============ Response ====================
+LogTemplate[1] = "Base or swap file too young to remove: {file}"
+	============ PostProcess ====================
+	Post Template: `Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`
+	============ Aggregate ====================
+	Aggregated Template:  Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742
+[UpdateBucket] Logs: This iter found: 995, total: 206283/207632, remain: 1349. 
+[UpdateBucket] Buckets: Checked 5 ([20, 21, 22, 23, 24]), Parent Bucket size: 995 -> 0, remain buckets: 10
+Update Success: Time for one update logs: 0.004158973693847656, template `Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742`
+========================================================================================
+
+
+Iteration 39
+Sample 3 from current logs bucket: ID: 14, Len: 6, Bucket Size: 502, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Successfully synced instances from host 'cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us'.`
+total_query_times = 44
+total_tokens_consumed = 30984
+	============ Response ====================
+LogTemplate[1] = "Successfully synced instances from host '{host}'."
+	============ PostProcess ====================
+	Post Template: `Successfully synced instances from host 'cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us'.`
+	============ Aggregate ====================
+	Aggregated Template:  Successfully synced instances from host 'cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us'.
+[UpdateBucket] Logs: This iter found: 502, total: 206785/207632, remain: 847. 
+[UpdateBucket] Buckets: Checked 6 ([9, 10, 11, 12, 13, 14]), Parent Bucket size: 502 -> 0, remain buckets: 9
+Update Success: Time for one update logs: 0.01308298110961914, template `Successfully synced instances from host 'cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us'.`
+========================================================================================
+
+
+Iteration 40
+Sample 3 from current logs bucket: ID: 27, Len: 11, Bucket Size: 382, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Final resource view: name=cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=64172MB used_ram=512MB phys_disk=15GB used_disk=0GB total_vcpus=16 used_vcpus=0 pci_stats=[]`
+total_query_times = 45
+total_tokens_consumed = 31583
+	============ Response ====================
+LogTemplate[1]: Final resource view: name={name} phys_ram={phys_ram} used_ram={used_ram} phys_disk={phys_disk} used_disk={used_disk} total_vcpus={total_vcpus} used_vcpus={used_vcpus} pci_stats=[]
+	============ PostProcess ====================
+	Post Template: `Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[]`
+	============ Aggregate ====================
+	Aggregated Template:  Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[]
+[UpdateBucket] Logs: This iter found: 382, total: 207167/207632, remain: 465. 
+[UpdateBucket] Buckets: Checked 1 ([27]), Parent Bucket size: 382 -> 0, remain buckets: 8
+Update Success: Time for one update logs: 0.011305809020996094, template `Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[]`
+========================================================================================
+
+
+Iteration 41
+Sample 3 from current logs bucket: ID: 30, Len: 12, Bucket Size: 364, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `The instance sync for host 'cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us' did not match. Re-created its InstanceList.`
+total_query_times = 46
+total_tokens_consumed = 32114
+	============ Response ====================
+LogTemplate[1] = "The instance sync for host '{host}' did not match. Re-created its InstanceList."
+	============ PostProcess ====================
+	Post Template: `The instance sync for host 'cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us' did not match. Re-created its InstanceList.`
+	============ Aggregate ====================
+	Aggregated Template:  The instance sync for host 'cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us' did not match. Re-created its InstanceList.
+[UpdateBucket] Logs: This iter found: 364, total: 207531/207632, remain: 101. 
+[UpdateBucket] Buckets: Checked 4 ([28, 29, 30, 31]), Parent Bucket size: 366 -> 2, remain buckets: 7
+Update Success: Time for one update logs: 0.01108407974243164, template `The instance sync for host 'cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us' did not match. Re-created its InstanceList.`
+========================================================================================
+
+
+Iteration 42
+Sample 3 from current logs bucket: ID: 34, Len: 17, Bucket Size: 45, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `While synchronizing instance power states, found 1 instances in the database and 0 instances on the hypervisor.`
+total_query_times = 47
+total_tokens_consumed = 32641
+	============ Response ====================
+LogTemplate[1] = "While synchronizing instance power states, found {number} instances in the database and {number} instances on the hypervisor."
+	============ PostProcess ====================
+	Post Template: `While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor.`
+	============ Aggregate ====================
+	Aggregated Template:  While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor.
+[UpdateBucket] Logs: This iter found: 45, total: 207576/207632, remain: 56. 
+[UpdateBucket] Buckets: Checked 1 ([34]), Parent Bucket size: 45 -> 0, remain buckets: 6
+Update Success: Time for one update logs: 0.0022847652435302734, template `While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor.`
+========================================================================================
+
+
+Iteration 43
+Sample 3 from current logs bucket: ID: 33, Len: 15, Bucket Size: 30, Total Buckets: 37
+Sampling from 29 logs, Sim Level: 4, MaxSim to anchor: 0.7500. Anchor: `Running instance usage audit for host cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us from 2017-05-15 01:00:00 to 2017-05-15 02:00:00. 88 instances.`, MaxSim Log: `Running instance usage audit for host cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us from 2017-05-17 01:00:00 to 2017-05-17 02:00:00. 87 instances.`.
+	============  Query  ====================
+	Log[1]: `Running instance usage audit for host cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us from 2017-05-15 01:00:00 to 2017-05-15 02:00:00. 88 instances.`
+	Log[2]: `Running instance usage audit for host cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us from 2017-05-17 13:00:00 to 2017-05-17 14:00:00. 1 instances.`
+	Log[3]: `Running instance usage audit for host cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us from 2017-05-16 06:00:00 to 2017-05-16 07:00:00. 87 instances.`
+total_query_times = 48
+total_tokens_consumed = 33429
+	============ Response ====================
+LogTemplate[1]: Running instance usage audit for host {host} from {start_time} to {end_time}. {instance_count} instances.  
+LogTemplate[2]: Running instance usage audit for host {host} from {start_time} to {end_time}. {instance_count} instances.  
+LogTemplate[3]: Running instance usage audit for host {host} from {start_time} to {end_time}. {instance_count} instances.
+	============ PostProcess ====================
+	Post Template: `Running instance usage audit for host <*> from <*> to <*> instances.`
+	Post Template: `Running instance usage audit for host <*> from <*> to <*> instances.`
+	Post Template: `Running instance usage audit for host <*> from <*> to <*> instances.`
+	============ Aggregate ====================
+	Aggregated Template:  Running instance usage audit for host <*> from <*> to <*> instances.
+[UpdateBucket] Logs: This iter found: 30, total: 207606/207632, remain: 26. 
+[UpdateBucket] Buckets: Checked 1 ([33]), Parent Bucket size: 30 -> 0, remain buckets: 5
+Update Success: Time for one update logs: 0.0017349720001220703, template `Running instance usage audit for host <*> from <*> to <*> instances.`
+========================================================================================
+
+
+Iteration 44
+Sample 3 from current logs bucket: ID: 36, Len: 20, Bucket Size: 12, Total Buckets: 37
+Sampling from 11 logs, Sim Level: 1, MaxSim to anchor: 0.8947. Anchor: `couldn't obtain the vcpu count from domain id: b93203d4-c79b-41fe-8090-5f2b89b0d081, exception: Requested operation is not valid: cpu affinity is not supported`, MaxSim Log: `couldn't obtain the vcpu count from domain id: 98e9712a-cd1a-4619-9590-2be57eb33299, exception: Requested operation is not valid: cpu affinity is not supported`.
+	============  Query  ====================
+	Log[1]: `couldn't obtain the vcpu count from domain id: b93203d4-c79b-41fe-8090-5f2b89b0d081, exception: Requested operation is not valid: cpu affinity is not supported`
+	Log[2]: `couldn't obtain the vcpu count from domain id: 86a51d93-1bbf-4cfa-9afd-4c807a2f644a, exception: Requested operation is not valid: cpu affinity is not supported`
+	Log[3]: `couldn't obtain the vcpu count from domain id: 72600e10-0c84-478a-b718-e57e299209a6, exception: Requested operation is not valid: cpu affinity is not supported`
+total_query_times = 49
+total_tokens_consumed = 34195
+	============ Response ====================
+LogTemplate[1]: couldn't obtain the vcpu count from domain id: {uuid}, exception: Requested operation is not valid: cpu affinity is not supported  
+LogTemplate[2]: couldn't obtain the vcpu count from domain id: {uuid}, exception: Requested operation is not valid: cpu affinity is not supported  
+LogTemplate[3]: couldn't obtain the vcpu count from domain id: {uuid}, exception: Requested operation is not valid: cpu affinity is not supported
+	============ PostProcess ====================
+	Post Template: `couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported`
+	Post Template: `couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported`
+	Post Template: `couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported`
+	============ Aggregate ====================
+	Aggregated Template:  couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported
+[UpdateBucket] Logs: This iter found: 12, total: 207618/207632, remain: 14. 
+[UpdateBucket] Buckets: Checked 1 ([36]), Parent Bucket size: 12 -> 0, remain buckets: 4
+Update Success: Time for one update logs: 0.0015249252319335938, template `couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported`
+========================================================================================
+
+
+Iteration 45
+Sample 3 from current logs bucket: ID: 0, Len: 3, Bucket Size: 8, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Error during ComputeManager._run_image_cache_manager_pass`
+total_query_times = 50
+total_tokens_consumed = 34696
+	============ Response ====================
+LogTemplate[1] = "Error during ComputeManager._run_image_cache_manager_pass"
+	============ PostProcess ====================
+	Post Template: `Error during ComputeManager._run_image_cache_manager_pass`
+	============ Aggregate ====================
+	Aggregated Template:  Error during ComputeManager._run_image_cache_manager_pass
+[UpdateBucket] Logs: This iter found: 8, total: 207626/207632, remain: 6. 
+[UpdateBucket] Buckets: Checked 1 ([0]), Parent Bucket size: 8 -> 0, remain buckets: 3
+Update Success: Time for one update logs: 0.0008318424224853516, template `Error during ComputeManager._run_image_cache_manager_pass`
+========================================================================================
+
+
+Iteration 46
+Sample 3 from current logs bucket: ID: 15, Len: 7, Bucket Size: 2, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Bad response code while validating token: 503`
+total_query_times = 51
+total_tokens_consumed = 35197
+	============ Response ====================
+LogTemplate[1] = "Bad response code while validating token: {code}"
+	============ PostProcess ====================
+	Post Template: `Bad response code while validating token: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Bad response code while validating token: <*>
+[UpdateBucket] Logs: This iter found: 2, total: 207628/207632, remain: 4. 
+[UpdateBucket] Buckets: Checked 1 ([15]), Parent Bucket size: 2 -> 0, remain buckets: 2
+Update Success: Time for one update logs: 0.0010480880737304688, template `Bad response code while validating token: <*>`
+========================================================================================
+
+
+Iteration 47
+Sample 3 from current logs bucket: ID: 19, Len: 8, Bucket Size: 2, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">`
+total_query_times = 52
+total_tokens_consumed = 35717
+	============ Response ====================
+LogTemplate[1]: `Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">`
+	============ PostProcess ====================
+	Post Template: `Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML <*>.0//EN">`
+	============ Aggregate ====================
+	Aggregated Template:  Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML <*>.0//EN">
+[UpdateBucket] Logs: This iter found: 2, total: 207630/207632, remain: 2. 
+[UpdateBucket] Buckets: Checked 4 ([16, 17, 18, 19]), Parent Bucket size: 2 -> 0, remain buckets: 1
+Update Success: Time for one update logs: 0.00208282470703125, template `Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML <*>.0//EN">`
+========================================================================================
+
+
+Iteration 48
+Sample 3 from current logs bucket: ID: 31, Len: 12, Bucket Size: 2, Total Buckets: 37
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Unable to validate token: Failed to fetch token data from identity server`
+total_query_times = 53
+total_tokens_consumed = 36223
+	============ Response ====================
+LogTemplate[1]: `Unable to validate token: Failed to fetch token data from identity server`
+	============ PostProcess ====================
+	Post Template: `Unable to validate token: Failed to fetch token data from identity server`
+	============ Aggregate ====================
+	Aggregated Template:  Unable to validate token: Failed to fetch token data from identity server
+[UpdateBucket] Logs: This iter found: 2, total: 207632/207632, remain: 0. 
+[UpdateBucket] Buckets: Checked 4 ([28, 29, 30, 31]), Parent Bucket size: 2 -> 0, remain buckets: 0
+Update Success: Time for one update logs: 0.0031180381774902344, template `Unable to validate token: Failed to fetch token data from identity server`
+========================================================================================
+
+
+Total parsingg time: 106.17693591117859 seconds
+Total query time: 68.51614904403687 seconds, 53 queries
+Avg. query time: 1.292757285216302 seconds
+Total pure match time: 37.660786867141724 seconds
+
+=== Evaluation on OpenStack ===
+Evaluate parsing result: ./saved_results/LUNAR-single/OpenStack/OpenStack_full.log_structured.csv
+Start compute grouping accuracy
+  0%|          | 0/48 [00:00<?, ?it/s] 42%|████▏     | 20/48 [00:00<00:00, 195.79it/s] 85%|████████▌ | 41/48 [00:00<00:00, 202.71it/s]100%|██████████| 48/48 [00:00<00:00, 200.76it/s]
+Grouping_Accuracy (GA): 0.9419, FGA: 0.9149,
+Grouping Accuracy calculation done. [Time taken: 0.327]
+Parsing_Accuracy (PA): 0.7206
+Parsing Accuracy calculation done. [Time taken: 0.015]
+  0%|          | 0/46 [00:00<?, ?it/s]100%|██████████| 46/46 [00:00<00:00, 3248.77it/s]
+1-num-2064, {'<*> "DELETE <*> <*>" status: <*> len: <*> time: <*>'} | {'<*> "DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/<*> <*>" status: <*> len: <*> time: <*>'}
+2-num-6194, {'<*> "POST <*> <*>" status: <*> len: <*> time: <*>'} | {'<*> "POST /v2/<*>s <*>" status: <*> len: <*> time: <*>'}
+3-num-1739, {'Auditing locally available compute resources for node <*>'} | {'Auditing locally available compute resources for node cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us'}
+4-num-995, {'Base or swap file too young to remove: <*>'} | {'Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742'}
+5-num-1739, {'Compute_service record updated for <*>'} | {'Compute_service record updated for cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us:cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us'}
+6-num-2065, {'Creating event <*> for instance <*>'} | {'Creating event network-vif-plugged:<*> for instance <*>'}
+7-num-8, {'Error during <*>'} | {'Error during ComputeManager._run_image_cache_manager_pass'}
+8-num-1357, {'Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=<*>'} | {'Final resource view: name=<*> phys_ram=64172MB used_ram=<*> phys_disk=15GB used_disk=20GB total_vcpus=<*> used_vcpus=<*> pci_stats=[]'}
+9-num-382, {'Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=<*>'} | {'Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[]'}
+10-num-2, {'Identity response: <*>'} | {'Identity response: <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML <*>.0//EN">'}
+11-num-2064, {'Removing base or swap file: <*>'} | {'Removing base or swap file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742'}
+12-num-502, {"Successfully synced instances from host '<*>'."} | {"Successfully synced instances from host 'cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us'."}
+13-num-364, {'The instance sync for host <*> did not match. Re-created its InstanceList.'} | {"The instance sync for host 'cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us' did not match. Re-created its InstanceList."}
+14-num-2064, {'[instance: <*>] Deleting instance files <*>'} | {'[instance: <*>] Deleting instance files <*>_del'}
+15-num-2064, {'[instance: <*>] Deletion of <*> complete'} | {'[instance: <*>] Deletion of /var/lib/nova/instances/<*>_del complete'}
+16-num-10331, {'[instance: <*>] VM Started (Lifecycle Event)', '[instance: <*>] VM Resumed (Lifecycle Event)', '[instance: <*>] VM Paused (Lifecycle Event)', '[instance: <*>] VM Stopped (Lifecycle Event)'} | {'[instance: <*>] VM <*> (Lifecycle Event)'}
+17-num-12043, {'image <*> at (<*>): checking'} | {'image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): checking'}
+18-num-12043, {'image <*> at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage'} | {'image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (/var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742): in use: on this node <*> local, <*> on other nodes sharing this instance storage'}
+PTA: 0.6087, RTA: 0.5833 FTA: 0.5957
+Identify : 46, Groundtruth : 48
+Template-level accuracy calculation done. [Time taken: 0.077]
+Finish parsing logs: OpenStack
+Output dir: ./saved_results/LUNAR-single

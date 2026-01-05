@@ -1,0 +1,405 @@
+EventId,EventTemplate
+E1,loaded properties from hadoop-metrics2.properties
+E2,Scheduled snapshot period at <*> second(s).
+E3,MapTask metrics system started
+E4,Executing with tokens:
+E5,"Kind: mapreduce.job, Service: <*> Ident: (org.apache.hadoop.mapreduce.security.token.JobTokenIdentifier@<*>)"
+E6,Sleeping for 0ms before retrying again. Got null now.
+E7,mapreduce.cluster.local.dir for child: <*>
+E8,"session.id is deprecated. Instead, use dfs.metrics.session-id"
+E9,ProcfsBasedProcessTree currently is supported only on Linux.
+E10,Using ResourceCalculatorProcessTree : <*>
+E11,Processing split: hdfs://msra-sa-<*>:9000/<*>
+E12,(EQUATOR) <*> kvi <*>(<*>)
+E13,mapreduce.task.io.sort.mb: <*>
+E14,soft limit at <*>
+E15,bufstart = <*>; bufvoid = <*>
+E16,kvstart = <*>; length = <*>
+E17,Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+E18,Spilling map output
+E19,bufstart = <*>; bufend = <*>; bufvoid = <*>
+E20,kvstart = <*>(<*>); kvend = <*>(<*>); length = <*>
+E21,Finished spill <*>
+E22,(RESET) equator <*> kv <*>(<*>) kvi <*>(<*>)
+E23,I/O error constructing remote block reader.
+E24,"Failed to connect to <*> for block, add to deadNodes and continue. java.net.ConnectException: Connection timed out: no further information"
+E25,Successfully connected to <*> for BP-<*>
+E26,Starting flush of map output
+E27,Merging <*> sorted segments
+E28,"Down to the last merge-pass, with <*> segments left of total size: <*> bytes"
+E29,Task:<*> is done. And is in the process of committing
+E30,Task <*> done.
+E31,"Failed to connect to <*> for block, add to deadNodes and continue. java.net.ConnectException: Connection refused: no further information"
+E32,ReduceTask metrics system started
+E33,Using ShuffleConsumerPlugin: org.apache.hadoop.mapreduce.task.reduce.Shuffle@<*>
+E34,"MergerManager: memoryLimit=<*>, maxSingleShuffleLimit=<*>, mergeThreshold=<*>, ioSortFactor=<*>, memToMemMergeOutputsThreshold=<*>"
+E35,<*> Thread started: EventFetcher for fetching Map Completion Events
+E36,<*>: Got <*> new map-outputs
+E37,Assigning <*> with <*> to fetcher#<*>
+E38,assigned <*> of <*> to <*> to fetcher#<*>
+E39,for url=<*> sent hash and received reply
+E40,<*>: Shuffling to disk since <*> is greater than maxSingleShuffleLimit (<*>)
+E41,fetcher#<*> about to shuffle output of map <*> decomp: <*> len: <*> to DISK
+E42,Ignoring obsolete output of KILLED map-task: '<*>'
+E43,Created MRAppMaster for application <*>
+E44,"Kind: YARN_AM_RM_TOKEN, Service: , Ident: (appAttemptId <*> cluster_timestamp: <*> } attemptId: <*> } keyId: <*>)"
+E45,OutputCommitter set in config null
+E46,OutputCommitter is org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter
+E47,Registering class org.apache.hadoop.mapreduce.jobhistory.EventType for class org.apache.hadoop.mapreduce.jobhistory.JobHistoryEventHandler
+E48,Registering class org.apache.hadoop.mapreduce.v2.app.job.event.JobEventType for class org.apache.hadoop.mapreduce.v2.app.MRAppMaster$JobEventDispatcher
+E49,Registering class org.apache.hadoop.mapreduce.v2.app.job.event.TaskEventType for class org.apache.hadoop.mapreduce.v2.app.MRAppMaster$TaskEventDispatcher
+E50,Registering class org.apache.hadoop.mapreduce.v2.app.job.event.TaskAttemptEventType for class org.apache.hadoop.mapreduce.v2.app.MRAppMaster$TaskAttemptEventDispatcher
+E51,Registering class org.apache.hadoop.mapreduce.v2.app.commit.CommitterEventType for class org.apache.hadoop.mapreduce.v2.app.commit.CommitterEventHandler
+E52,Registering class org.apache.hadoop.mapreduce.v2.app.speculate.Speculator$EventType for class org.apache.hadoop.mapreduce.v2.app.MRAppMaster$SpeculatorEventDispatcher
+E53,Registering class org.apache.hadoop.mapreduce.v2.app.rm.ContainerAllocator$EventType for class org.apache.hadoop.mapreduce.v2.app.MRAppMaster$ContainerAllocatorRouter
+E54,Registering class org.apache.hadoop.mapreduce.v2.app.launcher.ContainerLauncher$EventType for class org.apache.hadoop.mapreduce.v2.app.MRAppMaster$ContainerLauncherRouter
+E55,Default file system [hdfs://msra-sa-<*>]
+E56,Emitting job history data to the timeline server is not enabled
+E57,Registering class org.apache.hadoop.mapreduce.v2.app.job.event.JobFinishEvent$Type for class org.apache.hadoop.mapreduce.v2.app.MRAppMaster$JobFinishEventHandler
+E58,MRAppMaster metrics system started
+E59,Adding job token for <*> to jobTokenSecretManager
+E60,Not uberizing <*> because: not enabled; too many maps; too much input;
+E61,Input size for job <*> = <*> Number of splits = <*>
+E62,Number of reduces for job <*> = <*>
+E63,"MRAppMaster launching normal, non-uberized, multi-container job <*>."
+E64,Using callQueue class java.util.concurrent.LinkedBlockingQueue
+E65,Starting Socket Reader <*> for port <*>
+E66,Adding protocol org.apache.hadoop.mapreduce.v2.api.MRClientProtocolPB to the server
+E67,IPC Server Responder: starting
+E68,IPC Server listener on <*>: starting
+E69,Instantiated MRClientService at <*>
+E70,Logging to org.slf4j.impl.Log4jLoggerAdapter(org.mortbay.log) via org.mortbay.log.Slf4jLog
+E71,Http request log for http.requests.mapreduce is not defined
+E72,Added global filter 'safety' (class=org.apache.hadoop.http.HttpServer2$QuotingInputFilter)
+E73,Added filter AM_PROXY_FILTER (class=org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter) to context <*>
+E74,adding path spec: <*>
+E75,Jetty bound to port <*>
+E76,jetty-<*>
+E77,Extract jar:file:<*>!/webapps/mapreduce to <*>
+E78,Started HttpServer2$SelectChannelConnectorWithSafeStartup@<*>
+E79,Web app /mapreduce started at <*>
+E80,Registered webapp guice modules
+E81,JOB_CREATE <*>
+E82,nodeBlacklistingEnabled:true
+E83,maxTaskFailuresPerNode is <*>
+E84,blacklistDisablePercent is <*>
+E85,Connecting to ResourceManager at <*>
+E86,"maxContainerCapability: <memory:<*>, vCores:<*>"
+E87,queue: <*>
+E88,Upper limit on the thread pool size is <*>
+E89,yarn.client.max-cached-nodemanagers-proxies : <*>
+E90,Resolved <*>.fareast.corp.microsoft.com to /default-rack
+E91,<*> Task Transitioned from NEW to <*>
+E92,<*> TaskAttempt Transitioned from NEW to <*>
+E93,"mapResourceRequest:<memory:<*>, vCores:<*>"
+E94,Event Writer setup for JobId: <*> File: hdfs://msra-sa-<*>:9000/tmp/hadoop-yarn/staging/msrabi/.staging/<*>_<*>.jhist
+E95,Before Scheduling: PendingReds:<*> ScheduledMaps:<*> ScheduledReds:<*> AssignedMaps:<*> AssignedReds:<*> CompletedMaps:<*> CompletedReds:<*> ContAlloc:<*> ContRel:<*> HostLocal:<*> RackLocal:<*>
+E96,"getResources() for <*>: ask=<*> release=<*> <*> newContainers=<*> finishedContainers=<*> resourcelimit=<memory:<*>, vCores:<*> knownNMs=<*>"
+E97,"Recalculating schedule, headroom=<memory:<*>, vCores:<*>"
+E98,Reduce slow start threshold not met. completedMapsForReduceSlowstart <*>
+E99,Got allocated containers <*>
+E100,Assigned container container_1445087491445_0005_01_000002 to attempt_1445087491445_0005_m_000000_0
+E101,Assigned container container_1445087491445_0005_01_000003 to attempt_1445087491445_0005_m_000001_0
+E102,Assigned container container_1445087491445_0005_01_000004 to attempt_1445087491445_0005_m_000010_0
+E103,Assigned container container_1445087491445_0005_01_000005 to attempt_1445087491445_0005_m_000002_0
+E104,After Scheduling: PendingReds:<*> ScheduledMaps:<*> ScheduledReds:<*> AssignedMaps:<*> AssignedReds:<*> CompletedMaps:<*> CompletedReds:<*> ContAlloc:<*> ContRel:<*> HostLocal:<*> RackLocal:<*>
+E105,The job-jar file on the remote FS is hdfs://msra-sa-<*>:9000/tmp/hadoop-yarn/staging/msrabi/.staging/<*>/job.jar
+E106,The job-conf file on the remote FS is <*>
+E107,Adding <*> tokens and <*> secret keys for NM use for launching container
+E108,Size of containertokens_dob is <*>
+E109,Putting shuffle token in serviceData
+E110,<*> TaskAttempt Transitioned from UNASSIGNED to ASSIGNED
+E111,Processing the event EventType: CONTAINER_REMOTE_LAUNCH for container <*> taskAttempt <*>
+E112,Launching <*>
+E113,Opening proxy : <*>.fareast.corp.microsoft.com:<*>
+E114,Shuffle port returned by ContainerManager for <*> : <*>
+E115,TaskAttempt: [<*>] using containerId: [<*> on NM: [<*>]
+E116,<*> TaskAttempt Transitioned from ASSIGNED to RUNNING
+E117,ATTEMPT_START <*>
+E118,<*> Task Transitioned from SCHEDULED to RUNNING
+E119,Auth successful for <*> (auth:SIMPLE)
+E120,JVM with ID : <*> asked for a task
+E121,JVM with ID: <*> given task: <*>
+E122,Assigned container container_1445087491445_0005_01_000006 to attempt_1445087491445_0005_m_000003_0
+E123,Assigned container container_1445087491445_0005_01_000007 to attempt_1445087491445_0005_m_000004_0
+E124,Assigned container container_1445087491445_0005_01_000008 to attempt_1445087491445_0005_m_000005_0
+E125,Progress of TaskAttempt <*> is : <*>
+E126,Exception in createBlockOutputStream
+E127,Abandoning BP-<*>
+E128,Excluding datanode <*>
+E129,Assigned container container_1445087491445_0005_01_000009 to attempt_1445087491445_0005_m_000009_0
+E130,Assigned container container_1445087491445_0005_01_000010 to attempt_1445087491445_0005_m_000011_0
+E131,Assigned container container_1445087491445_0005_01_000011 to attempt_1445087491445_0005_m_000006_0
+E132,Assigned container container_1445087491445_0005_01_000012 to attempt_1445087491445_0005_m_000007_0
+E133,Assigned container container_1445087491445_0005_01_000013 to attempt_1445087491445_0005_m_000008_0
+E134,Assigned container container_1445087491445_0005_01_000014 to attempt_1445087491445_0005_m_000012_0
+E135,Done acknowledgement from <*>
+E136,<*> TaskAttempt Transitioned from RUNNING to SUCCESS_CONTAINER_CLEANUP
+E137,Processing the event EventType: CONTAINER_REMOTE_CLEANUP for container <*> taskAttempt <*>
+E138,KILLING <*>
+E139,<*> TaskAttempt Transitioned from SUCCESS_CONTAINER_CLEANUP to SUCCEEDED
+E140,Task succeeded with attempt <*>
+E141,<*> Task Transitioned from RUNNING to SUCCEEDED
+E142,Num completed Tasks: <*>
+E143,Reduce slow start threshold reached. Scheduling reduces.
+E144,All maps assigned. Ramping up all remaining reduces:<*>
+E145,Received completed container <*>
+E146,Diagnostics report from <*>: Container killed by the ApplicationMaster.
+E147,Assigned to reduce
+E148,Assigned container container_1445087491445_0005_01_000015 to attempt_1445087491445_0005_r_000000_0
+E149,DefaultSpeculator.addSpeculativeAttempt -- we are speculating <*>
+E150,We launched <*> speculations. Sleeping <*> milliseconds.
+E151,Scheduling a redundant attempt for task <*>
+E152,Assigned container container_1445087491445_0005_01_000016 to attempt_1445087491445_0005_m_000011_1
+E153,MapCompletionEvents request from <*> startIndex <*> maxEvents <*>
+E154,Assigned container container_1445087491445_0005_01_000017 to attempt_1445087491445_0005_m_000009_1
+E155,Assigned container container_1445087491445_0005_01_000018 to attempt_1445087491445_0005_m_000006_1
+E156,Assigned container container_1445087491445_0005_01_000019 to attempt_1445087491445_0005_m_000008_1
+E157,Assigned container container_1445087491445_0005_01_000020 to attempt_1445087491445_0005_m_000007_1
+E158,Assigned container container_1445087491445_0005_01_000021 to attempt_1445087491445_0005_m_000012_1
+E159,Killing taskAttempt:<*> because it is running on unusable node:<*>
+E160,<*> Transitioned from RUNNING to KILL_CONTAINER_CLEANUP
+E161,Diagnostics report from <*>: Container released on a *lost* node
+E162,<*> TaskAttempt Transitioned from KILL_CONTAINER_CLEANUP to KILL_TASK_CLEANUP
+E163,Could not delete hdfs://msra-sa-<*>:9000/<*>_temporary/<*>
+E164,<*> TaskAttempt Transitioned from <*> to KILLED
+E165,"completedMapPercent <*> totalResourceLimit:<memory:<*>, vCores:-<*> finalMapResourceLimit:<memory:<*>, vCores:-<*> finalReduceResourceLimit:<memory:<*>, vCores:-2> netScheduledMapResource:<memory:<*>, vCores:12> netScheduledReduceResource:<memory:<*>, vCores:0>"
+E166,Ramping up <*>
+E167,Socket Reader <*> for port <*>: readAndProcess from client <*> threw exception [java.io.IOException: An existing connection was forcibly closed by the remote host]
+E168,Assigned container container_1445087491445_0005_01_000022 to attempt_1445087491445_0005_r_000000_1
+E169,Assigned container container_1445087491445_0005_01_000023 to attempt_1445087491445_0005_m_000011_2
+E170,Assigned container container_1445087491445_0005_01_000024 to attempt_1445087491445_0005_m_000011_3
+E171,Assigned container container_1445087491445_0005_01_000025 to attempt_1445087491445_0005_m_000007_2
+E172,Assigned container container_1445087491445_0005_01_000026 to attempt_1445087491445_0005_m_000006_2
+E173,Issuing kill to other attempt <*>
+E174,Assigned container container_1445087491445_0005_01_000027 to attempt_1445087491445_0005_m_000008_2
+E175,Assigned container container_1445087491445_0005_01_000028 to attempt_1445087491445_0005_m_000012_2
+E176,Commit-pending state update from <*>
+E177,<*> TaskAttempt Transitioned from RUNNING to COMMIT_PENDING
+E178,<*> given a go for committing the task output.
+E179,Commit go/no-go request from <*>
+E180,Result of canCommit for <*>:true
+E181,<*> TaskAttempt Transitioned from COMMIT_PENDING to SUCCESS_CONTAINER_CLEANUP
+E182,Calling handler for JobFinishedEvent
+E183,We are finishing cleanly so this is the last retry
+E184,Notify <*> isAMLastRetry: true
+E185,RMCommunicator notified that shouldUnregistered is: true
+E186,JobHistoryEventHandler notified that forceJobCompletion is true
+E187,Calling stop for all the services
+E188,Stopping JobHistoryEventHandler. Size of the outstanding queue size is <*>
+E189,Copying hdfs://msra-sa-<*>:9000/tmp/hadoop-yarn/staging/msrabi/.staging/<*> to hdfs://msra-sa-<*>:9000/tmp/hadoop-yarn/staging
+E190,Copied to done location: hdfs://msra-sa-<*>:9000/tmp/hadoop-yarn/staging
+E191,Moved tmp to done: hdfs://msra-sa-<*>:9000/tmp/hadoop-yarn/staging
+E192,Setting job diagnostics to
+E193,History url is http://<*>.fareast.corp.microsoft.com:19888/jobhistory/job/job_<*>_<*>
+E194,Waiting for application to be successfully unregistered.
+E195,Final Stats: PendingReds:<*> ScheduledMaps:<*> ScheduledReds:<*> AssignedMaps:<*> AssignedReds:<*> CompletedMaps:<*> CompletedReds:<*> ContAlloc:<*> ContRel:<*> HostLocal:<*> RackLocal:<*>
+E196,Deleting staging directory hdfs://msra-sa-<*> <*>
+E197,Stopping server on <*>
+E198,Stopping IPC Server listener on <*>
+E199,Stopping IPC Server Responder
+E200,TaskHeartbeatHandler thread interrupted
+E201,Read <*> bytes from map-output for <*>
+E202,<*> freed by fetcher#<*> in <*>
+E203,EventFetcher is interrupted.. Returning
+E204,finalMerge called with <*> in-memory map-outputs and <*> on-disk map-outputs
+E205,"Merging <*> files, <*> bytes from disk"
+E206,"Merging <*> segments, <*> bytes from memory into reduce"
+E207,Merging <*> intermediate segments out of a total of <*>
+E208,"mapred.skip.on is deprecated. Instead, use mapreduce.job.skiprecords"
+E209,Task <*> is allowed to commit now
+E210,Saved output of task 'attempt_1445087491445_0005_r_000000_1' to hdfs://msra-sa-<*>:9000/out/out2/_temporary/1/task_1445087491445_0005_r_000000
+E211,Recovery is enabled. Will try to recover from previous life on best effort basis.
+E212,Previous history file is at hdfs://msra-sa-<*>:9000/tmp/hadoop-yarn/staging/msrabi/.staging/<*>_1.jhist
+E213,Read from history task <*>
+E214,Read completed tasks from history <*>
+E215,"Recovering task <*> from prior app attempt, status was SUCCEEDED"
+E216,"completedMapPercent <*> totalResourceLimit:<memory:<*>, vCores:-4> finalMapResourceLimit:<memory:<*>, vCores:1> finalReduceResourceLimit:<memory:<*>, vCores:-5> netScheduledMapResource:<memory:<*>, vCores:1> netScheduledReduceResource:<memory:<*>, vCores:0>"
+E217,Assigned container container_1445062781478_0018_02_000002 to attempt_1445062781478_0018_m_000007_1000
+E218,Assigned container container_1445062781478_0018_02_000003 to attempt_1445062781478_0018_r_000000_1000
+E219,Assigned container container_1445062781478_0018_02_000004 to attempt_1445062781478_0018_m_000007_1001
+E220,Saved output of task 'attempt_1445062781478_0018_r_000000_1000' to hdfs://msra-sa-<*>:9000/pageout/out3/_temporary/2/task_1445062781478_0018_r_000000
+E221,Stopping MapTask metrics system...
+E222,MapTask metrics system stopped.
+E223,MapTask metrics system shutdown complete.
+E224,"Communication exception: java.io.IOException: Failed on local exception: java.io.IOException: An existing connection was forcibly closed by the remote host; Host Details : local host is: ""<*>""; destination host is: ""<*>"":<*>;"
+E225,Retrying connect to server: <*> Already tried <*> time(s); maxRetries=<*>
+E226,Assigned container container_1445062781478_0018_01_000002 to attempt_1445062781478_0018_m_000000_0
+E227,Assigned container container_1445062781478_0018_01_000003 to attempt_1445062781478_0018_m_000001_0
+E228,Assigned container container_1445062781478_0018_01_000004 to attempt_1445062781478_0018_m_000002_0
+E229,Assigned container container_1445062781478_0018_01_000005 to attempt_1445062781478_0018_m_000003_0
+E230,Assigned container container_1445062781478_0018_01_000006 to attempt_1445062781478_0018_m_000004_0
+E231,Assigned container container_1445062781478_0018_01_000007 to attempt_1445062781478_0018_m_000005_0
+E232,Assigned container container_1445062781478_0018_01_000008 to attempt_1445062781478_0018_m_000006_0
+E233,Assigned container container_1445062781478_0018_01_000009 to attempt_1445062781478_0018_m_000007_0
+E234,Assigned container container_1445062781478_0018_01_000010 to attempt_1445062781478_0018_m_000008_0
+E235,Assigned container container_1445062781478_0018_01_000011 to attempt_1445062781478_0018_m_000009_0
+E236,"Releasing unassigned and invalid container Container: [ContainerId: <*> NodeId: <*> NodeHttpAddress: <*> Resource: <memory:<*>, vCores:1>, Priority: <*> Token: Token <*> }, ]. RM may have assignment issues"
+E237,Container complete event for unknown container id <*>
+E238,"Cannot assign container Container: [ContainerId: <*> NodeId: <*> NodeHttpAddress: <*> Resource: <memory:<*>, vCores:1>, Priority: <*> Token: Token <*>: <*> }, ] for a map as either container memory less than required <memory:<*>, vCores:1> or no pending map tasks - maps.isEmpty=true"
+E239,Assigned container container_1445062781478_0018_01_000014 to attempt_1445062781478_0018_r_000000_0
+E240,Assigned container container_1445062781478_0018_01_000015 to attempt_1445062781478_0018_m_000006_1
+E241,Assigned container container_1445062781478_0018_01_000016 to attempt_1445062781478_0018_m_000004_1
+E242,Assigned container container_1445062781478_0018_01_000017 to attempt_1445062781478_0018_m_000003_1
+E243,Assigned container container_1445062781478_0018_01_000018 to attempt_1445062781478_0018_m_000007_1
+E244,Assigned container container_1445062781478_0018_01_000019 to attempt_1445062781478_0018_m_000002_1
+E245,Assigned container container_1445062781478_0018_01_000020 to attempt_1445062781478_0018_m_000008_1
+E246,Assigned container container_1445062781478_0018_01_000021 to attempt_1445062781478_0018_m_000005_1
+E247,Exception in getting events
+E248,"Retrying connect to server: <*> Already tried <*> time(s); retry policy is RetryUpToMaximumCountWithFixedSleep(maxRetries=<*>, sleepTime=<*> MILLISECONDS)"
+E249,Assigned container container_1445087491445_0002_01_000002 to attempt_1445087491445_0002_m_000003_0
+E250,Assigned container container_1445087491445_0002_01_000003 to attempt_1445087491445_0002_m_000006_0
+E251,Assigned container container_1445087491445_0002_01_000004 to attempt_1445087491445_0002_m_000007_0
+E252,Assigned container container_1445087491445_0002_01_000005 to attempt_1445087491445_0002_m_000001_0
+E253,Assigned container container_1445087491445_0002_01_000006 to attempt_1445087491445_0002_m_000010_0
+E254,Assigned container container_1445087491445_0002_01_000007 to attempt_1445087491445_0002_m_000000_0
+E255,Assigned container container_1445087491445_0002_01_000008 to attempt_1445087491445_0002_m_000002_0
+E256,Assigned container container_1445087491445_0002_01_000009 to attempt_1445087491445_0002_m_000004_0
+E257,Assigned container container_1445087491445_0002_01_000010 to attempt_1445087491445_0002_m_000005_0
+E258,"completedMapPercent <*> totalResourceLimit:<memory:<*>, vCores:-26> finalMapResourceLimit:<memory:<*>, vCores:-24> finalReduceResourceLimit:<memory:<*>, vCores:-2> netScheduledMapResource:<memory:<*>, vCores:13> netScheduledReduceResource:<memory:<*>, vCores:0>"
+E259,"completedMapPercent <*> totalResourceLimit:<memory:<*>, vCores:-27> finalMapResourceLimit:<memory:<*>, vCores:-23> finalReduceResourceLimit:<memory:<*>, vCores:-4> netScheduledMapResource:<memory:<*>, vCores:12> netScheduledReduceResource:<memory:<*>, vCores:0>"
+E260,Assigned container container_1445087491445_0002_01_000011 to attempt_1445087491445_0002_r_000000_0
+E261,Assigned container container_1445087491445_0002_01_000012 to attempt_1445087491445_0002_m_000008_0
+E262,Assigned container container_1445087491445_0002_01_000013 to attempt_1445087491445_0002_m_000009_0
+E263,Assigned container container_1445087491445_0002_01_000014 to attempt_1445087491445_0002_m_000012_0
+E264,Assigned container container_1445087491445_0002_01_000015 to attempt_1445087491445_0002_m_000011_0
+E265,Assigned container container_1445087491445_0002_01_000016 to attempt_1445087491445_0002_m_000007_1
+E266,Assigned container container_1445087491445_0002_01_000017 to attempt_1445087491445_0002_m_000006_1
+E267,Assigned container container_1445087491445_0002_01_000018 to attempt_1445087491445_0002_m_000003_1
+E268,Assigned container container_1445087491445_0002_01_000019 to attempt_1445087491445_0002_m_000006_2
+E269,Assigned container container_1445087491445_0002_01_000020 to attempt_1445087491445_0002_m_000012_1
+E270,Address change detected. Old: msra-sa-41/<*> New: msra-sa-<*>
+E271,Failed to renew lease for [<*>] for <*> seconds. Will retry shortly ...
+E272,ERROR IN CONTACTING RM.
+E273,Communication exception: java.net.ConnectException: Call From <*>/<> to <>:<> failed on connection exception: java.net.ConnectException: Connection timed out: no further information; For more details see: http://wiki.apache.org/hadoop/ConnectionRefused
+E274,Saved output of task <*> to hdfs://msra-sa-<*>:9000/<*>out/out<*>/_temporary/<*>/task_<*>_r_<*>_<*>
+E275,TaskAttempt killed because it ran on unusable node <*> AttemptId:<*>
+E276,<*> Task Transitioned from SUCCEEDED to SCHEDULED
+E277,Assigned container container_1445087491445_0002_02_000002 to attempt_1445087491445_0002_r_000000_1000
+E278,Assigned container container_1445087491445_0002_02_000003 to attempt_1445087491445_0002_m_000006_1000
+E279,Assigned container container_1445087491445_0002_02_000004 to attempt_1445087491445_0002_m_000006_1001
+E280,Assigned container container_1445062781478_0020_01_000002 to attempt_1445062781478_0020_m_000000_0
+E281,Assigned container container_1445062781478_0020_01_000003 to attempt_1445062781478_0020_m_000001_0
+E282,Assigned container container_1445062781478_0020_01_000004 to attempt_1445062781478_0020_m_000002_0
+E283,Assigned container container_1445062781478_0020_01_000005 to attempt_1445062781478_0020_m_000003_0
+E284,Assigned container container_1445062781478_0020_01_000006 to attempt_1445062781478_0020_m_000004_0
+E285,Assigned container container_1445062781478_0020_01_000007 to attempt_1445062781478_0020_m_000005_0
+E286,Assigned container container_1445062781478_0020_01_000008 to attempt_1445062781478_0020_m_000006_0
+E287,Assigned container container_1445062781478_0020_01_000009 to attempt_1445062781478_0020_m_000007_0
+E288,Assigned container container_1445062781478_0020_01_000010 to attempt_1445062781478_0020_m_000008_0
+E289,Assigned container container_1445062781478_0020_01_000011 to attempt_1445062781478_0020_m_000009_0
+E290,"completedMapPercent <*> totalResourceLimit:<memory:<*>, vCores:-4> finalMapResourceLimit:<memory:<*>, vCores:11> finalReduceResourceLimit:<memory:<*>, vCores:-15> netScheduledMapResource:<memory:<*>, vCores:11> netScheduledReduceResource:<memory:<*>, vCores:0>"
+E291,Assigned container container_1445062781478_0020_01_000012 to attempt_1445062781478_0020_m_000003_1
+E292,Assigned container container_1445062781478_0020_01_000013 to attempt_1445062781478_0020_r_000000_0
+E293,Assigned container container_1445062781478_0020_01_000014 to attempt_1445062781478_0020_m_000002_1
+E294,Assigned container container_1445062781478_0020_01_000015 to attempt_1445062781478_0020_m_000001_1
+E295,Assigned container container_1445062781478_0020_01_000016 to attempt_1445062781478_0020_m_000000_1
+E296,Saved output of task 'attempt_1445062781478_0020_r_000000_0' to hdfs://msra-sa-<*>:9000/pageout/out5/_temporary/1/task_1445062781478_0020_r_000000
+E297,Stopping ReduceTask metrics system...
+E298,ReduceTask metrics system stopped.
+E299,ReduceTask metrics system shutdown complete.
+E300,Assigned container container_1445062781478_0016_01_000002 to attempt_1445062781478_0016_m_000000_0
+E301,Assigned container container_1445062781478_0016_01_000003 to attempt_1445062781478_0016_m_000001_0
+E302,Assigned container container_1445062781478_0016_01_000004 to attempt_1445062781478_0016_m_000002_0
+E303,Assigned container container_1445062781478_0016_01_000005 to attempt_1445062781478_0016_m_000003_0
+E304,Assigned container container_1445062781478_0016_01_000006 to attempt_1445062781478_0016_m_000004_0
+E305,Assigned container container_1445062781478_0016_01_000007 to attempt_1445062781478_0016_m_000005_0
+E306,Assigned container container_1445062781478_0016_01_000008 to attempt_1445062781478_0016_m_000006_0
+E307,Assigned container container_1445062781478_0016_01_000009 to attempt_1445062781478_0016_m_000007_0
+E308,Assigned container container_1445062781478_0016_01_000010 to attempt_1445062781478_0016_m_000008_0
+E309,Assigned container container_1445062781478_0016_01_000011 to attempt_1445062781478_0016_m_000009_0
+E310,"completedMapPercent <*> totalResourceLimit:<memory:<*>, vCores:<*> finalMapResourceLimit:<memory:<*>, vCores:<*> finalReduceResourceLimit:<memory:<*>, vCores:<*> netScheduledMapResource:<memory:<*>, vCores:<*> netScheduledReduceResource:<memory:<*>, vCores:<*>"
+E311,Assigned container container_1445062781478_0016_01_000012 to attempt_1445062781478_0016_m_000000_1
+E312,Assigned container container_1445062781478_0016_01_000013 to attempt_1445062781478_0016_r_000000_0
+E313,Assigned container container_1445062781478_0016_01_000014 to attempt_1445062781478_0016_m_000004_1
+E314,Assigned container container_1445062781478_0016_01_000015 to attempt_1445062781478_0016_m_000002_1
+E315,Assigned container container_1445062781478_0011_01_000002 to attempt_1445062781478_0011_m_000000_0
+E316,Assigned container container_1445062781478_0011_01_000003 to attempt_1445062781478_0011_m_000001_0
+E317,Assigned container container_1445062781478_0011_01_000004 to attempt_1445062781478_0011_m_000002_0
+E318,Assigned container container_1445062781478_0011_01_000005 to attempt_1445062781478_0011_m_000003_0
+E319,Assigned container container_1445062781478_0011_01_000006 to attempt_1445062781478_0011_m_000004_0
+E320,Assigned container container_1445062781478_0011_01_000007 to attempt_1445062781478_0011_m_000005_0
+E321,Assigned container container_1445062781478_0011_01_000008 to attempt_1445062781478_0011_m_000006_0
+E322,Assigned container container_1445062781478_0011_01_000009 to attempt_1445062781478_0011_m_000007_0
+E323,Assigned container container_1445062781478_0011_01_000010 to attempt_1445062781478_0011_m_000008_0
+E324,Assigned container container_1445062781478_0011_01_000011 to attempt_1445062781478_0011_m_000009_0
+E325,Assigned container container_1445062781478_0011_01_000012 to attempt_1445062781478_0011_m_000006_1
+E326,Assigned container container_1445062781478_0011_01_000013 to attempt_1445062781478_0011_r_000000_0
+E327,Assigned container container_1445062781478_0011_01_000014 to attempt_1445062781478_0011_m_000007_1
+E328,DFSOutputStream ResponseProcessor exception for block BP-<*>
+E329,Error Recovery for block BP-<*> in pipeline <*> <*>: bad datanode <*>
+E330,Assigned container container_1445144423722_0020_02_000002 to attempt_1445144423722_0020_m_000000_1000
+E331,Assigned container container_1445144423722_0020_02_000003 to attempt_1445144423722_0020_m_000001_1000
+E332,Assigned container container_1445144423722_0020_02_000004 to attempt_1445144423722_0020_m_000002_1000
+E333,Assigned container container_1445144423722_0020_02_000005 to attempt_1445144423722_0020_m_000004_1000
+E334,Assigned container container_1445144423722_0020_02_000006 to attempt_1445144423722_0020_m_000005_1000
+E335,Assigned container container_1445144423722_0020_02_000007 to attempt_1445144423722_0020_m_000006_1000
+E336,Assigned container container_1445144423722_0020_02_000008 to attempt_1445144423722_0020_m_000007_1000
+E337,Assigned container container_1445144423722_0020_02_000009 to attempt_1445144423722_0020_m_000008_1000
+E338,Assigned container container_1445144423722_0020_02_000010 to attempt_1445144423722_0020_m_000009_1000
+E339,Assigned container container_1445144423722_0020_02_000011 to attempt_1445144423722_0020_r_000000_1000
+E340,Assigned container container_1445144423722_0020_02_000012 to attempt_1445144423722_0020_m_000000_1001
+E341,Assigned container container_1445144423722_0020_02_000013 to attempt_1445144423722_0020_m_000008_1001
+E342,Assigned container <*> to <*>
+E343,"Failed to connect to <*> for block, add to deadNodes and continue. java.net.NoRouteToHostException: No route to host: no further information"
+E344,"Could not obtain <*> from any node: java.io.IOException: No live nodes contain block <*> after checking nodes = [<*>, <*>], ignoredNodes = null No live nodes contain current block Block locations: <*> Dead nodes: <*> Will get new block locations from namenode and retry..."
+E345,"DFS chooseDataNode: got # <*> IOException, will wait for <*> msec."
+E346,DFS Read
+E347,Exception running child : java.net.NoRouteToHostException: No Route to Host from MININT-FNANLI5/127.<*> to msra-sa-<*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: http://wiki.apache.org/hadoop/NoRouteToHost
+E348,Runnning cleanup for the task
+E349,Exception cleaning up: java.net.NoRouteToHostException: No Route to Host from <*>/127.<*> to <*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: http://wiki.apache.org/hadoop/NoRouteToHost
+E350,"Slow ReadProcessor read fields took <*> (threshold=<*>); ack: seqno: -<*> status: SUCCESS status: ERROR downstreamAckTimeNanos: <*> targets: [<*>, <*>]"
+E351,DataStreamer Exception
+E352,Task: attempt_1445144423722_0020_m_000002_0 - exited : java.net.NoRouteToHostException: No Route to Host from MININT-FNANLI5/127.<*> to msra-sa-<*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: http://wiki.apache.org/hadoop/NoRouteToHost
+E353,Diagnostics report from <*>: Error: java.net.NoRouteToHostException: No Route to Host from MININT-FNANLI5/127.<*> to msra-sa-<*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: http://wiki.apache.org/hadoop/NoRouteToHost
+E354,<*> TaskAttempt Transitioned from RUNNING to FAIL_CONTAINER_CLEANUP
+E355,<*> TaskAttempt Transitioned from FAIL_CONTAINER_CLEANUP to FAIL_TASK_CLEANUP
+E356,Task cleanup failed for attempt <*>
+E357,<*> TaskAttempt Transitioned from FAIL_TASK_CLEANUP to FAILED
+E358,Error writing History Event: org.apache.hadoop.mapreduce.jobhistory.<*>
+E359,<*> failures on node <*>
+E360,Added <*> to list of failed maps
+E361,Task: attempt_1445144423722_0020_m_000001_0 - exited : java.net.NoRouteToHostException: No Route to Host from <*>/127.<*> to <*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: http://wiki.apache.org/hadoop/NoRouteToHost
+E362,Could not contact RM after <*> milliseconds.
+E363,Error communicating with RM: Could not contact RM after <*> milliseconds.
+E364,"In stop, writing event <*>"
+E365,Service <*> failed in state STOPPED; cause: org.apache.avro.AvroTypeException: Attempt to process a enum when a union was expected.
+E366,Diagnostics report from <*>: cleanup failed for container <*> : java.lang.IllegalArgumentException: java.net.UnknownHostException: <*>
+E367,Exception while unregistering
+E368,Graceful stop failed
+E369,Diagnostics report from <*>: AttemptID:<*> Timed out after <*> secs
+E370,Ramping down all scheduled reduces:<*>
+E371,Going to preempt <*> due to lack of space for maps
+E372,Preempting attempt_1445087491445_0004_r_000000_1000
+E373,Reduce preemption successful attempt_1445087491445_0004_r_000000_1000
+E374,Connection retry failed with <*> attempts in <*> seconds
+E375,Failed to connect to MININT-FNANLI5.fareast.corp.microsoft.com:<*> with <*> map outputs
+E376,Reporting fetch failure for attempt_1445087491445_0004_m_000005_0 to jobtracker.
+E377,Error communicating with RM: Resource Manager doesn't recognize AttemptId: <*>
+E378,Notify <*> isAMLastRetry: false
+E379,RMCommunicator notified that shouldUnregistered is: false
+E380,JobHistoryEventHandler notified that forceJobCompletion is false
+E381,Found jobId <*> to have not been closed. Will close
+E382,Communication exception: java.net.NoRouteToHostException: No Route to Host from <*>/127.<*> to <*>:<> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: http://wiki.apache.org/hadoop/NoRouteToHost
+E383,Process Thread Dump: Communication exception
+E384,"Last retry, killing <*>"
+E385,"Could not obtain BP-<*>:blk_1073742989_2201 from any node: java.io.IOException: No live nodes contain block BP-<*>:blk_1073742989_2201 after checking nodes = [<*>, <*>], ignoredNodes = null No live nodes contain current block Block locations: <*> Dead nodes: <*> Will get new block locations from namenode and retry..."
+E386,Diagnostics report from <*>: Error: org.apache.hadoop.util.DiskChecker$DiskErrorException: Could not find any valid local directory for output/attempt_<*>_m_<*>_0/file.out
+E387,Ignoring exception during close for org.apache.hadoop.mapred.MapTask$NewOutputCollector@6a6585ee
+E388,Exception running child : org.apache.hadoop.util.DiskChecker$DiskErrorException: Could not find any valid local directory for <*>/attempt_1445182159119_0002_m_000007_0/file.out
+E389,Task: <*> - failed due to FSError: java.io.IOException: There is not enough space on the disk
+E390,Diagnostics report from <*>: Error: org.apache.hadoop.mapreduce.task.reduce.Shuffle$ShuffleError: error in shuffle in fetcher#<*>
+E391,"Assigning container Container: [ContainerId: <*> NodeId: <*> NodeHttpAddress: <*> Resource: <memory:<*>, vCores:1>, Priority: <*> Token: Token <*>: <*> }, ] to fast fail map"
+E392,Assigned from earlierFailedMaps
+E393,Exception running child : org.apache.hadoop.mapreduce.task.reduce.Shuffle$ShuffleError: error in shuffle in fetcher#<*>
+E394,Task: <*> - exited : java.io.IOException: There is not enough space on the disk
+E395,Diagnostics report from <*>: Error: java.io.IOException: There is not enough space on the disk
+E396,Task: <*> - exited : java.io.IOException: Spill failed
+E397,Diagnostics report from <*>: Error: java.io.IOException: Spill failed
+E398,"Unable to parse prior job history, aborting recovery"
+E399,Could not parse the old history file. Will not have old AMinfos
+E400,attempt_1445144423722_0024_m_000008_1 TaskAttempt Transitioned from ASSIGNED to KILL_CONTAINER_CLEANUP
+E401,Error closing writer for JobID: <*>
+E402,"IPC Server handler <*> on <*> call statusUpdate(attempt_1445094324383_0003_m_000000_0, org.apache.hadoop.mapred.MapTaskStatus@cdcdbf7), rpc version=<*>, client version=<*>, methodsFingerPrint=<*> from <*> Call#<*> Retry#<*>: output error"
+E403,IPC Server handler <*> on <*> caught an exception
+E404,Shuffle failed : local error on this node: 04DN8IQ/10.<*>

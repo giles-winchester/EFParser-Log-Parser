@@ -1,0 +1,50 @@
+EventId,EventTemplate
+E1,"<*> ""GET <*> <*>"" status: <*> len: <*> time: <*>"
+E2,[instance: <*> Creating image
+E3,[instance: 2b590f10-49fd-4ec9-ae41-19596c2f4b25] VM Stopped (Lifecycle Event)
+E4,"While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor."
+E5,[instance: <*> VM Started (Lifecycle Event)
+E6,[instance: <*> VM Paused (Lifecycle Event)
+E7,[instance: <*>]<*> During sync_power_state the instance has a pending task (spawning). Skip.
+E8,image <*> at (<*>): checking
+E9,"image 0673dd71-34c5-4fbb-86c4-40623fbe45b4 at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage"
+E10,Active base files: <*>
+E11,Creating event network-vif-plugged:<*> for instance <*>
+E12,"<*> ""POST <*> <*>"" status: <*> len: <*> time: <*>"
+E13,[instance: <*> VM Resumed (Lifecycle Event)
+E14,[instance: <*> Instance spawned successfully.
+E15,[instance: <*> Took <*> seconds to spawn the instance on the hypervisor.
+E16,[instance: <*>] Took <*> seconds to build instance.
+E17,"<*> ""DELETE <*>"" status: <*> len: <*> time: <*>"
+E18,[instance: <*> Terminating instance
+E19,[instance: <*> Instance destroyed successfully.
+E20,[instance: <*>] Deleting instance files <*>
+E21,[instance: <*>] Deletion of <*> complete
+E22,[instance: <*> Took <*> seconds to destroy the instance on the hypervisor.
+E23,[instance: <*>] Took <*> seconds to deallocate network for instance.
+E24,HTTP exception thrown: No instances found for any event
+E25,Unknown base file: <*>
+E26,Removable base files: <*>
+E27,Removing base or swap file: <*>
+E28,"[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU"
+E29,"[<*>: <*>] Total memory: <*> MB, used: <*> MB"
+E30,"[instance: <*>] memory limit: <*> MB, free: <*> MB"
+E31,"[instance: <*>] Total disk: <*> GB, used: <*> GB"
+E32,"[instance: <*>] disk limit not specified, defaulting to unlimited"
+E33,"[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU"
+E34,"[instance: <*>] vcpu limit not specified, defaulting to unlimited"
+E35,[instance: <*>] Claim successful
+E36,[instance: <*> VM Stopped (Lifecycle Event)
+E37,Auditing locally available compute resources for node <*>
+E38,Total usable vcpus: <*> total allocated vcpus: <*>
+E39,Final resource view: name=cp-<*>.slowvm1.tcloud-pg0.utah.cloudlab.us phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[<*>]
+E40,Compute_service record updated for <*>
+E41,Successfully synced instances from host <*>
+E42,The instance sync for host <*> did not match. Re-created its InstanceList.
+E43,Base or swap file too young to remove: <*>
+E44,couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported
+E45,Running instance usage audit for host <*> from <*> to <*> instances.
+E46,Error during ComputeManager._run_image_cache_manager_pass
+E47,Bad response code while validating token: <*>
+E48,Identity response: <*>
+E49,Unable to validate token: Failed to fetch token data from identity server

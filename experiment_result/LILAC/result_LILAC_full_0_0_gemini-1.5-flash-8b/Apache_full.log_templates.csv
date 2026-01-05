@@ -1,0 +1,26 @@
+EventId,EventTemplate
+E1,LDAP: Built with <*>
+E2,LDAP: <*>
+E3,suEXEC mechanism enabled (wrapper: <*>)
+E4,Digest: generating secret for digest authentication ...
+E5,Digest: <*>
+E6,"env.createBean2(): Factory error creating channel.<*> (<*>, <*>)"
+E7,config.update(): Can't create channel.<*>
+E8,"env.createBean2(): Factory error creating vm: (<*>, )"
+E9,config.update(): Can't create <*>
+E10,"<*>(): Factory error creating <*> ( <*>, <*>)"
+E11,mod_python: Creating <*> session mutexes based on <*> max processes and <*> max threads.
+E12,mod_security/<*> configured
+E13,Apache/<*> (<*>) configured -- resuming normal operations
+E14,jk2_init() Found child <*> in scoreboard slot <*>
+E15,workerEnv.init() ok <*>
+E16,mod_jk child init <*> <*>
+E17,[client <*>] Directory index forbidden by rule: <*>
+E18,[client <*>] File does not exist: <*>
+E19,jk2_init() Can't find child <*> in scoreboard
+E20,[client <*>] <*>: <*>
+E21,mod_jk2 Shutting down
+E22,"Graceful restart requested, doing restart"
+E23,mod_jk child workerEnv in error state <*>
+E24,"child process <*> still did not exit, sending a SIGTERM"
+E25,uriMap.mapUri() <*>

@@ -1,0 +1,152 @@
+EventId,EventTemplate
+E1,onStandStepChanged <*>
+E2,onReceive action: <*>
+E3,processHandleBroadcastAction action:<*>
+E4,flush sensor data
+E5,getTodayTotalDetailSteps = <*>
+E6,setTodayTotalDetailSteps=<*>
+E7,calculateCaloriesWithCache totalCalories=<*>
+E8,calculateAltitudeWithCache totalAltitude=<*>
+E9,REPORT : <*>
+E10,isScreenOn <*>
+E11,"screen status unknown,think screen on"
+E12,flushTempCacheToDB by <*>
+E13,Alarm uploadStaticsToDB totalSteps=<*>
+E14,writeDataToDB size <*>
+E15,upLoadOneMinuteDataToEngine time=<*>
+E16,getBinderPackageName packageName = <*>
+E17,"getAppContext() isAppValid health or wear, packageName = <*>"
+E18,<*>() checkAppType <*> appID = <*>
+E19,"insertHiHealthData() size = <*> = <*> Data Type = <*>,packageName = <*>,writeStatType = <*>"
+E20,"saveHealthDetailData() deviceID = <*>,clientID=<*>,id=<*>"
+E21,"saveStatData() type =<*>,time =<*>,statClient =<*>,who is <*>"
+E22,"new date =<*>, type=<*>,old=<*>"
+E23,"saveHealthDetailData() saveOneDetailData fail hiHealthData = <*>,type = <*>"
+E24,"bulkSaveDetailHiHealthData() size = <*>,totalTime = <*>"
+E25,startListenerChange subscribeList = <*>]
+E26,"insertHiHealthData() bulkSaveDetailHiHealthData fail errorCode = <*>,errorMessage = <*>"
+E27,insertHiHealthData() end totalTime = <*>
+E28,uploadStaticsToDB() onResult type = <*> obj=<*>
+E29,uploadStaticsToDB failed message=<*>
+E30,checkInsertStatus <*> or <*> is enough
+E31,stepSyncOrNot appSynTimes is <*> statsyncTimes is <*>
+E32,"startInsertSportSync start auto sync,app is <*>"
+E33,"checkFirstSyncByType no such data in db ,type is <*> deviceCode is <*>"
+E34,"startInsertSportSync first <*> steps sync,do all sync"
+E35,startSync hiSyncOption = <*> = <*> who = <*>
+E36,needAutoSync autoSyncSwitch is <*>
+E37,"<*> the <*> switch is open, start push <*> data!"
+E38,initDataPrivacy the dataPrivacy is <*>
+E39,initUserPrivacy the userPrivacy is <*>
+E40,ifCanSync not! no cloud version
+E41,sendSyncFailedBroadcast
+E42,"saveRealTimeHealthDatasStat() size = <*>,totalTime = <*>"
+E43,InsertCallBack() onSuccess type = <*> data=<*>
+E44,InsertEvent success begin:<*> end:<*>
+E45,setWriteDBLastDataMinute=<*>
+E46,"timeStamp back,extendReportTimeStamp=<*>"
+E47,getTodaySportData mStepsRecordManager=<*>
+E48,theDayChanged <*>
+E49,initEnviroument
+E50,getStepCounterStatus
+E51,getStepCounterStatus= <*>
+E52,reStartStepCounter
+E53,registersensorsuccess: true
+E54,clear()
+E55,getTodayBasicStandardSteps= <*>
+E56,getDiffTotalSteps= <*>
+E57,setBasicStandardSteps basicStandardStep=<*> restartSteps=<*>
+E58,setDiffTotalSteps=<*>
+E59,reload : <*> restar <*>
+E60,next day:<*>
+E61,setGoalNotifiShownRecord <*> false
+E62,closeNotification...
+E63,deleteHealthNotification()
+E64,"checkCurrentDay a new day comes , reset basicSyncCondition, currentDay is <*> oldDay is <*>"
+E65,getTodayNoSyncTotalValue datas is <*> or <*>
+E66,FAILED_SCREEN_OFF block report
+E67,"setDeviceShutDownValue shutDownTime=<*>,isShutDown=<*>"
+E68,getFirstStartDaemonFromUI: true
+E69,getDeviceShutDownBoolean shutDown=<*>
+E70,getDeviceShutDownTime shutDownTime=<*>
+E71,getVersion
+E72,getVersion= <*>
+E73,getServiceRestartRecord= <*>
+E74,setServiceRestartRecord=<*>
+E75,getStepsTarget
+E76,getStepsTarget= <*>
+E77,FAILED_ERROR_DATA
+E78,getLastSyncDBTime= <*>
+E79,userInfo changed detail
+E80,getDiffTotalCalories
+E81,getDiffTotalCalories= <*>
+E82,getDiffTotalAltitude= <*>
+E83,getIntercepterDistance from Prefence success and intercepterDistanceStr= <*>
+E84,registerDynamicBroadcastReceiver
+E85,readXmlIfSupportEX
+E86,policy=<*>
+E87,getCfgFile enter...
+E88,"support extand step counter!,return true"
+E89,<*> result=<*>
+E90,supportStandStepCounter <*>
+E91,"supportPrivateStandStepcounter=<*>,supportStandStepCounter=<*>"
+E92,setDeviceClassType=<*>
+E93,initStepCounter : deviceType <*>
+E94,getStepsNotificationShowStatus
+E95,getMidWareStepCountService: pkgName = <*> service = <*>
+E96,getStepsNotificationShowStatus= <*>
+E97,getGoalNotificationShowStatus
+E98,<*>= true
+E99,getMidWareStepCountService: isSystemApp = <*>
+E100,initExtendStepCounter <*>
+E101,getWriteDBLastDataMinute
+E102,getWriteDBLastDataMinute= <*>
+E103,initCacheFromFile enter...
+E104,context=<*>
+E105,initDataManager enter...
+E106,SystemClock.elapsedRealtime(): <*>
+E107,the first init <*>
+E108,target init: <*>
+E109,getARDebugConfig
+E110,setActionRestartSensorAlarm=<*>
+E111,onStartCommand Intent <*>
+E112,MyServiceConn connect <*>
+E113,startStepCounter enter...
+E114,start compare with <*> counter
+E115,compareMidWareCacheAndLocalCache enter...
+E116,startStepCounterInter mStandStepCounter = <*>
+E117,getMidWareCache mRemote=<*>
+E118,MyGetDetailDataCallback onResult bundle == <*>
+E119,startStepCounterInter <*>
+E120,registerLogCallback <*>
+E121,registerLogCallback <*> cb:<*>
+E122,onCreate()
+E123,initSyncModel current SyncModel is <*>
+E124,onBind intent = Intent <*>
+E125,moveOldData()
+E126,initBinder() app = <*> packageName = <*>
+E127,getStringHuid() who is <*>
+E128,setGoalNotifiShownRecord <*> true
+E129,startNotification...
+E130,createHealthNotification()
+E131,upDateHealthNotification()|<*>|<*>|<*>
+E132,rebuild notification
+E133,checkSportDataNum setp and calories is too less
+E134,checkLocalDataValue <*>
+E135,initDiffCaloriesfromFile mCaloriesDiff=<*>
+E136,initDiffAltitude from File mAltitudeDiff=<*>
+E137,initTrackDistancefromFile from File mTrackDistance=<*>
+E138,insert conflict event timeBegin <*> timeEnd <*>
+E139,setFirstStartDaemonFromUI success: <*>
+E140,switchTrackMonitor <*>
+E141,fetchPhoneDataClient
+E142,getUserPreference key = custom.<*>
+E143,aggregateHiHealthData() checkAppType <*> appID = <*> id = <*> time= <*>
+E144,readHiHealthData() checkAppType <*> appID = <*> id = <*> time = <*>
+E145,"aggregateHiHealthData aggregateOption is <*> endTime=<*>, type=<*>, <*>], alignType=<*>, aggregateType=<*>, groupUnitType=<*>}"
+E146,"readHiHealthData() readOption =<*> <*> endTime=<*>, type=<*>, <*>], count =<*> <*> sortOrder=<*>, readType=<*>, alignType=<*>}"
+E147,"aggregateHiHealthData aggregateOption is <*> endTime=<*>, type=<*>, <*> <*>], alignType=<*>, aggregateType=<*>, groupUnitType=<*>}"
+E148,aggregateHiHealthData() time = <*> totalTime = <*>
+E149,readHiHealthData() end time = <*> totalTime = <*>
+E150,"fetchDataSourceByType type = <*>,timeInterval = <*> endTime=<*>, timeZone=<*>}"
+E151,getHealthClientListByTime() dataClientIDs is null timeInterval = <*>

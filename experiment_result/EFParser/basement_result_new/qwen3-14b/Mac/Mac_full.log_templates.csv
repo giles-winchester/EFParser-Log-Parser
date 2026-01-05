@@ -1,0 +1,735 @@
+EventId,EventTemplate
+E1,AppleThunderboltNHIType2::prePCIWake - power up complete - took <*> us
+E2,AppleThunderboltGenericHAL::earlyWake - complete - took <*> milliseconds
+E3,AirPort: Link Down on awdl0. Reason <*> (Unspecified).
+E4,ARPT: <*>: wl0: wl_update_tcpkeep_seq: Original Seq: <*> Ack: <*> Win size: <*>
+E5,Bluetooth -- LE is supported - Disable LE meta event
+E6,ARPT: <*>: wl0: wl_update_tcpkeep_seq: Updated seq/ack/win from UserClient Seq <*> Ack <*> Win size <*>
+E7,ARPT: <*>: wl0: leaveModulePoweredForOffloads: Wi-Fi will stay on.
+E8,ARPT: <*>: AirPort_Brcm43xx::platformWoWEnable: WWEN[enable]
+E9,ARPT: <*>: AirPort_Brcm43xx::syncPowerState: WWEN[enabled]
+E10,IOThunderboltSwitch<0>(<*>)::listenerCallback - Thunderbolt HPD packet for route = <*> port = <*> unplug = <*>
+E11,AppleCamIn::systemWakeCall - messageType = <*>
+E12,AppleThunderboltNHIType2::waitForOk2Go2Sx - intel_rp = <*> dlla_reporting_supported = <*>
+E13,AppleThunderboltNHIType2::waitForOk2Go2Sx - retries = <*>
+E14,Wake reason: <*>
+E15,AppleCamIn::<*>
+E16,RTC: PowerByCalendarDate setting ignored
+E17,Previous sleep cause: <*>
+E18,TBT W (<*>): <*> [x]
+E19,AirPort: Link Down on en0. Reason <*> (Disassociated because station leaving).
+E20,en0: channel changed to <*>
+E21,en0::IO80211Interface::postMessage bssid changed
+E22,en0: <*> country code set to '<*>'.
+E23,en0: Supported channels <*>
+E24,-[NetworkAnalyticsEngine _writeJournalRecord:fromCellFingerprint:key:atLOI:ofKind:lqm:isFaulty:] Hashing of the primary key failed. Dropping the journal record.
+E25,ARPT: <*>: ARPT: Wake Reason: Wake on Scan offload
+E26,AirPort: Link Up on <*>
+E27,"setting hostname to ""<*>"""
+E28,USBMSC Identifier (non-unique): <*>
+E29,ARPT: <*>: AirPort_Brcm43xx::platformWoWEnable: WWEN[disable]
+E30,[HID] [ATC] AppleDeviceManagementHIDEventService::processWakeReason Wake reason: <*> (<*>)
+E31,nw_nat64_post_new_ifstate successfully changed NAT64 ifstate from <*> to <*>
+E32,"<*>: scheduler_evaluate_activity told me to run this job; however, but the start time isn't for <*> seconds. Ignoring."
+E33,network changed: v4(en0-:<*>) v6(en0:<*>:f140:<*>) DNS! Proxy SMB
+E34,in6_unlink_ifa: IPv6 address <*> has no prefix
+E35,<*>: Could not write data to client <*> because of error - aborting connection
+E36,"<*>: DNSServiceCreateConnection: <*> registered records, <*> kDNSServiceFlagsShareConnection operation <*>"
+E37,-> DNSServiceGetAddrInfo <*> v4v6 <*>
+E38,-[NETClientConnection evaluateCrazyIvan46] CI46 - Perform CrazyIvan46! <*>
+E39,Saw change in network reachability (isReachable=<*>)
+E40,network changed: <*>(en0-:<*>) DNS- Proxy-
+E41,Captive: CNPluginHandler <*>: Inactive
+E42,[<*>] <<<< CRABS >>>> crabsFlumeHostUnavailable: [<*>] Byte flume reports host unavailable.
+E43,__42-[NETClientConnection evaluateCrazyIvan46]_block_invoke CI46 - Hit by torpedo! <*>
+E44,-[NETClientConnection effectiveBundleID] using process name <*> as bundle ID (this is expected for daemons without bundle ID
+E45,__73-[NetworkAnalyticsEngine observeValueForKeyPath:ofObject:change:context:]_block_invoke unexpected switch value <*>
+E46,[<*>] Failed to read DnsConfig.
+E47,"PM response took <*> ms (<*>, powerd)"
+E48,"Setting BTCoex Config: enable_2G:<*>, profile_2g:<*>, enable_5G:<*>, profile_5G:<*>"
+E49,<*> : BTLE scanner Powered <*>
+E50,"network_reachability_changed : network is not reachable, netbiosd is shutting down"
+E51,-[UABestAppSuggestionManager notifyBestAppChanged:type:options:bundleIdentifier:activityType:dynamicIdentifier:when:confidence:deviceName:deviceIdentifier:deviceType:] (null) UASuggestedActionType=<*> (null)/(null) opts=(null) when=<*> confidence=<*> from=(null)/(null) (<*> #<*>)
+E52,IO80211AWDLPeerManager::setAwdlOperatingMode Setting the AWDL operation mode from <*> to <*>
+E53,"IO80211AWDLPeerManager::setAwdlSuspendedMode() Suspending AWDL, enterQuietMode(true)"
+E54,ARPT: <*>: wlc_dump_aggfifo:
+E55,ARPT: <*>: framerdy <*> bmccmd <*> framecnt <*>
+E56,ARPT: <*>: AQM agg params <*> maxlen hi/lo <*> minlen <*> adjlen <*>
+E57,ARPT: <*>: AQM agg results <*> len hi/lo: <*> BAbitmap(<*>) <*>
+E58,Received Capture Event
+E59,CCFile::captureLog
+E60,CCFile::captureLog Received Capture notice id: <*> reason = <*>
+E61,"CCFile::copyFile fileName is [<*>-01_08,<*>]<*>, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-01_08,<*>]<*>, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_09,<*>]=AssocFail:sts:5_rsn:0/IO80211AWDLPeerManager//[<*>-01_08,<*>]<*>"
+E62,CCIOReporterFormatter::refreshSubscriptionsFromStreamRegistry clearing out any previous subscriptions
+E63,CCIOReporterFormatter::addRegistryChildToChannelDictionary streams <*>
+E64,"CCFile::captureLogRun Skipping current file Dir file [<*>]-<*>, Current File [<*>]-<*>"
+E65,CCFile::captureLogRun() Exiting CCFile::captureLogRun
+E66,"CCFile::copyFile fileName is [<*>-01_08,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-01_08,<*>]-CCIOReporter-<*>.xml, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_09,<*>]=AssocFail:sts:5_rsn:0/OneStats//[<*>-01_08,<*>]-CCIOReporter-<*>.xml"
+E67,"CCFile::copyFile fileName is [<*>-01_08,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-01_08,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_09,<*>]=<*>[<*>-01_08,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E68,doSaveChannels@<*>: Will write to: <*>[<*>] - <*>
+E69,en0: BSSID changed to <*>
+E70,Captive: [CNInfoNetworkActive:<*>] en0: SSID <*> making interface primary (cache indicates network not captive)
+E71,network changed: DNS* Proxy
+E72,Captive: en0: Not probing <*> (cache indicates not captive)
+E73,network changed: <*>) DNS+ Proxy+ SMB
+E74,Unexpected payload found for message <*> dataLen <*>
+E75,IO80211AWDLPeerManager::setAwdlAutoMode Resuming AWDL
+E76,[<*>] <<<< CRABS >>>> crabsFlumeHostAvailable: [<*>] Byte flume reports host available again.
+E77,<*>(<*>) deny mach-lookup <*>
+E78,############################## _getSysMsgList
+E79,AOSKit ERROR: XPC CLIENT: Connection [<*>] event handler received event with type: [XPC_TYPE_ERROR]. Description: [Connection interrupted]
+E80,Thermal pressure state: <*> Memory pressure state: <*>
+E81,FA||Url||taskID[<*>] dealloc
+E82,ASL Sender Statistics
+E83,"ARPT: <*>: wl0: Roamed or switched channel, reason #<*>, bssid <*> last RSSI <*>"
+E84,mDNS_RegisterInterface: Frequent transitions for interface <*> (<*>)
+E85,ARPT: <*>: wl0: setup_keepalive: interval <*> retry_interval <*> retry_count <*>
+E86,ARPT: <*>: wl0: setup_keepalive: Local IP: <*>
+E87,ARPT: <*>: wl0: setup_keepalive: Local port: <*> Remote port: <*>
+E88,ARPT: <*>: wl0: setup_keepalive: Seq: <*> Ack: <*> Win size: <*>
+E89,ARPT: <*>: wl0: MDNS: <*> Addr: <*>
+E90,"ARPT: <*>: wl0: MDNS: <*> SRV Recs, <*> TXT Recs"
+E91,ARPT: <*>: AirPort_Brcm43xx::powerChange: System Sleep
+E92,"ARPT: <*>: IOPMPowerSource Information: onSleep, SleepType: Normal Sleep, 'ExternalConnected': <*> 'TimeRemaining': <*>,"
+E93,mDNS_DeregisterInterface: Frequent transitions for interface <*> (<*>)
+E94,Unable to start NetBIOS name service:
+E95,tcp_connection_handle_connect_conditions_bad <*> failed: <*> - No network route
+E96,CCProfileMonitor::freeResources done
+E97,Got an XPC error: Connection invalid
+E98,"CCDataTap::profileRemoved, Owner: <*> Name: <*>"
+E99,"CCLogTap::profileRemoved, Owner: <*> Name: <*>"
+E100,Location icon should now be in state '<*>'
+E101,"NETWORK: requery, <*> items, fQueryRetries, <*> fLastRetryTimestamp, <*>"
+E102,"PBRequester failed with Error Error Domain=<*> Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>, NSErrorFailingURLKey=https://<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E103,"NETWORK: no response from server, reachability, <*> queryRetries, <*>"
+E104,tcp_connection_destination_perform_socket_connect <*> connectx to <*> failed: [<*>] Network is down
+E105,AutoSubmitPreference is <*>
+E106,[<*>] [Refusing to parse response to PROPPATCH because of content-type: [text/html; charset=UTF-<*>].]
+E107,CCProfileMonitor::profileCallback Entered token:<*>
+E108,CCProfileMonitor::setStreamEventHandler
+E109,CCXPCService::setStreamEventHandler Registered for notification callback.
+E110,"CCFile::copyFile fileName is [<*>-01_09,<*>]<*>, source <*> dest <*>"
+E111,"wifi scan failed with error: Error Domain=<*> Code=-<*> ""(null)"""
+E112,-> DNSServiceQueryRecord <*> (PTR) <*>
+E113,"SOSAccountThisDeviceCanSyncWithCircle sync with device failure: Error Domain=<*> Code=<*> ""Account identity not set"" UserInfo=<*>"
+E114,dnssd_clientstub ConnectToServer: connect()-> No of tries: <*>
+E115,<*>(<*>) deny network-outbound <*>
+E116,dnssd_clientstub ConnectToServer: connect() failed path:<*> Socket:<*> Err:<*> Errno:<*> Operation not permitted
+E117,Sandbox: <*>(<*>) deny(<*>) network-outbound <*>
+E118,Unrecognized attribute value: t:AbchPersonItemType
+E119,-[SOAPParser:<*> parser:didStartElement:namespaceURI:qualifiedName:attributes:] Type not found in EWSItemType for ExchangePersonIdGuid (t:ExchangePersonIdGuid)
+E120,ARPT: <*>: ARPT: Wake Reason: Wake on Scan offload; Disconnect reason: Class <*> frame received from nonassociated STA
+E121,tcp_connection_tls_session_error_callback_imp <*> __tcp_connection_tls_session_callback_write_block_invoke.<*> error <*>
+E122,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""A server with the specified hostname could not be found."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>, NSErrorFailingURLKey=https://<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}"
+E123,(DiskStore.Normal:<*>) <*>
+E124,Stream <*> is sending an event before being opened
+E125,Wake reason: RTC (Alarm)
+E126,RTC: Maintenance <*> sleep <*>
+E127,"arp_client_transmit(<*>) failed, Network is down (<*>)"
+E128,"DHCP <*>: ARP detect <*> failed, arp_client_transmit(<*>) failed, Network is down (<*>)"
+E129,[<*>] bootp_transmit(): bpf_write(<*>) failed: Network is down (<*>)
+E130,DHCP en0: INIT-REBOOT transmit failed
+E131,"CCFile::copyFile fileName is [<*>-01_10,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-01_10,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_10,<*>]=<*>[<*>-01_10,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E132,"CCFile::copyFile fileName is [<*>-01_10,<*>]<*>, source <*> dest <*>"
+E133,full wake <*> (reason <*>) <*> ms
+E134,Telling CSI to exit low power.
+E135,send_datagram_available_ping: pid <*> failed to act on a ping it dequeued before timing out.
+E136,CGXDisplayDidWakeNotification [<*>]: posting kCGSDisplayDidWake
+E137,handle_will_sleep_auth_and_shield_windows: Reordering authw <*> (lock state: <*>)
+E138,handle_will_sleep_auth_and_shield_windows: err <*>
+E139,<*> : Starting AirDrop server for user <*> on wake
+E140,<*> : Scanning mode Contacts Only
+E141,button report: <*>
+E142,Couldn't find a requirement string for masquerading client <*>
+E143,AIDA Notification plugin running
+E144,Checking iCDP status for DSID <*> (checkWithServer=<*>)
+E145,"XPC Error while checking if iCDP is enabled for DSID <*>: Error Domain=NSCocoaErrorDomain Code=<*> ""The connection to service named <*> was invalidated."" UserInfo=<*>"
+E146,Daemon connection invalidated!
+E147,"CFPasteboardRef CFPasteboardCreate(CFAllocatorRef, CFStringRef) : failed to create global data"
+E148,Sandbox: SpotlightNetHelp(<*>) deny(<*>) ipc-posix-shm-read-data CFPBS:<*>:
+E149,Sandbox: SpotlightNetHelp(<*>) deny(<*>) file-read-data <*>
+E150,CGSConnectionByID: <*> is not a valid connection ID.
+E151,SpotlightNetHelp(<*>) deny ipc-posix-shm-read-data CFPBS:<*>:
+E152,enabling pid=<*> for plug-in <*>(<*>) <*>
+E153,Endpoint has been activated through legacy launch(<*>) APIs. Please switch to XPC or bootstrap_check_in(): <*>
+E154,Session <*> created
+E155,securityd_xpc_dictionary_handler cloudd[<*>] copy_matching Error Domain=NSOSStatusErrorDomain Code=-<*> <*> (paramErr: error in user parameter list) UserInfo=<*>
+E156,"SecOSStatusWith error:[-<*>] Error Domain=NSOSStatusErrorDomain Code=-<*> ""query missing class name"" (paramErr: error in user parameter list) UserInfo=<*>"
+E157,ignored is_io_service_close(<*>)
+E158,Error in <*>: <*>
+E159,plugin <*> invalidated
+E160,host connection <*> connection from pid <*> invalidated
+E161,Unable to simultaneously satisfy constraints:
+E162,tcp_connection_destination_handle_tls_close_notify <*> closing socket due to TLS CLOSE_NOTIFY alert
+E163,"Path not allowed in target domain: type = <*> path = /System/Library/StagedFrameworks/Safari/SafariShared.framework/Versions/A/XPCServices/<*>/Contents/MacOS/<*> error = <*>: The specified service did not ship in the requestor's bundle, origin = /System/Library/StagedFrameworks/Safari/WebKit.framework/Versions/A/XPCServices/<*>"
+E164,KeychainGetICDPStatus: keychain: <*>
+E165,KeychainGetICDPStatus: status: off
+E166,<*> : Started generating hashes
+E167,<*> : Adding my hashes manually
+E168,<*> : Finished generating hashes
+E169,ASSERTION FAILED: dvcAddrRef != ((void *)<*>) -[DriverServices getDeviceAddress:] line: <*>
+E170,CFNetwork SSLHandshake failed (<*>)
+E171,Failed to <*> a scan - central is not powered on: <*>
+E172,<*> [AirPlayUIAgent] BecomingInactive: NSWorkspaceWillSleepNotification
+E173,<*> manager is not powered on
+E174,<*> | I | VoipWrapper | <*> | close video chat. llFriendUIN = <*>.
+E175,"device_generate_desktop_screenshot: authw <*>(<*>), shield <*>(<*>)"
+E176,"device_generate_lock_screen_screenshot: authw <*>(<*>)[<*>, <*> <*>] shield <*>(<*>), dev [<*>]"
+E177,no sleep images for WillPowerOffWithImages
+E178,Service <*> tried to hijack endpoint <*> from owner: <*>
+E179,"CoreAnimation: warning, deleted thread with uncommitted CATransaction; set CA_DEBUG_TRANSACTIONS=<*> in environment to log backtraces."
+E180,kern_open_file_for_direct_io(<*>)
+E181,kern_open_file_for_direct_io took <*> ms
+E182,Opened file <*> size <*> extents <*> maxio <*> ssd <*>
+E183,polled file major <*> minor <*> blocksize <*> pollers <*>
+E184,<*> GoogleSoftwareUpdateAgent[<*> [lvl=<*>] -[KSAgentApp setupLoggerOutput] Agent settings: <*> bundleID=<*> lastCheck=<*> <*> +<*> checkInterval=<*> uiDisplayInterval=<*> sleepInterval=<*> jitterInterval=<*> maxRunInterval=<*> isConsoleUser=<*> ticketStorePath=<*> runMode=<*> daemonUpdateEngineBrokerServiceName=<*> daemonAdministrationServiceName=<*> logEverything=<*> logBufferSize=<*> alwaysPromptForUpdates=<*> productIDToUpdate=(null) lastUIDisplayed=(null) alwaysShowStatusItem=<*> updateCheckTag=(null) printResults=<*> userInitiated=<*>
+E185,"no application identifier provided, can't use provisioning profiles [pid=<*>]"
+E186,<*> : BTLE discovered device with hash <*>
+E187,network changed: <*>(en0:<*>) <*> Proxy SMB
+E188,"CCFile::copyFile fileName is [<*>-01_11,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-01_11,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_11,<*>]=<*>[<*>-01_11,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E189,"CCFile::copyFile fileName is [<*>-01_11,<*>]<*>, source <*> dest <*>"
+E190,-[ABAddressBook save] failed. (<*>)
+E191,<*>: notification observer: <*> notification: __CFNotification <*>
+E192,<*>: NC Disabled: NO
+E193,<*> : Purged contact hashes
+E194,<*> : Discoverable mode changed to Off
+E195,<*> : BTLE scanning stopped
+E196,<*>: <*>: DND Enabled: <*>
+E197,<*>: Updating enabled: <*> (Topics: (
+E198,magsafeStateChanged state changed old <*> new <*>
+E199,Sandbox: storeaccountd(<*>) deny(<*>) file-write-create <*>
+E200,storeaccountd(<*>) deny file-write-create <*>
+E201,<INFO> RQD: create user info for daily using
+E202,<WORKFLOW>: sdk send an request to server[http://<*>/analytics/rqdsync] with <*> and data[<*>] for <*> <*>[<*>]
+E203,<INFO> RQD: UserInfoUploadHandler success finish request with <*> records
+E204,<INFO> RQD: UserInfoUploadHandler clean <*> records
+E205,<INFO> RQD: Persist userinfo data with count <*>
+E206,"CCFile::copyFile fileName is [<*>-01_14,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-01_14,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_14,<*>]=<*>[<*>-01_14,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E207,"CCFile::copyFile fileName is [<*>-01_14,<*>]<*>, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-01_14,<*>]<*>, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_14,<*>]=RoamFail:sts:1_rsn:1/IO80211AWDLPeerManager//[<*>-01_14,<*>]<*>"
+E208,"CCFile::copyFile fileName is [<*>-01_14,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-01_14,<*>]-CCIOReporter-<*>.xml, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_14,<*>]=RoamFail:sts:1_rsn:1/OneStats//[<*>-01_14,<*>]-CCIOReporter-<*>.xml"
+E209,"IOPMrootDomain: idle cancel, state <*>"
+E210,"ARPT: <*>: IOPMPowerSource Information: onSleep, SleepType: Standby, 'ExternalConnected': No, 'TimeRemaining': <*>,"
+E211,hibernate image path: <*>
+E212,efi pagecount <*>
+E213,hibernate_page_list_setall(preflight <*>) start
+E214,hibernate_page_list_setall time: <*> ms
+E215,pages <*> wire <*> act <*> inact <*> cleaned <*> spec <*> zf <*> throt <*> compr <*> xpmapped <*>
+E216,could discard act <*> inact <*> purgeable <*> spec <*> cleaned <*>
+E217,WARNING: hibernate_page_list_setall skipped <*> xpmapped pages
+E218,hibernate_page_list_setall preflight pageCount <*> est comp <*> setfile <*> min <*>
+E219,vm_compressor_flush - starting
+E220,<*> completed - took <*> msecs
+E221,hibernate_flush_memory: buffer_cache_gc freed up <*> wired pages
+E222,hibernate_alloc_pages act <*> inact <*> anon <*> throt <*> spec <*> wire <*> wireinit <*>
+E223,hibernate_setup(<*>) took <*> ms
+E224,<*> started
+E225,hibernate_teardown: wired_pages <*> free_pages <*> active_pages <*> inactive_pages <*> speculative_pages <*> cleaned_pages <*> compressor_pages <*>
+E226,hibernate_teardown_pmap_structs done: last_valid_compact_indx <*>
+E227,hibernate_teardown: mark_as_unneeded_pages <*>
+E228,hibernate_teardown completed - discarded <*>
+E229,did discard act <*> inact <*> purgeable <*> spec <*> cleaned <*>
+E230,hibernate_page_list_setall found pageCount <*>
+E231,"IOHibernatePollerOpen, ml_get_interrupts_enabled <*>"
+E232,IOHibernatePollerOpen(<*>)
+E233,encryptStart <*>
+E234,bitmap_size <*> previewSize <*> writing <*> pages @ <*>
+E235,hibernate_rebuild_pmap_structs done: last_valid_compact_indx <*>
+E236,"booter start at <*> ms smc <*> ms, [<*>, <*> <*>] total <*> ms, dsply <*> ms, tramp <*> ms"
+E237,hibernate_machine_init: state <*> image pages <*> sum was <*> imageSize <*> image1Size <*> conflictCount <*> nextFree <*>
+E238,"hibernate_newruntime_map time: <*> ms, IOPolledFilePollersOpen(), ml_get_interrupts_enabled <*>"
+E239,IOPolledFilePollersOpen(<*>) <*> ms
+E240,hibernate_machine_init reading
+E241,PMStats: Hibernate read took <*> ms
+E242,"hibernate_machine_init pagesDone <*> sum2 <*> time: <*> ms, disk(<*>) <*> Mb/s, comp bytes: <*> time: <*> ms <*> Mb/s, crypt bytes: <*> time: <*> ms <*> Mb/s"
+E243,Previous shutdown cause: <*>
+E244,[HID] [MT] <*>::<*> entered
+E245,AppleActuatorHIDEventDriver: message service is terminated
+E246,AppleActuatorDeviceUserClient::<*> Entered
+E247,AppleActuatorDevice::<*> Entered
+E248,AppleActuatorHIDEventDriver: stop
+E249,Host controller terminated
+E250,[BluetoothHIDDeviceController] EventServiceDisconnectedCallback
+E251,[BluetoothHIDDeviceController]ERROR: Could not find the disconnected object
+E252,BuildActDeviceEntry enter
+E253,[HID] [ATC] [Error] AppleDeviceManagementHIDEventService::start Could not make a string from out <*> notification key
+E254,BuildActDeviceEntry exit
+E255,[BluetoothHIDDeviceController] EventServiceConnectedCallback
+E256,Error: [AppleBluetoothHIDDeviceGen2][_setEventService:]Couldn't copy <*>
+E257,[HID] [MT] MTActuatorManagement::getActuatorRef Calling MTActuatorOpen() outside of MTTrackpadHIDManager.
+E258,"CFPasteboardCopyDataReturn __CFPasteboardCopyData(CFPasteboardRef, CFIndex, CFIndex, CFStringRef, Boolean, Boolean) : Lock timeout"
+E259,CFPasteboardBeginGenerationReturn CFPasteboardBeginGeneration(CFPasteboardRef) : Lock timeout
+E260,"int32_t CFPasteboardSetData(CFPasteboardRef, CFIndex, CFIndex, CFStringRef, CFDataRef, CFOptionFlags) : Lock timeout"
+E261,IOBluetoothUSBDFU::<*>
+E262,IOBluetoothUSBDFU::probe avoid Bluetooth automatic firmware update because USB Bluetooth active
+E263,**** [IOBluetoothHostControllerUSBTransport][start] -- completed -- result = <*> -- <*> ****
+E264,**** [BroadcomBluetoothHostControllerUSBTransport][start] -- Completed (matched on Device) -- <*> ****
+E265,[IOBluetoothFamily][staticBluetoothTransportShowsUp] -- Received Bluetooth Controller register service notification -- <*>
+E266,**** [BroadcomBluetoothHostController][SetupController] -- Delay HCI Reset by <*> ****
+E267,"VDCAssistant: Found a camera (<*>) , but was not able to start it up (<*> -- (os/kern) successful)"
+E268,[IOBluetoothHostController::setConfigState] calling registerService
+E269,**** [IOBluetoothFamily][ProcessBluetoothTransportShowsUpActionWL] -- calling IOBluetoothFamily's registerService() -- <*> -- <*> -- <*> ****
+E270,**** [IOBluetoothFamily][ProcessBluetoothTransportShowsUpActionWL] -- Connected to the transport successfully -- <*> -- <*> -- <*> ****
+E271,INIT -- Host controller is published
+E272,hciControllerOnline; HID devices? <*>
+E273,hostControllerOnline - Number of Paired devices = <*> List of Paired devices = (
+E274,CoreAnimation: timed out fence <*>
+E275,vm_compressor_fastwake_warmup (<*> - <*>) - starting
+E276,<*> : Discoverable mode changed to Contacts Only
+E277,<*> : BTLE scanning started
+E278,"[<*>] [Sync report for calendar home iCloud, failed with error Error Domain=NSURLErrorDomain Code=<*> <*> UserInfo=<*>}, NSErrorFailingURLStringKey=<*>, NSErrorFailingURLKey=<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=<N/ASCII>}]"
+E279,[<*>] [Adding [<*>; Sequence: 0>] to failed operations.]
+E280,"<*> [LogMessageLogging]: [<*>] - Request to send LogMessages of count (<*>) failed with Error: Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E281,"DB Error: <*> ""no such table: <*>"""
+E282,"DB Query: select * from <*> where flag = <*> and type != <*> and bubbleid > <*> order by time desc, msgRelatedFlag asc, msgId desc limit <*>"
+E283,DB Path: <*>
+E284,Internal name did not resolve to internal address!
+E285,-[ISGenerateImageOp generateImageWithCompletion:] Failed to composit image for descriptor <*>.
+E286,Error returned from iconservicesagent: (null)
+E287,Invalid Connection ID <*>
+E288,"In -[NSApplication(NSQuietSafeQuit) _updateCanQuitQuietlyAndSafely], _LSSetApplicationInformationItem(NSCanQuitQuietlyAndSafely) returned error <*>"
+E289,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp(KeystoneThread) runKeystonesInThreadWithArg:] Starting engine thread
+E290,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp(KeystoneThread) runKeystonesInThreadWithArg:] No functional system update engine detected. Only user tickets will be processed.
+E291,<*> GoogleSoftwareUpdateAgent[<*> [lvl=<*>] -[KSAgentApp(KeystoneThread) runKeystonesInThreadWithArg:] Checking with local engine: <*>
+E292,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp performSelfUpdateWithEngine:] Checking for self update with Engine: <*>
+E293,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp performSelfUpdateWithEngine:] This process may be killed if self-update is necessary. In such cases, sub-processes may still be running to complete the self-update."
+E294,<*> GoogleSoftwareUpdateAgent[<*> [lvl=<*>] -[KSAgentApp updateProductWithProductID:usingEngine:] Checking for updates for <*> using engine <*>
+E295,"<*> GoogleSoftwareUpdateAgent[<*> [lvl=<*>] -[KSUpdateEngine updateProductID:] KSUpdateEngine updating product ID: ""<*>"""
+E296,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSCheckAction performAction] KSCheckAction checking <*> ticket(s).
+E297,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSUpdateCheckAction performAction] KSUpdateCheckAction starting update check for ticket(s): {(
+E298,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] +[KSCodeSigningVerification verifyBundle:applicationId:error:] KSCodeSigningVerification verifying code signing for <*> with the requirement 'anchor apple generic and certificate <*>[<*>] exists and certificate leaf[<*>] exists and certificate leaf[subject.OU]=""EQHXZ8M8AV"" and (identifier=""<*>"")'"
+E299,<*> GoogleSoftwareUpdateAgent[<*> [lvl=<*>] -[KSUpdateCheckAction performAction] KSUpdateCheckAction running KSServerUpdateRequest: <*>
+E300,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSOutOfProcessFetcher(PrivateMethods) launchedHelperTaskForToolPath:error:] KSOutOfProcessFetcher launched <*> with process id: <*>
+E301,<*> GoogleSoftwareUpdateAgent[<*> [lvl=<*>] -[KSOutOfProcessFetcher beginFetchWithDelegate:] KSOutOfProcessFetcher fetching from URL: <*>
+E302,<*> ksfetch[<*>/0x7fff79824000] [lvl=<*>] KSHelperReceiveAllData() KSHelperTool read <*> bytes from stdin.
+E303,<*> ksfetch[31703/0x7fff79824000] [lvl=<*>] main() Fetcher received a request: <*>: <*>&cup2key=<*> }
+E304,<*> ksfetch[<*> [lvl=<*>] main() Fetcher received a download path: <*>
+E305,<*> ksfetch[31703/0x7fff79824000] [lvl=<*>] main() ksfetch fetching URL (<*>: <*>&cup2key=<*>) to <*>
+E306,<*> ksfetch[<*>/0x7fff79824000] [lvl=<*>] main() Setting up download file handles...
+E307,<*> ksfetch[<*>/0x7fff79824000] [lvl=<*>] -[FetchDelegate fetcher:finishedWithData:] Fetcher downloaded successfully data of length: <*>
+E308,<*> ksfetch[<*>] [lvl=<*>] main() ksfetch done fetching.
+E309,<*> ksfetch[<*>] [lvl=<*>] main() Fetcher is exiting.
+E310,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSOutOfProcessFetcher(PrivateMethods) helperErrorAvailable:] KSOutOfProcessFetcher helper tool raw STDERR:
+E311,<*> GoogleSoftwareUpdateAgent[<*> [lvl=<*>] -[KSOutOfProcessFetcher(PrivateMethods) helperDidTerminate:] KSOutOfProcessFetcher fetch ended for URL: <*>
+E312,<*> GoogleSoftwareUpdateAgent[<*> [lvl=<*>] -[KSUpdateCheckAction(KSServerUpdateRequestDelegate) serverRequest:fetchedWithResponse:] KSUpdateCheckAction received KSServerUpdateResponse: <*>
+E313,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSOmahaServer updateInfosForUpdateResponse:updateRequest:infoStore:upToDateTickets:updatedTickets:events:errors:] Response passed CUP validation.
+E314,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSUpdateCheckAction(PrivateMethods) finishAction] KSUpdateCheckAction found updates: <*>
+E315,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSPrefetchAction performAction] KSPrefetchAction no updates to prefetch.
+E316,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSMultiUpdateAction performAction] KSSilentUpdateAction had no updates to apply.
+E317,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp(KeystoneDelegate) updateEngineFinishedWithErrors:] Keystone finished: errors=<*>
+E318,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSUpdateEngine(PrivateMethods) updateFinish] KSUpdateEngine update processing complete.
+E319,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp updateProductWithProductID:usingEngine:] Done checking for updates for '""<*>""' using engine <*>"
+E320,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp performSelfUpdateWithEngine:] Finished self update check.
+E321,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp(KeystoneThread) runKeystonesInThreadWithArg:] About to run checks for any other apps.
+E322,"<*> GoogleSoftwareUpdateAgent[31702/0x7000002a0000] [lvl=<*>] -[KSAgentApp updateProductWithProductID:usingEngine:] Checking for updates for ""All Products"" using engine <*>"
+E323,"<*> GoogleSoftwareUpdateAgent[<*> [lvl=<*>] -[KSUpdateEngine updateAllExceptProduct:] KSUpdateEngine updating all installed products, except:'<*>'."
+E324,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] +[KSCodeSigningVerification verifyBundle:applicationId:error:] KSCodeSigningVerification verifying code signing for '<*> <*>' with the requirement 'anchor apple generic and certificate <*>[<*>] exists and certificate leaf[<*>] exists and certificate leaf[subject.OU]=""EQHXZ8M8AV"" and (identifier=""<*>"")'"
+E325,<*> ksfetch[<*>/0x7fff79824000] [lvl=<*>] main() Fetcher received a request: <*>: <*>
+E326,<*> ksfetch[<*>] [lvl=<*>] main() ksfetch fetching URL (<*>) to <*>
+E327,<*> GoogleSoftwareUpdateAgent[<*> [lvl=<*>] -[KSAgentUploader fetcher:finishedWithData:] Successfully uploaded stats to <*>
+E328,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp uploadStats:] Successfully uploaded stats <*> path=""<*>"", count=<*>, stats=<*>"
+E329,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp(KeystoneThread) runKeystonesInThreadWithArg:] Finished with engine thread
+E330,<*> GoogleSoftwareUpdateAgent[<*>/0x7fff79824000] [lvl=<*>] -[KSAgentApp checkForUpdates] Finished update check.
+E331,Error <*> creating authorization
+E332,Actually performing action comment for <*>
+E333,Performing context menu action
+E334,-[SFLListManager(ServiceReplyProtocol) notifyChanges:toListWithIdentifier:] Notified of item changes to list with identifier <*>
+E335,Triggering diganostics messages cleanup
+E336,Could not find access page in directory <*>
+E337,Removed expired problem report: <*>
+E338,Cleaning up expired diagnostic messages database at path: <*>
+E339,Service exited with abnormal code: <*>
+E340,Could not signal service <*>: <*>: Could not find specified service
+E341,[<*>] fragManifold_PushBytes signalled err=-<*> (kFigManifoldError_UnexpectedInitData) (Second 'ftyp' atom encountered) at <*> line <*>
+E342,jemmytest
+E343,WARNING: Type1 font data isn't in the correct format required by the Adobe Type <*> Font Format specification.
+E344,Page bounds <*>
+E345,Sandbox: <*> deny(<*>) mach-lookup <*>
+E346,[<*>] CMSampleBufferCallForEachSample signalled err=<*> (err) ([aborting loop early due to error from callback]) at /Library/Caches/<*>/Sources/CoreMedia_frameworks/<*>/Sources/Core/FigSampleBuffer/FigSampleBuffer.c line <*>
+E347,handle_will_sleep_auth_and_shield_windows: Deferring.
+E348,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller <*>] Error Domain=<*> Code=<*> ""(null)"""
+E349,"[CardDAVPlugin-ERROR] Exception caught while running sync with server: Error Domain=CoreDAVErrorDomain Code=<*> ""(null)"""
+E350,"[Accounts] Current connection, <*> connection from pid <*> doesn't have account access."
+E351,"[Accounts] Failed to update account with identifier <*> error: Error Domain=<*> Code=<*> ""(null)"""
+E352,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>, NSErrorFailingURLKey=https://<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The request timed out.}"
+E353,vm_compressor_record_warmup (<*> - <*>)
+E354,Failed to start scanning
+E355,"<*> : SDWormholeServer::failedToStartScanningWithError Error Domain=<*> Code=<*> ""(os/kern) no access"" UserInfo=<*>"
+E356,***** Received request to scan at <*> *****
+E357,[<*>] [WARNING: CalDAVAccountRefreshQueueableOperation :: after refresh failed]
+E358,-[WebSocketNetWork webSocketDidOpen:]
+E359,-[WebSocketNetWork webSocket:didReceiveMessage:]
+E360,ERROR | -[LWBuiltInScreenLockAuthLion <*>:] | Attempted to add an observer when already observing
+E361,"blued: unable to relinquishBluetoothPagingLockAndReply Error Domain=<*> Code=<*> ""(null)"""
+E362,tcp_connection_destination_perform_socket_connect <*> connectx to <*> failed: [<*>] Network is unreachable
+E363,nw_path_query_lqm Tried to query LQM on path with no interfaces
+E364,sigio_handler: sigio_handler_active != <*>
+E365,"CCFile::copyFile fileName is [<*>-02_13,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-02_13,<*>]-io80211Family-<*>.pcapng, dest <*>"
+E366,"CCFile::copyFile fileName is [<*>-02_13,<*>]<*>, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-02_13,<*>]<*>, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-02_13,<*>]=AuthFail:sts:5_rsn:0/OneStats//[<*>-02_13,<*>]<*>"
+E367,"CCFile::copyFile fileName is [<*>-02_13,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-02_13,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-02_13,<*>]=<*>[<*>-02_13,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E368,"CCFile::copyFile fileName is [<*>-02_13,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-02_13,<*>]-CCIOReporter-<*>.xml, dest <*>"
+E369,<*> deny file-read-data <*>
+E370,Extension remained dirty for too long after trying to exit. Killing.
+E371,"<*> [NetworkDefaults]: Error updating network defaults: Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>/configurations/pep/config/geo/<*>, NSErrorFailingURLKey=https://<*>/configurations/pep/config/geo/<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The request timed out.}"
+E372,XPC Activity invoked with state=<*>
+E373,Running <*> periodic task.
+E374,Killing auth hosts
+E375,Session <*> destroyed
+E376,hfs: mounted Recovery HD on device <*>
+E377,(Volume.Normal:<*>) volume:<*> ********** Bootstrapped Creating a default store:<*> SpotLoc:(null) SpotVerLoc:(null) occlude:<*> <*> HD
+E378,(ImportBailout.Error:<*>) Asked to exit for Diskarb
+E379,Logging disabled completely for device:<*>: <*> HD
+E380,hfs: unmount initiated on Recovery HD on device <*>
+E381,Finder(<*>) System Policy: deny file-write-create <*>
+E382,-[NETAWDManager reportStats:metricID:] AWDServerConnection newMetricContainerWithIdentifier failed for metric <*> server <*> not reporting:
+E383,moduleFromLegacyDefaults: <*>
+E384,Attempted search for modules of unknown type (<*>)
+E385,"Application App:""loginwindow"" asn:<*> pid:<*> refs=<*> @ <*> tried to be brought forward, but isn't in fPermittedFrontApps ( ( ""LSApplication:<*> pid=<*> <*>"")), so denying. : <*> SetFrontApplication() q=LSSession <*> queue"
+E386,"[cps/setfront] Failed setting the front application to loginwindow, psn <*> securitySessionID=<*>, err=-<*>"
+E387,ERROR | -[LWBuiltInScreenLockAuthLion <*>:] | Attempted to remove an observer when <*> observing
+E388,SecTaskLoadEntitlements failed error=<*>
+E389,[<*>] <<< FigDiskCacheRepository >>> fdcr_GetFileStats: stat failed for <*> err = <*>
+E390,[<*>] FigAgglomeratorSetObjectForKey signalled err=-<*> (kFigStringConformerError_ParamErr) (NULL key) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/LegibleOutput/FigAgglomerator.c line <*>
+E391,[<*>] <<<< Boss >>>> figPlaybackBossPrerollCompleted: unexpected preroll-complete notification
+E392,[<*>] <*> signalled err=-<*> (kFigBaseObjectError_Invalidated) (invalidated) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/Player/FigPlayer_Async.c line <*>
+E393,handle_will_sleep_auth_and_shield_windows: NULL shield_window (lock state: <*>)
+E394,GVA warning: addNewReferenceEntry_MMCO mmcoFunc1 not found requested <*> curr = <*>
+E395,GVA warning: addNewReferenceEntry_MMCO force release <*>
+E396,Sandbox: <*>(<*>) deny(<*>) file-read-data <*>
+E397,"NSURLSession/NSURLConnection HTTP load failed (kCFStreamErrorDomainSSL, <*>)"
+E398,"<<<< FigByteStream >>>> FigByteStreamStatsLogOneRead: ByteStream read of <*> bytes @ <*> took <*> secs. to complete, <*> reads >= <*> sec."
+E399,[<*>] <<<< IQ-CA >>>> piqca_setUsePreQueue: (<*>) rejecting report of layer being serviced - IQ has not yet begun to update
+E400,Failed to connect (<*>) outlet from (<*>) to (<*>): missing setter or instance variable
+E401,<*>(<*>) deny ipc-posix-sem SandboxingDetectionTest
+E402,[<*>] vtDecompressionDuctCreate signalled err=-<*> (err) (Could not select and open decoder instance) at <*> line <*>
+E403,Sandbox: <*> deny(<*>) ipc-posix-sem SandboxingDetectionTest
+E404,"[<*>] <<<< CRABS >>>> crabsFlumeConnectionToHostLost: [<*>] Byte flume reports connection to host lost. No error specified, using kCFURLErrorCannotConnectToHost."
+E405,"CCFile::copyFile fileName is [<*>-02_18,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-02_18,<*>]-io80211Family-<*>.pcapng, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-02_18,<*>]=AuthFail:sts:5_rsn:0/IO80211AWDLPeerManager//[<*>-02_18,<*>]-io80211Family-<*>.pcapng"
+E406,"CCFile::copyFile fileName is [<*>-02_18,<*>]<*>, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-02_18,<*>]<*>, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-02_18,<*>]=AuthFail:sts:5_rsn:0/OneStats//[<*>-02_18,<*>]<*>"
+E407,"CCFile::copyFile fileName is [<*>-02_18,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-02_18,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-02_18,<*>]=<*>[<*>-02_18,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E408,SysAdmChk: Throttling activity execution. memFlags:<*> thermalLevel:<*>
+E409,"[CardDAVPlugin-ERROR] <*> Error Domain=<*> Code=-<*> ""<*> request timed out."" UserInfo=<*>}, NSErrorFailingURLStringKey=<*>, NSErrorFailingURLKey=<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=<*> request timed out.}"
+E410,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller <*> Error Domain=<*> Code=-<*> ""<*> network connection was lost."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://xpcben%40gmail.com@<*>/carddav/v1/principals/xpcben%40gmail.com/, NSErrorFailingURLKey=https://xpcben%40gmail.com@<*>/carddav/v1/principals/xpcben%40gmail.com/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=<*> network connection was lost.}"
+E411,[CardDAVPlugin-ERROR] -getHomeInfo:[_controller containersAtURLs:{(
+E412,DEAD_PROCESS: <*> ttys000
+E413,Connecting to Dropbox on '<*>'
+E414,Connected to Dropbox on '<*>'.
+E415,Garcon is ready (<*> alive).
+E416,Invalidating watch set.
+E417,Watch set is now: {(
+E418,Garcon destroyed (<*> alive).
+E419,client <*> plug-in <*> election := <*>
+E420,"[QL] After retry, preview was from a different type for <*>"
+E421,[<*>] (Fig) signalled err=-<*>
+E422,[<*>] <*> signalled err=<*> (err) (FigScheduledReadRequestRead failed) at <*> line <*>
+E423,[<*>] videoMentorThreadCreateSampleBuffer signalled err=<*> (err) (FigSampleGeneratorCreateSampleBufferAtCursor failed) at <*> line <*>
+E424,_CGXRemoveWindowFromWindowMovementGroup: window <*> is not attached to window <*>
+E425,<<<< MediaValidator >>>> mv_ValidateRFC4281CodecId: Unrecognized codec <*>.(null). Failed codec specific check.
+E426,<<<< MediaValidator >>>> mv_LookupCodecSupport: Unrecognized codec <*>
+E427,[<*>] mv_LowLevelCheckIfVideoPlayableUsingDecoder signalled err=-<*> (kFigMediaValidatorError_VideoCodecNotSupported) (video codec <*>) at line <*>
+E428,payload Data <*>
+E429,[<*>] EAPOLControlAuthInfoIsValid(): Ignoring SaveCredentialsOnSuccessfulAuthentication since no credentials were specified
+E430,en0 START uid <*> gid <*>
+E431,en0: <*> User Mode
+E432,network changed: v4(en0-:<*>) v6(en0-:<*>:f140:<*>) DNS- Proxy-
+E433,"CCFile::copyFile fileName is [<*>-02_22,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-02_22,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-02_22,<*>]=<*>[<*>-02_22,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E434,"CCFile::copyFile fileName is [<*>-02_22,<*>]<*>, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-02_22,<*>]<*>, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-02_22,<*>]=AssocFail:sts:5_rsn:0/IO80211AWDLPeerManager//[<*>-02_22,<*>]<*>"
+E435,"CCFile::copyFile fileName is [<*>-02_22,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-02_22,<*>]-CCIOReporter-<*>.xml, dest <*>"
+E436,"CCFile::copyFile fileName is [<*>-02_22,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-02_22,<*>]-io80211Family-<*>.pcapng, dest <*>"
+E437,en0 EAP-PEAP: successfully authenticated
+E438,AirPort: RSN handshake complete on <*>
+E439,"CoreText: *** Unmapped ""\u1000\u1064\u102C"" <*>{name = <*> size = <*> matrix = <*> descriptor = <*>{attributes = <*> [<*>]>{type = <*> dict, count = <*>,"
+E440,wake time set <*> s
+E441,"newHeight=<*>,oldHeight=<*>"
+E442,ARPT: <*>: ARPT: Wake Reason: Wake on <*>
+E443,Configuration Notice:
+E444,"<*> scheduler returned false; however, this job is <*> seconds overdue. Running anyway."
+E445,"mDNSOffloadUserClient: GetKeepaliveData: tcp.info sysctl failed, err=<*>. <*> -> <*>"
+E446,ARPT: <*>: wl0: wl_update_tcpkeep_seq: mDNSOffloadUserClient::GetKeepaliveData failed
+E447,process <*>[<*>] caught causing excessive wakeups. Observed wakeups rate (per sec): <*>; Maximum permitted wakeups rate (per sec): <*>; Observation period: <*> seconds; Task lifetime number of wakeups: <*>
+E448,Invoking spindump for pid=<*> wakeups_rate=<*> duration=<*> because of excessive wakeups
+E449,Saved wakeups_resource.diag report for <*> version <*> (<*>) to <*>
+E450,AppleCameraGetProperties: SetPropertyNotificationPort status=<*>
+E451,"PBRequester failed with Error Error Domain=<*> Code=-<*> ""The network connection was lost."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>, NSErrorFailingURLKey=https://<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The network connection was lost.}"
+E452,failed to copy buffer for AID: <*> PID: <*>
+E453,en0 STOP
+E454,"CCFile::copyFile fileName is [<*>-03_12,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-03_12,<*>]-io80211Family-<*>.pcapng, dest <*>"
+E455,"CCFile::copyFile fileName is [<*>-03_12,<*>]<*>, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-03_12,<*>]<*>, dest <*>"
+E456,"CCFile::copyFile fileName is [<*>-03_12,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-03_12,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-03_12,<*>]=<*>[<*>-03_12,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E457,Service only ran for <*> seconds. Pushing respawn out by <*> seconds.
+E458,"ARPT: <*>: wl0: Beacon Loss Event, last RSSI[<*>]"
+E459,AirPort: Link Down on en0. Reason <*> (Disassociated due to inactivity).
+E460,setsockopt - IP_ADD_MEMBERSHIP error -<*> errno <*> (Can't assign requested address) group <*> on <*>
+E461,en0: DAD complete for <*> - duplicate found.
+E462,en0: manual intervention required!
+E463,[<*>] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: Avoiding unexpected additional FigPlayerAddToPlayQueue!
+E464,tcp_connection_destination_perform_socket_connect <*> connectx to <*> failed: [<*>] Can't assign requested address
+E465,"CCFile::copyFile fileName is [<*>-03_13,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-03_13,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-03_13,<*>]=<*>[<*>-03_13,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E466,"CCFile::copyFile fileName is [<*>-03_13,<*>]<*>, source <*> dest <*>"
+E467,"<*> [CountryConfiguration]: Could not determine current country code: Error Domain=<*> Code=-<*> ""<*> Internet connection appears to be offline."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>/pep/gcc, NSErrorFailingURLKey=https://<*>/pep/gcc, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=<*> Internet connection appears to be offline.}"
+E468,"en0: possible hardware address duplication detected, disabling IPv6 for interface."
+E469,[<*>] [Failed to refresh <*> (entity: SubscriptionInfo; id: <*> <x-coredata://DB05755C-483D-44B7-B93B-ED06E57FF420/SubscriptionInfo/p1> ; data: {
+E470,"CCFile::copyFile fileName is [<*>-03_15,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-03_15,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-03_15,<*>]=<*>[<*>-03_15,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E471,"CCFile::copyFile fileName is [<*>-03_15,<*>]<*>, source <*> dest <*>"
+E472,"CCFile::copyFile fileName is [<*>-03_15,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-03_15,<*>]-io80211Family-<*>.pcapng, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-03_15,<*>]=AuthFail:sts:5_rsn:0/IO80211AWDLPeerManager//[<*>-03_15,<*>]-io80211Family-<*>.pcapng"
+E473,tcp_connection_destination_perform_socket_connect <*> connectx to <*> failed: [<*>] No route to host
+E474,[<*>] [Coalescing failed operation [<*>; Sequence: 0>]]
+E475,"CCFile::copyFile fileName is [<*>-03_16,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-03_16,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-03_16,<*>]=<*>[<*>-03_16,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E476,"CCFile::copyFile fileName is [<*>-03_16,<*>]<*>, source <*> dest <*>"
+E477,"[CardDAVPlugin-ERROR] <*> Error Domain=<*> Code=-<*> ""<*> Internet connection appears to be offline."" UserInfo=<*>}, NSErrorFailingURLStringKey=<*>, NSErrorFailingURLKey=<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=<*> Internet connection appears to be offline.}"
+E478,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller <*>] Error Domain=<*> Code=-<*> ""<*> server with the specified hostname could not be found."" UserInfo=<*>}, NSErrorFailingURLStringKey=<*>, NSErrorFailingURLKey=<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=<*> server with the specified hostname could not be found.}"
+E479,network changed
+E480,"<*> [CountryConfiguration]: Could not determine current country code: Error Domain=NSURLErrorDomain Code=-<*> ""A server with the specified hostname could not be found."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>/pep/gcc, NSErrorFailingURLKey=https://<*>/pep/gcc, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}"
+E481,*** -[NSRecursiveLock unlock]: lock (<*> '<*> <*>') unlocked when not locked
+E482,*** Break on _NSLockError() to debug.
+E483,"CCFile::copyFile fileName is [<*>-03_18,<*>]<*>, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-03_18,<*>]<*>, dest <*>"
+E484,"CCFile::copyFile fileName is [<*>-03_18,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-03_18,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest <*>"
+E485,"CCFile::copyFile fileName is [<*>-03_18,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-03_18,<*>]-CCIOReporter-<*>.xml, dest <*>"
+E486,"CCFile::copyFile fileName is [<*>-03_19,<*>]<*>, source <*> dest <*>"
+E487,"CCFile::copyFile fileName is [<*>-03_19,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-03_19,<*>]-io80211Family-<*>.pcapng, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-03_19,<*>]=AuthFail:sts:2_rsn:0/IO80211AWDLPeerManager//[<*>-03_19,<*>]-io80211Family-<*>.pcapng"
+E488,"CCFile::copyFile fileName is [<*>-03_19,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-03_19,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-03_19,<*>]=<*>[<*>-03_19,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E489,Surface testing disallowed updates for <*> sequential attempts...
+E490,Surface test allowed updates after <*> attempts (<*> ms)
+E491,<*> ERROR: >aq> <*>: AQBuffer * <*> has enqueue count of <*>
+E492,Removing excessive log: <*>
+E493,[<*>] [WARNING: CalDAVAccountRefreshQueueableOperation :: inbox refresh failed]
+E494,"[<*>] [Account refresh failed with error: Error Domain=<*> Code=<*> ""(null)"" UserInfo=<*>, CalDAVErrFromRefresh=<*>, CoreDAVHTTPHeaders=<CFBasicHash <*> [<*>]>{type =<*> immutable dict, count =<*> <*>,"
+E495,Warning: I could not find the column named '<*>'.
+E496,Sandbox: <*> Sandbox: deny(<*>) .apple.WfileebK-read-data <*>
+E497,<*> deny(<*>) file-read-data <*>
+E498,SSaandbox:ndb ox: <*>(bKit(<*>) ) ddeennyy((<*>)) fifleile-re-raedad--ddaattaa <*>
+E499,"CCFile::copyFile fileName is [<*>-03_21,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-03_21,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-03_21,<*>]=<*>[<*>-03_21,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E500,"CCFile::copyFile fileName is [<*>-03_21,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-03_21,<*>]-io80211Family-<*>.pcapng, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-03_21,<*>]=AssocFail:sts:2_rsn:0/IO80211AWDLPeerManager//[<*>-03_21,<*>]-io80211Family-<*>.pcapng"
+E501,"CCFile::copyFile fileName is [<*>-03_21,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-03_21,<*>]-CCIOReporter-<*>.xml, dest <*>"
+E502,"CCFile::copyFile fileName is [<*>-03_21,<*>]<*>, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-03_21,<*>]<*>, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-03_21,<*>]=AuthFail:sts:5_rsn:0/IO80211AWDLPeerManager//[<*>-03_21,<*>]<*>"
+E503,time set +<*> s
+E504,[<*>] FigFileForkOpenMainByCFURL signalled err=<*> (errno) (open failed) at /Library/Caches/<*>/Sources/CoreMedia_frameworks/<*>/Sources/Platform/Darwin/DarwinFile.c line <*>
+E505,"[<*>] <<<< FigFile >>>> FigFileForkOpenMainByCFURL: opening url ""<*>"", path <*> options <*> failed errno <*> Resource temporarily unavailable"
+E506,Sandbox: <*>: WebKit(<*>) <*> file-reat(d-data98 /priv54) <*>
+E507,MessageTracer: load_domain_prefix_whitelist:<*>: Opening whitelist file: <*>
+E508,tcp_connection_tls_session_error_callback_imp <*> tcp_connection_tls_session_handle_read_error.<*> error <*>
+E509,"tcp_connection_get_statistics called with null connection, dumping backtrace:"
+E510,"CCFile::copyFile fileName is [<*>-04_06,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-04_06,<*>]-io80211Family-<*>.pcapng, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-04_06,<*>]=AssocFail:sts:2_rsn:0/IO80211AWDLPeerManager//[<*>-04_06,<*>]-io80211Family-<*>.pcapng"
+E511,"CCFile::copyFile fileName is [<*>-04_06,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-04_06,<*>]-CCIOReporter-<*>.xml, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-04_06,<*>]=AssocFail:sts:2_rsn:0/OneStats//[<*>-04_06,<*>]-CCIOReporter-<*>.xml"
+E512,"CCFile::copyFile fileName is [<*>-04_06,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-04_06,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-04_06,<*>]=<*>[<*>-04_06,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E513,network changed: Proxy
+E514,"CCFile::copyFile fileName is [<*>-04_08,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-04_08,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-04_08,<*>]=<*>[<*>-04_08,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E515,"CCFile::copyFile fileName is [<*>-04_08,<*>]<*>, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-04_08,<*>]<*>, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-04_08,<*>]=AuthFail:sts:2_rsn:0/IO80211AWDLPeerManager//[<*>-04_08,<*>]<*>"
+E516,"CCFile::copyFile fileName is [<*>-04_08,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-04_08,<*>]-io80211Family-<*>.pcapng, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-04_08,<*>]=AssocFail:sts:2_rsn:0/IO80211AWDLPeerManager//[<*>-04_08,<*>]-io80211Family-<*>.pcapng"
+E517,"CCFile::copyFile fileName is [<*>-04_08,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-04_08,<*>]-CCIOReporter-<*>.xml, dest <*>"
+E518,"CCFile::copyFile fileName is [<*>-04_11,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-04_11,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-04_11,<*>]=<*>[<*>-04_11,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E519,"CCFile::copyFile fileName is [<*>-04_11,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-04_11,<*>]-io80211Family-<*>.pcapng, dest <*>"
+E520,"CCFile::copyFile fileName is [<*>-04_11,<*>]<*>, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-04_11,<*>]<*>, dest <*>"
+E521,ImageIO: CGImageDestinationFinalize image destination does not have enough images
+E522,extension <*> -> <*>
+E523,"PM response took <*> ms (<*>, <*>)"
+E524,"CCFile::copyFile fileName is [<*>-04_12,<*>]<*>, source <*> dest <*>"
+E525,[<*>] figHttpRequestDidReceiveResponseCallback signalled err=-<*> (kFigHTTPError_Forbidden) (<*> Forbidden) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FigHTTP/FigHTTPRequestCFURLConnection.c line <*>
+E526,[<*>] HTTPRequest figHTTPRequestCreateErrorComment: encountered an error: HTTP <*>: Forbidden
+E527,[<*>] HTTPRequest figHttpRequestDidReceiveResponseCallback: received http response <*> (error -<*>) for <*>
+E528,[<*>] HTTPRequest figHTTPDumpFinalURLAndRemoteAddress: address <*> final url <*>
+E529,[<*>] clientHandledCustomURLCancel signalled err=-<*> (kFigHTTPError_ParamErr) (No matching request found) at <*> line <*>
+E530,*** -[AVAssetResourceLoadingRequest finishLoading] was sent to an instance of AVAssetResourceLoadingRequest that was already finished. Ignoring.
+E531,<*> ERROR: <*>: timed out after <*> (<*>); mMajorChangePending=<*>
+E532,Sandbox: Finder(<*>) System Policy: deny(<*>) file-write-create <*>
+E533,notify name <*> has been registered <*> times - this may be a leak
+E534,#<*> [<*>] found no caching servers
+E535,LaunchServices: Could not store lsd-identifiers file at <*>
+E536,Cocoa scripting error for <*>: four character codes must be four characters long.
+E537,.sdef warning for argument 'FileType' of command 'save' in suite 'Standard Suite': <*> is not a valid type name.
+E538,.sdef warning for argument '' of command 'reset' in suite '<*>': <*> is not a valid type name.
+E539,.sdef warning for attribute <*> of class <*> in suite <*>: <*> is not a valid type name.
+E540,.sdef warning for argument '' of command 'accept' in suite '<*> <*> <*>': <*> is not a valid type name.
+E541,.sdef warning for argument '' of command 'activate object' in suite '<*>': <*> is not a valid type name.
+E542,.sdef warning for argument '' of command 'can continue previous list' in suite '<*>': <*> is not a valid type name.
+E543,.sdef warning for argument '' of command 'check grammar' in suite '<*>': <*> is not a valid type name.
+E544,.sdef warning for argument '' of command 'check spelling' in suite '<*>': <*> is not a valid type name.
+E545,.sdef warning for argument '' of command <*> in suite '<*> <*> <*>': <*> is not a valid type name.
+E546,.sdef warning for argument '' of command '<*> <*>' in suite '<*> <*> <*>': <*> is not a valid type name.
+E547,.sdef warning for argument '' of command 'convert numbers to text' in suite 'Microsoft Word Suite': <*> is not a valid type name.
+E548,.sdef warning for argument '' of command 'count numbered items' in suite '<*>': <*> is not a valid type name.
+E549,.sdef warning for argument 'textEncoding' of command 'save as' in suite 'Microsoft Word Suite': 'unsigned integer' is not a valid type name.
+E550,.sdef warning for attribute <*> of class <*> in suite '<*>': <*> is not a valid type name.
+E551,.sdef warning for argument '' of command 'reset' in suite '<*> <*>': <*> is not a valid type name.
+E552,Using your own bundle identifier as an NSUserDefaults suite name does not make sense and will not work. Break on _NSUserDefaults_Log_Nonsensical_Suites to find this
+E553,[<*>] FigAtomStreamAdvanceToNextAtomWithType signalled err=-<*> (kFigAtomStream_BadLengthInAtom) (Atom had a bogus length) at /Library/Caches/<*>/Sources/CoreMedia_frameworks/<*>/Sources/Utilities/FigAtomStream.c line <*>
+E554,"[<*>] <<< FFR_Common >>> FigFormatReaderCreateForStreamReturningMatchingContainerLabelType: *** Could not find format reader for URL <*> path <*> extension ""mkv"" FileType '' MIMETYPE ""(null)"" SuggFileName ""(null)"" SuggNameExtension ""(null)"""
+E555,[<*>] FigFormatReaderCreateForStreamReturningMatchingContainerLabelType signalled err=-<*> (kFigFormatReaderError_FileNotRecognized) (Unrecognized content) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FormatHandlers/FigFormatReader_Common.c line <*>
+E556,Got xpc error message in libspindump client connection: Connection invalid
+E557,Service exited due to signal: Segmentation fault: <*>
+E558,"BUG in libdispatch client: kevent[EVFILT_MEMORYSTATUS] add: ""Operation not supported"" - <*>"
+E559,objc[<*>]: Class <*> is implemented in both <*> and <*> One of the two will be used. Which one is undefined.
+E560,Saved crash report for Finder[<*>] version <*> (<*>) to <*>
+E561,[QL] No sandbox token for request <*> it will probably fail
+E562,[QL] No sandbox token for thumbnail request <*> it will probably fail
+E563,QLStephen: Could not determine attribtues of file <*>
+E564,<*> : Hash <*> exists in contacts
+E565,<*> : AirDrop server enabled on port <*>
+E566,ARPT: <*>: AWDL Sync Enabled <*> data path state[<*>]
+E567,<*> : Bonjour advertise <*> started
+E568,IO80211AWDLMulticastPeer::transmitSuccess(): Alert. Expecting to receive tx status for sequence <*> got <*>
+E569,<*> : AirDrop server idle timeout
+E570,<*> : AirDrop server disabled
+E571,<*> : Terminate AirDrop P2P link
+E572,IO80211AWDLPeerManager::monitorAWDLState Disabling AWDL due to no services and no active sockets
+E573,"[<*>] HTTPRequest figHttpRequestDidFailCallback: Network error: domain=<*>, code=-<*>, Error Domain=<*> Code=-<*> ""?????????????"" UserInfo=<*> for http://<*>/stream/5wPghFxoaDQBdZdgIHMvgaFw2huL8GeX.mp4?yx=&refer=weibo_app&Expires=<*>&ssig=<*>&KID=unistore,video"
+E574,"[<*>] <<< CFByteFlume >>> FigCFHTTPReadResponse: [<*>] New network problem detected, error = Error Domain=kCFErrorDomainCFNetwork Code=-<*> ""?????????????"" UserInfo=<*>"
+E575,[<*>] <*> signalled err=<*> (err) (FigSampleGeneratorCreateSampleBufferAtCursor failed) at <*> line <*>
+E576,[<*>] <<<< CRABS >>>> crabsDoJump: [<*>] thread <*> crabsMoveFirehose failed for block <*>
+E577,"CCFile::copyFile fileName is [<*>-05_00,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-05_00,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-05_00,<*>]=<*>[<*>-05_00,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E578,"CCFile::copyFile fileName is [<*>-05_00,<*>]<*>, source <*> dest <*>"
+E579,"CCFile::copyFile fileName is [<*>-05_00,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-05_00,<*>]-CCIOReporter-<*>.xml, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-05_00,<*>]=AssocFail:sts:2_rsn:0/OneStats//[<*>-05_00,<*>]-CCIOReporter-<*>.xml"
+E580,[<*>] <<< CFByteFlume >>> fbf_TCPConnEventHandler: [<*>] tcp_connection failed during reconnection attempt: error = <*>
+E581,[<*>] <<< CFByteFlume >>> fbf_TCPConnEventHandler: [<*>] tcp_connection succeeded in reconnection attempt. Network problem appears to be resolved.
+E582,[<*>] <<< CFByteFlume >>> fbf_ResumeRetryAttempt: [<*>] Reconnection attempt already in progress. Leave it alone. (Unexpected race condition?)
+E583,SIO_CRABS siocrabsFinishUnlocked: abandoned stream; cancelling remaining requests
+E584,[<*>] <<<< CRABS >>>> crabsWaitForLoad: [<*>] Wait time out - -<*> (msRequestTimeout -<*>)
+E585,"Google Chrome[<*>] triggered unnest of range <*> of DYLD shared region in VM map <*> While not abnormal for debuggers, this increases system memory footprint until the target exits."
+E586,<*> ksinstall[<*>] [lvl=<*>] -[KeystoneInstallTool main] Google Software Update installer starting Installation.
+E587,<*> ksinstall[<*>] [lvl=<*>] -[KeystoneInstallBackend install] Google Software Update attempting to install.
+E588,NSWindow warning: adding an unknown subview: <*> Break on NSLog to debug.
+E589,Call stack:
+E590,<*> ksinstall[35632/0xa4388000] [lvl=<*>] -[KeystoneInstallBackend shouldInstallWithVersion:error:] Google Software Update found version that is the same or newer: <*>.
+E591,Using ticket store: <KSPersistentTicketStore:<*> store=<KSKeyedPersistentStore:<*>
+E592,Creating a new ticket...
+E593,Created ticket <*>
+E594,KSKeyedPersistentStore store directory does not exist. [<*> - <*> - '<*>']
+E595,KSPersistentTicketStore failed to load tickets. (productID: <*>) [<*> - '<*>'] (KSKeyedPersistentStore store directory does not exist. - <*> [<*>])
+E596,ksadmin cannot access the ticket store:<*>
+E597,Errors logged by ksadmin: KSKeyedPersistentStore store directory does not exist. [<*> - <*> - '<*>']
+E598,[ChromeExistion Version:<*>]
+E599,ChromeExistion main linkUrl = <*>
+E600,ChromeExistion main isUndetectWithCommand = <*>
+E601,ChromeExistion main isBrowserDetect = <*>
+E602,the url = <*>
+E603,after trim url = <*>
+E604,url host = <*>
+E605,ChromeExistion main isUndetectWebsite = <*>
+E606,ChromeExistion main strSendMsg = <*>
+E607,Caching encoded userInfo to use until we are marked dirty again (<*> #<*>)
+E608,Returning cached encoded userInfo (<*> #<*>)
+E609,[<*>] <*> >>> <*>: [<*>] dead connection? returning <*> for bandwidth and clearing history
+E610,"[<*>] <<< FFR_Common >>> FigFormatReaderCreateForStreamReturningMatchingContainerLabelType: *** Could not create format reader for URL http://<*>/stream/5wPghFxoaDQBdZdgIHMvgaFw2huL8GeX.mp4?yx=&refer=weibo_app&Expires=<*>&ssig=<*>&KID=unistore,video FileType '????' MIMETYPE video/mp4 SuggFileName (null) instantiationError = -<*>"
+E611,[<*>] FigFormatReaderCreateForStreamReturningMatchingContainerLabelType signalled err=-<*> (instantiationError) (Error creating FormatReader) at <*> line <*>
+E612,Skipping STATUS for <*> because CHECK failed with error: (null)
+E613,Skipping STATUS for Deleted Messages because CHECK failed with error: (null)
+E614,"LSCopyApplicationURLsForBundleIdentifier error:Error Domain=NSOSStatusErrorDomain Code=-<*> ""kLSApplicationNotFoundErr: E.g. no application claims the file"""
+E615,[<*>] FigDCP_GetCacheFileVersion signalled err=-<*> (kFigDiskCacheProviderError_InvalidCacheFile) (unsupported file version) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FigByteStreamPrototypes/FigLimitedDiskCacheProvider.c line <*>
+E616,"tcp_connection_destination_write_setup_notsent_lowat <*> disabling low latency, setsockopt TCP_NOTSENT_LOWAT to <*> on fd <*> failed: [<*>] Invalid argument, dumping backtrace:"
+E617,[<*>] figHttpRequestDidReceiveResponseCallback signalled err=-<*> (kFigHTTPError_FileNotFound) (<*> File Not Found) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FigHTTP/FigHTTPRequestCFURLConnection.c line <*>
+E618,[<*>] HTTPRequest figHTTPRequestCreateErrorComment: encountered an error: HTTP <*>: File Not Found
+E619,*** WebKit discarding exception: <NSRangeException> *** -[__NSArrayM objectAtIndex:]: index <*> beyond bounds for empty array
+E620,"handle_will_sleep_auth_and_shield_windows: Ordering out authw <*>(<*>), shield <*>(<*>) (lock state: <*>)"
+E621,disable_update_timeout: UI updates were forcibly disabled by application <*> for over <*> seconds. Server has re-enabled them.
+E622,common_reenable_update: UI updates were finally reenabled by application <*> after <*> seconds [<*>] (server forcibly re-enabled them after <*> seconds [<*>.00fps])
+E623,"CCFile::copyFile fileName is [<*>-05_11,<*>]<*>, source <*> dest <*>"
+E624,No items found in keychain
+E625,Reverting sleep with relative wake
+E626,RTC: Alarm <*> sleep <*>
+E627,NSFileSandboxingRequestRelatedItemExtension: an error was received from pboxd instead of a token. Domain: <*> code: <*>
+E628,+[NSFileCoordinator addFilePresenter:] could not get a sandbox extension. primaryPresentedItemURL: <*> presentedItemURL: file:////Users/xpc/Library/Group%20Containers/UBF8T346G9.Office/msoclip1/01/clip<*>
+E629,"CCFile::copyFile fileName is [<*>-05_14,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-05_14,<*>]-io80211Family-<*>.pcapng, dest <*>"
+E630,"CCFile::copyFile fileName is [<*>-05_14,<*>]<*>, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-05_14,<*>]<*>, dest <*>"
+E631,"CCFile::copyFile fileName is [<*>-05_14,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-05_14,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-05_14,<*>]=<*>[<*>-05_14,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E632,"CCFile::copyFile fileName is [<*>-05_16,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-05_16,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-05_16,<*>]=<*>[<*>-05_16,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E633,"CCFile::copyFile fileName is [<*>-05_16,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-05_16,<*>]-io80211Family-<*>.pcapng, dest <*>"
+E634,"CCFile::copyFile fileName is [<*>-05_16,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-05_16,<*>]-CCIOReporter-<*>.xml, dest <*>"
+E635,"service_resolve_router_complete <*>: ARP failed, arp_client_transmit(<*>) failed, Network is down (<*>)"
+E636,Unrecognized XSSimpleTypeDefinition: OneOff
+E637,childFrame with no value: <*> EWSMailboxTypeTypeDefinition:__NSCFString (Inlined Arrays: (null))
+E638,"CCFile::copyFile fileName is [<*>-05_17,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-05_17,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-05_17,<*>]=<*>[<*>-05_17,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E639,"CCFile::copyFile fileName is [<*>-05_17,<*>]<*>, source <*> dest <*>"
+E640,ERROR: send_all(<*>) wrote -<*> of <*> errno <*> (Broken pipe)
+E641,"CCFile::copyFile fileName is [<*>-05_19,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-05_19,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-05_19,<*>]=<*>[<*>-05_19,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E642,"CCFile::copyFile fileName is [<*>-05_19,<*>]<*>, source <*> dest <*>"
+E643,"CCFile::copyFile fileName is [<*>-05_19,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-05_19,<*>]-CCIOReporter-<*>.xml, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-05_19,<*>]=AuthFail:sts:5_rsn:0/OneStats//[<*>-05_19,<*>]-CCIOReporter-<*>.xml"
+E644,[HID] [MT] MTSimpleHIDManager::deviceDidBootload device bootloaded
+E645,"select(<*>, <*> 0L, 0L, &<*>) error: Bad file descriptor"
+E646,setup(?:obsolete) failed rcode=<*>
+E647,"CCFile::copyFile fileName is [<*>-05_23,<*>]<*>, source <*> dest <*>"
+E648,"CCFile::copyFile fileName is [<*>-05_23,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-05_23,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-05_23,<*>]=<*>[<*>-05_23,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E649,"<*> <*>/0x7fff79824000] [lvl=<*>] -[FetchDelegate fetcher:failedWithError:] Fetcher generated error: Error Domain=<*> Code=-<*> ""<*> Internet connection appears to be offline."" UserInfo=<*>}, <*> _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=<*> Internet connection appears to be offline.}"
+E650,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSOutOfProcessFetcher(PrivateMethods) helperDidTerminate:] The Internet connection appears to be offline. [NSURLErrorDomain:-<*>] (The Internet connection appears to be offline. [kCFErrorDomainCFNetwork:-<*>])
+E651,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSServerUpdateRequest(PrivateMethods) fetcher:failedWithError:] KSServerUpdateRequest fetch failed. (productID: <*>) [<*> - '<*>=<*>&cup2key=<*>'] (The Internet connection appears to be offline. [NSURLErrorDomain:-<*>])
+E652,<*> GoogleSoftwareUpdateAgent[36436/0x7000002a0000] [lvl=<*>] -[KSUpdateCheckAction(KSServerUpdateRequestDelegate) startFallBackForRequest:] KSUpdateCheckAction running fallback KSServerUpdateRequest: <*>
+E653,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSOutOfProcessFetcher(PrivateMethods) helperDidTerminate:] KSOutOfProcessFetcher fetch ended for URL: <*>
+E654,ARPT: <*>: wl0: leaveModulePoweredForOffloads: Wi-Fi will turn off.
+E655,ARPT: <*>: AirPort_Brcm43xx::syncPowerState: WWEN[disabled]
+E656,"ARPT: <*>: ChangeVCO => vco:<*>, xtalF:<*>, frac: <*> ndivMode: <*> ndivint: <*>"
+E657,ARPT: <*>: Data written into the <*>: <*>
+E658,ARPT: <*>: Data written into the <*> (Fractional): <*>
+E659,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller <*>] Error Domain=<*> Code=-<*> ""<*> Internet connection appears to be offline."" UserInfo=<*>}, NSErrorFailingURLStringKey=<*>, NSErrorFailingURLKey=<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=<*> Internet connection appears to be offline.}"
+E660,[Warning] Broadcasting no devices for account IDSDAccount: <*> [Service: IDSDService: <*> [Identifier: <*> Display Name: ScreenSharing Topic: <*> Service: <*> Protocol: <*>] Login: <*> UniqueID: <*> Account Type: <*> Registration: <*> Registered: YES Linked Accounts: <*>] even though we have some
+E661,"CCFile::copyFile fileName is [<*>-06_08,<*>]<*>, source <*> dest <*>"
+E662,Unknown class FRToolbar in Interface Builder file at path <*>.
+E663,-[PushServiceStoreDispatch getEnabledMediaTypesWithReply:]
+E664,NSScanner: nil string argument
+E665,-[NETPowerManager powerPolicyForTimeslot:workload:] failed to find policy for workload <*> timeslot <*> / <*>
+E666,"code validation failed in the process of getting signing information: Error Domain=NSOSStatusErrorDomain Code=<*> ""(null)"" UserInfo=<*>}"
+E667,"CCFile::copyFile fileName is [<*>-06_12,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-06_12,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-06_12,<*>]=<*>[<*>-06_12,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E668,"CCFile::copyFile fileName is [<*>-06_12,<*>]<*>, source <*> dest <*>"
+E669,EWSGetItemResponseType returned no results; the request may have timed out.
+E670,DHCP en0: INIT transmit failed
+E671,"CCFile::copyFile fileName is [<*>-06_14,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-06_14,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-06_14,<*>]=<*>[<*>-06_14,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E672,"CCFile::copyFile fileName is [<*>-06_14,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-06_14,<*>]-io80211Family-<*>.pcapng, dest <*>"
+E673,"CCFile::copyFile fileName is [<*>-06_14,<*>]<*>, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-06_14,<*>]<*>, dest <*>"
+E674,"CCFile::copyFile fileName is [<*>-06_16,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-06_16,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-06_16,<*>]=<*>[<*>-06_16,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E675,"CCFile::copyFile fileName is [<*>-06_16,<*>]<*>, source <*> dest <*>"
+E676,[<*>] [Account xpc_ben@<*>.com@https://<*>/caldav/principals/users/xpc_ben%<*>.com/ timed out when executing operation: <*>; Sequence: 0>]
+E677,-[PVTextSearchIndexManager indexForContainer:forSearchBasis:]: elapsed time = <*>
+E678,"CCFile::copyFile fileName is [<*>-07_00,<*>]<*>, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-07_00,<*>]<*>, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-07_00,<*>]=AuthFail:sts:5_rsn:0/IO80211AWDLPeerManager//[<*>-07_00,<*>]<*>"
+E679,"CCFile::copyFile fileName is [<*>-07_00,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-07_00,<*>]-CCIOReporter-<*>.xml, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-07_00,<*>]=AuthFail:sts:5_rsn:0/OneStats//[<*>-07_00,<*>]-CCIOReporter-<*>.xml"
+E680,"CCFile::copyFile fileName is [<*>-07_00,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-07_00,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-07_00,<*>]=<*>[<*>-07_00,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E681,"CCFile::copyFile fileName is [<*>-07_06,<*>]<*>, source <*> dest <*>"
+E682,"CCFile::copyFile fileName is [<*>-07_07,<*>]<*>, source <*> dest <*>"
+E683,realpath() returned NULL for <*>
+E684,Could not get event name for stream/token: <*>: <*>: Request for stale data
+E685,CoreAnimation: failed to receive fence reply: <*>
+E686,CoreAnimation: failed to send fence reply: <*>
+E687,"(UID <*>) Found <*> plugin types, <*> plugins"
+E688,__mDNSGetRemoteMAC_block_invoke: Mach communication failed: <*> (os/kern) <*>
+E689,dynamic_cast error <*>: One or more of the following type_info's has hidden visibility. They should all have public visibility. <*> <*>.
+E690,Sandbox: QuickLookSatelli(<*>) deny(<*>) file-issue-extension <*>
+E691,Failed to obtain sandbox extension for path=<*> Errno:<*>
+E692,__net_helper_get_connection_block_invoke_3 could not connect to networkd
+E693,"__nw_path_evaluator_start_helper_connection_block_invoke net_helper_path_evaluation_start callback failed, dumping backtrace:"
+E694,"nw_path_evaluator_start_helper_connection net_helper_path_evaluation_start failed, dumping backtrace:"
+E695,Service exited due to signal: Killed: <*>
+E696,box: <*>(<*>) deny(<*>) file-read-data <*>
+E697,NSAllowAppKitWeakReferences=<*>
+E698,ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to <*>
+E699,Unknown class DocsUINewTemplateItemBox in Interface Builder file at path <*>.
+E700,"*** Assertion failure in +[LUTextAccessor rangeOfTermInString:containingOffset:language:partOfSpeech:], <*>"
+E701,Lookup: Unhandled exception 'NSInternalInconsistencyException' caught in -[LULookupDefinitionModule lookupAnimationControllerForString:range:options:originProvider:inView:]
+E702,USER_PROCESS: <*> ttys000
+E703,Metadata.framework [Error]: void _MDItemMarkAsUsedForPath(CFStringRef): was called with a NULL path
+E704,INSTALLED:<*> <*>(<*>) <*>
+E705,UNINSTALLED:<*> <*>(<*>) <*>
+E706,"notice USBMuxBonjourDeviceListenerCreate: LOCKDOWN_V2_BONJOUR_SERVICE_NAME is _apple-mobdev2._tcp,<*>"
+E707,Unknown class GPUTesselationSliderCell in Interface Builder file.
+E708,Mac Agent inited !!!
+E709,schedule invalidation <*> error: lost transport connection (<*>)>
+E710,Uncommited CATransaction. Set CA_DEBUG_TRANSACTIONS=<*> in environment to debug.
+E711,-[MMCoreTextView(Drawing) batchDrawData:]@<*>: Conversion error: some text may not be rendered
+E712,"[<*>] <<< FFR_Common >>> FigFormatReaderCreateForStreamReturningMatchingContainerLabelType: *** Could not find format reader for URL <*> path <*> extension <*> FileType '' MIMETYPE ""(null)"" SuggFileName ""(null)"" SuggNameExtension ""(null)"""
+E713,SSandbandbox: ox: <*>(le.WebKit(<*>) <*>) deny(deny(<*>) <*>) filee--rreaead-data <*> /osts
+E714,"zip importer encountered an error (-<*>) scanning ""<*>""."
+E715,"CCFile::copyFile fileName is [<*>-08_01,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-08_01,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-08_01,<*>]=<*>[<*>-08_01,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E716,"CCFile::copyFile fileName is [<*>-08_01,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-08_01,<*>]-io80211Family-<*>.pcapng, dest <*>"
+E717,"CCFile::copyFile fileName is [<*>-08_01,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-08_01,<*>]-CCIOReporter-<*>.xml, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-08_01,<*>]=DeauthInd:sts:0_rsn:7/OneStats//[<*>-08_01,<*>]-CCIOReporter-<*>.xml"
+E718,"CCFile::copyFile fileName is [<*>-08_01,<*>]<*>, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-08_01,<*>]<*>, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-08_01,<*>]=AssocFail:sts:2_rsn:0/OneStats//[<*>-08_01,<*>]<*>"
+E719,"CCFile::copyFile fileName is [<*>-08_02,<*>]<*>, source <*> dest <*>"
+E720,"CCFile::copyFile fileName is [<*>-08_02,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-08_02,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-08_02,<*>]=<*>[<*>-08_02,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E721,"<*> [LogMessageLogging]: <*> - Request to send LogMessages of count (<*>) failed with Error: Error Domain=NSURLErrorDomain Code=-<*> ""The network connection was lost."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>/a/v<*>/use, NSErrorFailingURLKey=https://<*>/a/v<*>/use, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The network connection was lost.}"
+E722,"<*> [LogMessageLogging]: <*> - Request to send LogMessages of count (<*>) failed with Error: Error Domain=NSURLErrorDomain Code=-<*> ""A server with the specified hostname could not be found."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>/a/v<*>/use, NSErrorFailingURLKey=https://<*>/a/v<*>/use, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}"
+E723,"CCFile::copyFile fileName is [<*>-08_05,<*>]<*>, source <*> dest <*>"
+E724,StopHardwareStream
+E725,[<*>] <*> >>>> -[<*> _removePropertyListeners]: Removing alive observer for device <*> [VPAUAggregateAudioDevice-<*>][VPAUAggregateAudioDevice-<*>]> failed (<*>)
+E726,[<*>] <*> -[<*> _removePropertyListeners]: Removing data source observer for device <*>: <*> [<*>][<*>]<*> failed (<*>)
+E727,CoreAnimation: context hosting changed while locked!
+E728,process WeChat[<*>] caught causing excessive wakeups. EXC_RESOURCE supressed due to audio playback
+E729,<MMSplitView: <*>: the delegate <MMMainViewController: <*> was sent -splitView:resizeSubviewsWithOldSize: and left the arranged view frames in an inconsistent state:
+E730,Split view bounds: <*>
+E731,Arranged view frame: <*>
+E732,"The outer edges of the arranged view frames are supposed to line up with the split view's bounds' edges. NSSplitView is working around the problem, perhaps at the cost of more redrawing. (This message is only logged once per NSSplitView.)"
+E733,"CCFile::copyFile fileName is [<*>-08_07,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-08_07,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-08_07,<*>]=<*>[<*>-08_07,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E734,"CCFile::copyFile fileName is [<*>-08_07,<*>]<*>, source <*> dest <*>"

@@ -1,0 +1,355 @@
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:77: SyntaxWarning: invalid escape sequence '\['
+  "log_format": "<Date> <Time> <Level> \[<Process>\] <Component>: <Content>",
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:93: SyntaxWarning: invalid escape sequence '\['
+  "log_format": "<Date> <Time> - <Level>  \[<Node>:<Component>@<Id>\] - <Content>",
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:117: SyntaxWarning: invalid escape sequence '\['
+  "log_format": "<Label> <Timestamp> <Date> <User> <Month> <Day> <Time> <Location> <Component>(\[<PID>\])?: <Content>",
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:125: SyntaxWarning: invalid escape sequence '\['
+  "log_format": "<Month> <Date> <Time> <Level> <Component>(\[<PID>\])?: <Content>",
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:133: SyntaxWarning: invalid escape sequence '\|'
+  "log_format": "<Time>\|<Component>\|<Pid>\|<Content>",
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:141: SyntaxWarning: invalid escape sequence '\['
+  "log_format": "\[<Time>\] \[<Level>\] <Content>",
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:149: SyntaxWarning: invalid escape sequence '\['
+  "log_format": "\[<Time>\] <Program> - <Content>",
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:161: SyntaxWarning: invalid escape sequence '\['
+  "log_format": "<Date> <Day> <Time> <Component> sshd\[<Pid>\]: <Content>",
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:169: SyntaxWarning: invalid escape sequence '\['
+  "log_format": "<Logrecord> <Date> <Time> <Pid> <Level> <Component> \[<ADDR>\] <Content>",
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:177: SyntaxWarning: invalid escape sequence '\['
+  "log_format": "<Month>  <Date> <Time> <User> <Component>\[<PID>\]( \(<Address>\))?: <Content>",
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:193: SyntaxWarning: invalid escape sequence '\['
+  "log_format": "\[<ID>\]\[<Process>\] <Content>",
+/Users/dengdan/Downloads/coding/code/LUNAR/LUNAR/config.py:201: SyntaxWarning: invalid escape sequence '\['
+  "log_format": "\[<Time>\] <Content>",
+Start to parse logs
+[PARAM]: pad_query: False
+[PARAM]: add_skip_sim: False
+[PARAM]: cluster_method: TopKToken
+[PARAM]: cluster_topk: 3
+[PARAM]: sample_method: lcu_sampling
+[PARAM]: lcu_sample_size: 3
+[PARAM]: lcu_lamb: 0.6
+Save dir: ./saved_results/LUNAR-single
+Input dir: ././datasets/Proxifier
+Output dir: ./saved_results/LUNAR-single/Proxifier
+# Variable Examples: 
+- `/var/www/html/xxx` -> `{directory}`
+- `/var/lib/zookeeper/log.000000001` -> `{file}`
+- `blk_-1234567832142354978` -> `{blk_id}`
+- `com.huawei.health.manager.Service@32a6bf8` -> `{api}`
+- `2017-07-02 15:46:40.536` -> `{time}`
+- `192.168.0.1:8008` -> `{ip_or_url}`
+
+======================== Prompt ========================
+VarExam
+# Basic Requirements:
+- I will provide multiple log messages, each delimited by backticks.
+- You must identify and extract all dynamic variables in each log with {placeholder} and output static log templates.
+- Identify the semantics of variables and compare the differences between logs to identify potential dynamic variables if they belong to the same template.
+- Preserve any dynamic variables already marked by `<*>` or `{placeholder}`.
+- Pay attention to the slightly different strings among logs, which have high possibility to be dynamic variable.
+- Do not convert non-variables, especially when only one log is presented in the group.
+# Advices on variables:
+- Common variables: numbers, IP addresses, URLs, file paths, directories, hex values, usernames, etc.
+- Full directory with filename, complex url with server address or domain should be recognize as one variable.
+# Advices on non-variables:
+- Error messages/types, java exceptions, detailed commands or interrupted messages are NOT dynamic variables as they contain important information.
+- Specific actions or status words are NOT dynamic variables.
+# Variable Examples: 
+- `/var/www/html/xxx` -> `{directory}`
+- `/var/lib/zookeeper/log.000000001` -> `{file}`
+- `blk_-1234567832142354978` -> `{blk_id}`
+- `com.huawei.health.manager.Service@32a6bf8` -> `{api}`
+- `2017-07-02 15:46:40.536` -> `{time}`
+- `192.168.0.1:8008` -> `{ip_or_url}`
+# Output Constraints: 
+- For each log line, output corresponding log template starting with LogTemplate[idx], no other line break. 
+- Each input log's template is delimited by backticks. 
+
+======================== Prompt ========================
+Parsing file: ././datasets/Proxifier/Proxifier_full.log_structured.csv
+Clustering load data
+Clustering add regex before preprocess
+Clustering by log length: 9
+Clustering by log length: [10227, 3884, 305, 3034, 3294, 14, 329, 230, 3]
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 10227/10227/10227 Logs. Last cluster logs: 10227
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 3884/3884/3884 Logs. Last cluster logs: 3884
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 305/305/305 Logs. Last cluster logs: 305
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 3034/3034/3034 Logs. Last cluster logs: 3034
+--- Finished 2nd Level Clustering by top-3 tokens: 2 clusters, Total/Min/Max: 3294/9/3285 Logs. Last cluster logs: 9
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 14/14/14 Logs. Last cluster logs: 14
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 329/329/329 Logs. Last cluster logs: 329
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 230/230/230 Logs. Last cluster logs: 230
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 3/3/3 Logs. Last cluster logs: 3
+Clustering (min_cluster_size=100) by length and 1st 3 tokens: 10 clusters
+Clustering results: [10227, 3884, 305, 3034, 3285, 9, 14, 329, 230, 3]
+Iteration 0
+Sample 3 from current logs bucket: ID: 0, Len: 6, Bucket Size: 10227, Total Buckets: 10
+Sampling from 1 logs, Sim Level: 1, MaxSim to anchor: 0.6667. Anchor: `<*> open through proxy <*> HTTPS`, MaxSim Log: `<*> open through proxy <*> SOCKS5`.
+	============  Query  ====================
+	Log[1]: `<*> open through proxy <*> HTTPS`
+	Log[2]: `<*> open through proxy <*> SOCKS5`
+total_query_times = 1
+total_tokens_consumed = 522
+	============ Response ====================
+LogTemplate[1]: `<*> open through proxy <*> {protocol}`  
+LogTemplate[2]: `<*> open through proxy <*> {protocol}`
+	============ PostProcess ====================
+	Post Template: `<*> open through proxy <*>`
+	Post Template: `<*> open through proxy <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> open through proxy <*>
+[UpdateBucket] Logs: This iter found: 10227, total: 10227/21320, remain: 11093. 
+[UpdateBucket] Buckets: Checked 1 ([0]), Parent Bucket size: 10227 -> 0, remain buckets: 9
+Update Success: Time for one update logs: 0.1718900203704834, template `<*> open through proxy <*>`
+========================================================================================
+
+
+Iteration 1
+Sample 3 from current logs bucket: ID: 1, Len: 10, Bucket Size: 3884, Total Buckets: 10
+Sampling from 958 logs, Sim Level: 5, MaxSim to anchor: 0.8750. Anchor: `<*> close, 0 bytes sent, 0 bytes received, lifetime <*>`, MaxSim Log: `<*> close, 0 bytes sent, 0 bytes received, lifetime 00:01`.
+	============  Query  ====================
+	Log[1]: `<*> close, 0 bytes sent, 0 bytes received, lifetime <*>`
+	Log[2]: `<*> close, 952 bytes sent, 782 bytes received, lifetime 00:18`
+	Log[3]: `<*> close, 731 bytes sent, 313 bytes received, lifetime 00:08`
+total_query_times = 2
+total_tokens_consumed = 1151
+	============ Response ====================
+LogTemplate[1]: `<*> close, {bytes_sent} bytes sent, {bytes_received} bytes received, lifetime {lifetime}`
+LogTemplate[2]: `<*> close, {bytes_sent} bytes sent, {bytes_received} bytes received, lifetime {lifetime}`
+LogTemplate[3]: `<*> close, {bytes_sent} bytes sent, {bytes_received} bytes received, lifetime {lifetime}`
+	============ PostProcess ====================
+	Post Template: `<*> close, <*> bytes sent, <*> bytes received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes sent, <*> bytes received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes sent, <*> bytes received, lifetime <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> close, <*> bytes sent, <*> bytes received, lifetime <*>
+[UpdateBucket] Logs: This iter found: 3884, total: 14111/21320, remain: 7209. 
+[UpdateBucket] Buckets: Checked 1 ([1]), Parent Bucket size: 3884 -> 0, remain buckets: 8
+Update Success: Time for one update logs: 0.08479499816894531, template `<*> close, <*> bytes sent, <*> bytes received, lifetime <*>`
+========================================================================================
+
+
+Iteration 2
+Sample 3 from current logs bucket: ID: 4, Len: 14, Bucket Size: 3285, Total Buckets: 10
+Sampling from 3165 logs, Sim Level: 5, MaxSim to anchor: 0.8182. Anchor: `<*> close, 1036 bytes (<*> <*>) sent, 34151 bytes (<*> <*>) received, lifetime <*>`, MaxSim Log: `<*> close, 1036 bytes (<*> <*>) sent, 13347 bytes (<*> <*>) received, lifetime <*>`.
+	============  Query  ====================
+	Log[1]: `<*> close, 1036 bytes (<*> <*>) sent, 34151 bytes (<*> <*>) received, lifetime <*>`
+	Log[2]: `<*> close, 5851 bytes (<*> <*>) sent, 426560 bytes (416 <*>) received, lifetime 04:01`
+	Log[3]: `<*> close, 365607 bytes (357 <*>) sent, 30452 bytes (<*> <*>) received, lifetime 01:38:48`
+total_query_times = 3
+total_tokens_consumed = 1850
+	============ Response ====================
+LogTemplate[1]: <*> close, {bytes_sent} bytes (<*> <*>) sent, {bytes_received} bytes (<*> <*>) received, lifetime <*>  
+LogTemplate[2]: <*> close, {bytes_sent} bytes (<*> <*>) sent, {bytes_received} bytes ({number} <*>) received, lifetime {time}  
+LogTemplate[3]: <*> close, {bytes_sent} bytes ({number} <*>) sent, {bytes_received} bytes (<*> <*>) received, lifetime {time}
+	============ PostProcess ====================
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>
+[UpdateBucket] Logs: This iter found: 3294, total: 17405/21320, remain: 3915. 
+[UpdateBucket] Buckets: Checked 2 ([4, 5]), Parent Bucket size: 3294 -> 0, remain buckets: 6
+Update Success: Time for one update logs: 0.08014488220214844, template `<*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>`
+========================================================================================
+
+
+Iteration 3
+Sample 3 from current logs bucket: ID: 3, Len: 12, Bucket Size: 3034, Total Buckets: 10
+Sampling from 2452 logs, Sim Level: 6, MaxSim to anchor: 0.8182. Anchor: `<*> close, 1228 bytes (<*> <*>) sent, 0 bytes received, lifetime <*>`, MaxSim Log: `<*> close, 1165 bytes (<*> <*>) sent, 0 bytes received, lifetime <*>`.
+	============  Query  ====================
+	Log[1]: `<*> close, 1228 bytes (<*> <*>) sent, 0 bytes received, lifetime <*>`
+	Log[2]: `<*> close, 156 bytes sent, 184933 bytes (180 <*>) received, lifetime 00:01`
+	Log[3]: `<*> close, 446 bytes sent, 195160 bytes (190 <*>) received, lifetime 00:59`
+total_query_times = 4
+total_tokens_consumed = 2516
+	============ Response ====================
+LogTemplate[1]: `<*> close, {bytes_sent} bytes sent, {bytes_received} bytes ({received_packets}) received, lifetime {lifetime}`
+LogTemplate[2]: `<*> close, {bytes_sent} bytes sent, {bytes_received} bytes ({received_packets}) received, lifetime {lifetime}`
+LogTemplate[3]: `<*> close, {bytes_sent} bytes sent, {bytes_received} bytes ({received_packets}) received, lifetime {lifetime}`
+	============ PostProcess ====================
+	Post Template: `<*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>
+[UpdateBucket] Logs: This iter found: 1887, total: 19292/21320, remain: 2028. 
+[UpdateBucket] Buckets: Checked 1 ([3]), Parent Bucket size: 3034 -> 1147, remain buckets: 6
+Update Success: Time for one update logs: 0.06992697715759277, template `<*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>`
+========================================================================================
+
+
+Iteration 4
+Sample 3 from current logs bucket: ID: 3, Len: 12, Bucket Size: 1147, Total Buckets: 10
+Sampling from 968 logs, Sim Level: 6, MaxSim to anchor: 0.8182. Anchor: `<*> close, 1228 bytes (<*> <*>) sent, 0 bytes received, lifetime <*>`, MaxSim Log: `<*> close, 1165 bytes (<*> <*>) sent, 0 bytes received, lifetime <*>`.
+	============  Query  ====================
+	Log[1]: `<*> close, 1228 bytes (<*> <*>) sent, 0 bytes received, lifetime <*>`
+	Log[2]: `<*> close, 485553 bytes (474 <*>) sent, 946 bytes received, lifetime 00:19`
+	Log[3]: `<*> close, 166182 bytes (162 <*>) sent, 829 bytes received, lifetime <*>`
+total_query_times = 5
+total_tokens_consumed = 3183
+	============ Response ====================
+LogTemplate[1]: `<*> close, {bytes_sent} bytes ({sent_packets} <*>) sent, {bytes_received} bytes received, lifetime <*>`  
+LogTemplate[2]: `<*> close, {bytes_sent} bytes ({sent_packets} <*>) sent, {bytes_received} bytes received, lifetime {lifetime}`  
+LogTemplate[3]: `<*> close, {bytes_sent} bytes ({sent_packets} <*>) sent, {bytes_received} bytes received, lifetime <*>`
+	============ PostProcess ====================
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>
+[UpdateBucket] Logs: This iter found: 1147, total: 20439/21320, remain: 881. 
+[UpdateBucket] Buckets: Checked 1 ([3]), Parent Bucket size: 1147 -> 0, remain buckets: 5
+Update Success: Time for one update logs: 0.026105642318725586, template `<*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>`
+========================================================================================
+
+
+Iteration 5
+Sample 3 from current logs bucket: ID: 7, Len: 16, Bucket Size: 329, Total Buckets: 10
+Sampling from 5 logs, Sim Level: 2, MaxSim to anchor: 0.9167. Anchor: `<*> error : Could not connect to proxy <*> - Could not resolve <*> error 11001`, MaxSim Log: `dshytnh:80 error : Could not connect to proxy <*> - Could not resolve <*> error 11001`.
+	============  Query  ====================
+	Log[1]: `<*> error : Could not connect to proxy <*> - Could not resolve <*> error 11001`
+	Log[2]: `dshytnh:80 error : Could not connect to proxy <*> - Could not resolve <*> error 11001`
+	Log[3]: `<*> error : Could not connect to proxy <*> - connection attempt failed with error 10061`
+total_query_times = 6
+total_tokens_consumed = 3831
+	============ Response ====================
+LogTemplate[1]: `<*> error : Could not connect to proxy <*> - Could not resolve <*> error 11001`  
+LogTemplate[2]: `dshytnh:80 error : Could not connect to proxy <*> - Could not resolve <*> error 11001`  
+LogTemplate[3]: `<*> error : Could not connect to proxy <*> - connection attempt failed with error 10061`
+	============ PostProcess ====================
+	Post Template: `<*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>`
+	Post Template: `dshytnh:<*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>`
+	Post Template: `<*> error : Could not connect to proxy <*> - connection attempt failed with error <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>
+[UpdateBucket] Logs: This iter found: 134, total: 20573/21320, remain: 747. 
+[UpdateBucket] Buckets: Checked 1 ([7]), Parent Bucket size: 329 -> 195, remain buckets: 5
+Update Success: Time for one update logs: 0.008488893508911133, template `<*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>`
+========================================================================================
+
+
+Iteration 6
+Sample 3 from current logs bucket: ID: 2, Len: 11, Bucket Size: 305, Total Buckets: 10
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `<*> error : A connection request was canceled before the completion.`
+total_query_times = 7
+total_tokens_consumed = 4331
+	============ Response ====================
+LogTemplate[1] error : A connection request was canceled before the completion.
+	============ PostProcess ====================
+	Post Template: `<*> error : A connection request was canceled before the completion.`
+	============ Aggregate ====================
+	Aggregated Template:  <*> error : A connection request was canceled before the completion.
+[UpdateBucket] Logs: This iter found: 305, total: 20878/21320, remain: 442. 
+[UpdateBucket] Buckets: Checked 1 ([2]), Parent Bucket size: 305 -> 0, remain buckets: 4
+Update Success: Time for one update logs: 0.0063130855560302734, template `<*> error : A connection request was canceled before the completion.`
+========================================================================================
+
+
+Iteration 7
+Sample 3 from current logs bucket: ID: 8, Len: 22, Bucket Size: 230, Total Buckets: 10
+Sampling from 5 logs, Sim Level: 2, MaxSim to anchor: 0.9091. Anchor: `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code 403`, MaxSim Log: `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code 503`.
+	============  Query  ====================
+	Log[1]: `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code 403`
+	Log[2]: `qumccyndmsiwf:80 error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code 503`
+	Log[3]: `srkodhptqlryvjp:80 error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code 503`
+total_query_times = 8
+total_tokens_consumed = 5017
+	============ Response ====================
+LogTemplate[1]: `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code {status_code}`
+LogTemplate[2]: `{ip_or_url} error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code {status_code}`
+LogTemplate[3]: `{ip_or_url} error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code {status_code}`
+	============ PostProcess ====================
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>`
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>`
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>
+[UpdateBucket] Logs: This iter found: 230, total: 21108/21320, remain: 212. 
+[UpdateBucket] Buckets: Checked 1 ([8]), Parent Bucket size: 230 -> 0, remain buckets: 3
+Update Success: Time for one update logs: 0.007218837738037109, template `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>`
+========================================================================================
+
+
+Iteration 8
+Sample 3 from current logs bucket: ID: 7, Len: 16, Bucket Size: 195, Total Buckets: 10
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `<*> error : Could not connect to proxy <*> - connection attempt failed with error 10061`
+total_query_times = 9
+total_tokens_consumed = 5536
+	============ Response ====================
+LogTemplate[1]: `<*> error : Could not connect to proxy <*> - connection attempt failed with error {error_code}`
+	============ PostProcess ====================
+	Post Template: `<*> error : Could not connect to proxy <*> - connection attempt failed with error <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> error : Could not connect to proxy <*> - connection attempt failed with error <*>
+[UpdateBucket] Logs: This iter found: 195, total: 21303/21320, remain: 17. 
+[UpdateBucket] Buckets: Checked 1 ([7]), Parent Bucket size: 195 -> 0, remain buckets: 2
+Update Success: Time for one update logs: 0.005197286605834961, template `<*> error : Could not connect to proxy <*> - connection attempt failed with error <*>`
+========================================================================================
+
+
+Iteration 9
+Sample 3 from current logs bucket: ID: 6, Len: 15, Bucket Size: 14, Total Buckets: 10
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `<*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.`
+total_query_times = 10
+total_tokens_consumed = 6046
+	============ Response ====================
+LogTemplate[1]: `<*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.`
+	============ PostProcess ====================
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.`
+	============ Aggregate ====================
+	Aggregated Template:  <*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.
+[UpdateBucket] Logs: This iter found: 14, total: 21317/21320, remain: 3. 
+[UpdateBucket] Buckets: Checked 1 ([6]), Parent Bucket size: 14 -> 0, remain buckets: 1
+Update Success: Time for one update logs: 0.001455068588256836, template `<*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.`
+========================================================================================
+
+
+Iteration 10
+Sample 3 from current logs bucket: ID: 9, Len: 23, Bucket Size: 3, Total Buckets: 10
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `<*> (IPv6) error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code 503`
+total_query_times = 11
+total_tokens_consumed = 6586
+	============ Response ====================
+LogTemplate[1] = "<*> (IPv6) error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code {status_code}"
+	============ PostProcess ====================
+	Post Template: `<*> (IPv6) error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> (IPv6) error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>
+[UpdateBucket] Logs: This iter found: 3, total: 21320/21320, remain: 0. 
+[UpdateBucket] Buckets: Checked 1 ([9]), Parent Bucket size: 3 -> 0, remain buckets: 0
+Update Success: Time for one update logs: 0.0013358592987060547, template `<*> (IPv6) error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>`
+========================================================================================
+
+
+Total parsingg time: 17.821748971939087 seconds
+Total query time: 15.18324613571167 seconds, 11 queries
+Avg. query time: 1.380293848433926 seconds
+Total pure match time: 2.638502836227417 seconds
+
+=== Evaluation on Proxifier ===
+Evaluate parsing result: ./saved_results/LUNAR-single/Proxifier/Proxifier_full.log_structured.csv
+Start compute grouping accuracy
+  0%|          | 0/11 [00:00<?, ?it/s]100%|██████████| 11/11 [00:00<00:00, 1290.30it/s]
+Grouping_Accuracy (GA): 0.5094, FGA: 0.7273,
+Grouping Accuracy calculation done. [Time taken: 0.028]
+Parsing_Accuracy (PA): 0.5202
+Parsing Accuracy calculation done. [Time taken: 0.002]
+  0%|          | 0/11 [00:00<?, ?it/s]100%|██████████| 11/11 [00:00<00:00, 7713.98it/s]
+1-num-3, {'<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>'} | {'<*> (IPv6) error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>'}
+2-num-10227, {'<*> open through proxy <*> SOCKS5', '<*> open through proxy <*> HTTPS'} | {'<*> open through proxy <*>'}
+PTA: 0.8182, RTA: 0.8182 FTA: 0.8182
+Identify : 11, Groundtruth : 11
+Template-level accuracy calculation done. [Time taken: 0.007]
+Finish parsing logs: Proxifier
+Output dir: ./saved_results/LUNAR-single

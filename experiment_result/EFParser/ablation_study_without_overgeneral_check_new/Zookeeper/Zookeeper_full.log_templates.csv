@@ -1,0 +1,72 @@
+EventId,EventTemplate
+E1,Reading configuration from: <*>
+E2,Defaulting to majority quorums
+E3,autopurge.snapRetainCount set to <*>
+E4,autopurge.purgeInterval set to <*>
+E5,Purge task is not scheduled.
+E6,Starting quorum peer
+E7,binding to port <*>
+E8,tickTime set to <*>
+E9,<*> set to -<*>
+E10,<*> not found! Creating with a reasonable default of <*> This should only happen when you are upgrading your installation
+E11,My election bind port: <*>
+E12,LOOKING
+E13,New election. My id = <*> proposed zxid=<*>
+E14,"Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)"
+E15,Cannot open channel to <*> at election address <*>
+E16,Notification time out: <*>
+E17,Received connection request <*>
+E18,FOLLOWING
+E19,"Server <*>=<*>--<*>, built on <*>"
+E20,Server environment:host.name=<*>
+E21,Server <*>=<*>
+E22,Created server with tickTime <*> minSessionTimeout <*> maxSessionTimeout <*> datadir <*> snapdir <*>
+E23,FOLLOWING - LEADER ELECTION TOOK - <*>
+E24,Getting a diff from the leader <*>
+E25,Snapshotting: <*> to <*>
+E26,Connection broken for id <*> my id = <*> error =<*>
+E27,Interrupting SendWorker
+E28,Interrupted while waiting for message on queue
+E29,Send worker leaving thread
+E30,Got zxid <*> expected <*>
+E31,Creating new log file: <*>
+E32,Accepted socket connection from <*>
+E33,Connection request from <*> <*>; will be dropped if server is in r-o mode
+E34,Client attempting to establish new session at <*>
+E35,Established session <*> with negotiated timeout <*> for client <*>
+E36,caught end of stream exception
+E37,Closed socket connection for client <*> which had sessionid <*>
+E38,Revalidating client: <*>
+E39,Exception when using channel: for id <*> my id = <*> error = <*> Broken pipe
+E40,Unexpected Exception:
+E41,Exception causing close of session <*> due to java.io.IOException: Connection reset by peer
+E42,Reading snapshot <*>
+E43,"Have smaller server identifier, so dropping the connection: (<*>, <*>)"
+E44,Exception when following the leader
+E45,shutdown called
+E46,Shutting down
+E47,shutting down
+E48,<*> exited loop!
+E49,shutdown of request processor complete
+E50,SyncRequestProcessor exited!
+E51,"Unexpected exception, tries=<*>, connecting to <*>"
+E52,LEADING
+E53,LEADING - LEADER ELECTION TOOK - <*>
+E54,Follower sid: <*> : info : <*>
+E55,Synchronizing with Follower sid: <*> maxCommittedLog=<*> minCommittedLog=<*> peerLastZxid=<*>
+E56,Sending DIFF
+E57,Commiting zxid <*> from <*> not first!
+E58,First is <*>
+E59,Have quorum of supporters; starting up and setting last processed zxid: <*>
+E60,Sending SNAP
+E61,Sending snapshot last zxid of peer is <*> zxid of leader is <*> zxid of db as <*>
+E62,Expiring session <*> timeout of <*> exceeded
+E63,Processed session termination for sessionid: <*>
+E64,Unexpected exception causing shutdown while sock still open
+E65,******* GOODBYE <*> ********
+E66,Shutdown called
+E67,exception while shutting down acceptor: java.net.SocketException: Socket closed
+E68,Getting a snapshot from leader
+E69,Exception causing close of session <*> due to java.io.IOException: <*>
+E70,Closed socket connection for client <*> (no session established for client)
+E71,Got user-level KeeperException when processing sessionid:<*> type:<*> cxid:<*> zxid:<*> txntype:<*> reqpath:<*> Error Path:<*> Error:KeeperErrorCode = <*> for <*>

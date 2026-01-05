@@ -1,0 +1,367 @@
+EventId,EventTemplate
+E1,instruction cache parity error corrected
+E2,MidplaneSwitchController performing bit sparing on <*> bit <*>
+E3,generating core.<*>
+E4,<*> ddr errors(s) detected and corrected on rank <*> symbol <*> bit <*>
+E5,<*> L3 EDRAM error(s) (dcr <*>) detected and corrected
+E6,CE sym <*> at <*> mask <*>
+E7,total of <*> ddr error(s) detected and corrected
+E8,ddr: activating redundant bit steering: rank=<*> symbol=<*>
+E9,"ddr: excessive soft failures, consider replacing the card"
+E10,"ciod: Error loading <*> invalid or missing program image, No such file or directory"
+E11,<*> double-hummer alignment exceptions
+E12,<*> tree receiver <*> in re-synch state event(s) (dcr <*>) detected
+E13,idoproxydb has been started: $Name: <*> $ Input parameters: -enableflush -loguserinfo db.properties BlueGene1
+E14,ciodb has been restarted.
+E15,ciod: LOGIN chdir(<*>) failed: No such file or directory
+E16,<*> L3 directory error(s) (dcr <*>) detected and corrected
+E17,data TLB error interrupt
+E18,instruction address: <*>
+E19,machine check interrupt
+E20,machine check status register: <*>
+E21,summary...........................<*>
+E22,instruction plb error.............<*>
+E23,data read plb error...............<*>
+E24,data write plb error..............<*>
+E25,tlb error.........................<*>
+E26,i-cache parity error..............<*>
+E27,d-cache search parity error.......<*>
+E28,d-cache flush parity error........<*>
+E29,imprecise machine check...........<*>
+E30,machine state register: <*>
+E31,wait state enable.................<*>
+E32,critical input interrupt enable...<*>
+E33,external input interrupt enable...<*>
+E34,problem state (<*>=<*>=<*>).......<*>
+E35,floating point instr. enabled.....<*>
+E36,machine check enable..............<*>
+E37,floating pt ex mode <*> enable......<*>
+E38,debug wait enable.................<*>
+E39,debug interrupt enable............<*>
+E40,data address space................<*>
+E41,core configuration register: <*>
+E42,disable store gathering..................<*>
+E43,disable apu instruction broadcast........<*>
+E44,disable trace broadcast..................<*>
+E45,guaranteed instruction cache block touch.<*>
+E46,guaranteed data cache block touch........<*>
+E47,force load/store alignment...............<*>
+E48,icache prefetch depth....................<*>
+E49,general purpose registers:
+E50,special purpose registers:
+E51,lr:<*> cr:<*> xer:<*> ctr:<*>
+E52,rts panic! - stopping execution
+E53,<*> torus receiver <*> input pipe error(s) (dcr <*>) detected and corrected
+E54,rts internal error
+E55,ciod: Message code <*> is not <*> or <*>
+E56,ciod: pollControlDescriptors: Detected the debugger died.
+E57,ciod: for node <*> read continuation request but ioState is <*>
+E58,ciod: cpu <*> at treeaddr <*> sent unrecognized message <*>
+E59,ciod: LOGIN chdir(/<*>_<*>) failed: Permission denied
+E60,machine check interrupt (bit=<*>): L3 major internal error
+E61,L3 global control register: <*>
+E62,start initialization.....................<*>
+E63,start retagging..........................<*>
+E64,start flushing...........................<*>
+E65,start prefetching........................<*>
+E66,disable speculative access...............<*>
+E67,close EDRAM pages as soon as possible....<*>
+E68,size of scratchpad portion of <*> (0M)
+E69,disable all access to cache directory....<*>
+E70,write buffer commit threshold............<*>
+E71,size of DDR we are caching...............<*> (<*>)
+E72,prefetch depth for core <*>................<*>
+E73,max number of outstanding prefetches.....<*>
+E74,turn on hidden refreshes.................<*>
+E75,disable write lines <*>..................<*>
+E76,L3 ecc control register: <*>
+E77,disable flagging of DDR UE's as major internal error.<*>
+E78,L3 ecc status register: <*>
+E79,correctable error detected in directory <*>......<*>
+E80,uncorrectable error detected in directory <*>....<*>
+E81,correctable error detected in EDRAM bank <*>.....<*>
+E82,uncorrectable error detected in EDRAM bank <*>...<*>
+E83,parity error in bank <*>.........................<*>
+E84,uncorrectable error detected in external <*>
+E85,parity error in read queue <*>...................<*>
+E86,number of correctable errors detected in L3 directories...<*>
+E87,interrupt threshold...<*>
+E88,number of correctable errors detected in L3 EDRAMs........<*>
+E89,number of lines with parity errors written to L3 EDRAMs...<*>
+E90,DDR machine check register: <*>
+E91,memory and bus summary...........................<*>
+E92,command manager unit summary.....................<*>
+E93,memory manager uncorrectable error...............<*>
+E94,memory manager strobe gate.......................<*>
+E95,memory manager address parity error..............<*>
+E96,memory manager miscompare....................<*>
+E97,memory manager address error.....................<*>
+E98,memory manager store buffer parity...............<*>
+E99,memory manager RMW buffer parity.................<*>
+E100,memory manager refresh counter timeout...........<*>
+E101,memory manager refresh contention................<*>
+E102,state machine....................................<*>
+E103,memory manager / command manager address <*>
+E104,regctl scancom interface.........................<*>
+E105,capture valid.........<*>
+E106,symbol................<*>
+E107,mask..................<*>
+E108,miscompare............<*>
+E109,address parity error.<*>
+E110,correctable error.....<*>
+E111,qw trapped............<*>
+E112,chip select...........<*>
+E113,"PrepareForService shutting down NodeCard(mLctn(<*>), mCardSernum(<*>), mLp(<*>), <*> mType(<*>)) as part of Service Action <*>"
+E114,EndServiceAction is restarting the NodeCards in midplane <*> as part of Service Action <*>
+E115,EndServiceAction <*> performed upon <*> by root
+E116,Node card is not fully functional
+E117,Can not get assembly information for node card
+E118,Node card VPD check: <*> node in processor card slot <*> do not match. VPD ecid <*> found <*>
+E119,machine check interrupt (bit=<*>): L2 DCU read error
+E120,<*> torus sender <*>- retransmission error(s) (dcr <*>) detected and corrected
+E121,L3 correctable errors exceeds threshold (iar <*> lr <*>)
+E122,Starting SystemController
+E123,Controlling BG/L rows [ <*> ]
+E124,Running as background command
+E125,data storage interrupt
+E126,exception syndrome register: <*>
+E127,machine check: i-fetch......................<*>
+E128,program interrupt: illegal instruction......<*>
+E129,program interrupt: privileged instruction...<*>
+E130,program interrupt: trap instruction.........<*>
+E131,floating point operation....................<*>
+E132,store operation.............................<*>
+E133,data store interrupt caused by <*>.........<*>
+E134,auxiliary processor.........................<*>
+E135,program interrupt: unimplemented operation.<*>
+E136,byte ordering exception.....................<*>
+E137,program interrupt: imprecise exception......<*>
+E138,program interrupt: fp cr update.............<*>
+E139,program interrupt: fp compare...............<*>
+E140,program interrupt: fp cr field .............<*>
+E141,<*> torus processor sram reception error(s) (dcr <*>) detected and corrected
+E142,external input interrupt (unit=<*> bit=<*>): torus sender <*> retransmission error was corrected
+E143,external input interrupt (unit=<*> bit=<*>): number of corrected SRAM errors has exceeded threshold
+E144,suppressing further interrupts of same type
+E145,Ido chip status changed: <*> ip=<*> v=<*> t=<*> status=<*> <*>
+E146,BGLMaster has been started: ./BGLMaster --consoleip <*> --consoleport <*> --configfile <*>
+E147,BglIdoChip table has <*> IDOs with the same IP address (<*>)
+E148,SerialNumber(<*>) IpAddress(<*>) Status(A)
+E149,NodeCard VPD is corrupt
+E150,ciod: Unexpected eof at line <*> of node map file <*>
+E151,ciod: Error creating node map from file <*>: No child processes
+E152,"<*> threshold, consider replacing the card"
+E153,"ddr: Unable to steer rank=<*>, symbol=<*> - rank is already steering symbol <*> Due to multiple symbols being over the correctable"
+E154,"ciod: Error loading <*>: program image too big, <*> > <*>"
+E155,critical input interrupt (unit=<*> bit=<*>): warning for tree <*> wire
+E156,job <*> timed out. Block freed.
+E157,program interrupt
+E158,ciod: X coordinate <*> exceeds physical dimension <*> at line <*> of node map file <*>
+E159,<*> floating point alignment exceptions
+E160,NodeCard temperature sensor chip <*> is not accessible
+E161,NodeCard power module <*> is not accessible
+E162,NodeCard VPD chip is not accessible
+E163,Node card status: ALERT <*> ALERT <*> ALERT <*> ALERT <*> is (are) active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is not asserted. TEMPERATURE MASK IS ACTIVE. No temperature error. Temperature Limit Error Latch is clear. PGOOD is asserted. PGOOD error latch is clear. MPGOOD is OK. MPGOOD error latch is clear. The <*> volt rail is OK. The <*> volt rail is OK.
+E164,Target=<*> Message=<*> failed to lock
+E165,Target=<*> Message=<*>
+E166,Target=ido://FF:F2:9F:<*>:E8:1A:<*>:0D:<*>:E9:<*>:E5/JTAG/0 Message=Invalid JtagId = <*>
+E167,MailboxMonitor::serviceMailboxes() lib_ido_error: <*> socket closed
+E168,MidplaneSwitchController::sendTrain() port disconnected: <*>
+E169,critical input interrupt (unit=<*> bit=<*>): warning for torus <*> wire
+E170,ciod: Error creating node map from file <*> Bad file descriptor
+E171,<*> torus non-crc error(s) (dcr <*>) detected and corrected
+E172,shutdown complete
+E173,machine check interrupt (bit=<*>): Torus/Tree/GI read error <*>
+E174,EndServiceAction is restarting the <*> in midplane <*> as part of Service Action <*>
+E175,LinkCard power module <*> is not accessible
+E176,NodeCard is not fully functional
+E177,<*> is not fully functional
+E178,this link card is not fully functional
+E179,no ethernet link
+E180,"rts: kernel terminated for reason 1004rts: bad message header: expecting type <*> type=<*>, cpu=<*>, index=<*>, total=<*>"
+E181,"ciod: In packet from node <*> (<*>-C:<*>-U11), message code <*> is not <*> or <*> (softheader=<*> <*> <*>)"
+E182,ciod: Missing or invalid fields on line <*> of node map file <*>
+E183,Power deactivated: R05-M0-N4
+E184,Power deactivated: R05-M0-<*>
+E185,Problem reading the ethernet arl entries fro the service card: java.lang.IllegalStateException: while executing <*> Operation caught java.lang.RuntimeException: Communication error: (DirectIDo for com.ibm.ido.DirectIDo object [<*> with image version <*> and card type <*>] is in state = <*> sequenceNumberIsOk = <*> ExpectedSequenceNumber = <*> Reply Sequence Number = <*> timedOut = <*> retries = <*> timeout = <*> Expected Op Command = <*> Actual Op Reply = <*> Expected Sync Command = <*> Actual Sync Reply = <*>)
+E186,parity error.......<*>
+E187,machine state register: machine state register: machine state register: machine state register: machine state register: machine
+E188,New ido chip inserted into the database: <*> ip=<*> v=<*> t=<*>
+E189,"rts: kernel terminated for reason 1001rts: bad message header: invalid cpu, type=<*>, cpu=<*>, index=<*>, total=<*>"
+E190,"rts: kernel terminated for reason 1002rts: bad message header: too many packets, type=<*>, cpu=<*>, index=<*>, total=<*>,"
+E191,MidplaneSwitchController::parityAlignment() pap failed: <*> status=<*> <*>
+E192,ciod: duplicate canonical-rank <*> to logical-rank <*> mapping at line <*> of node map file <*>
+E193,ciod: Error creating node map from file <*>: Device or resource busy
+E194,ciod: T coordinate <*> exceeds physical dimension <*> at line <*> of node map file <*>
+E195,ciod: Error creating node map from file <*> Block device required
+E196,ciod: Y coordinate <*> exceeds physical dimension <*> at line <*> of node map file <*>
+E197,ciod: Error creating node map from file /<*>.map: Permission denied
+E198,"<*>, max=<*>"
+E199,external input interrupt (unit=<*> bit=<*>): uncorrectable torus error
+E200,Torus non-recoverable error DCRs follow.
+E201,ax=<*>
+E202,"ciod: Error loading <*>: invalid or missing program image, Exec format error"
+E203,ciod: Z coordinate <*> exceeds physical dimension <*> at line <*> of node map file <*>
+E204,"ciod: In packet from node <*> (<*>-C:<*>), message code <*> is not <*> or <*> (softheader=<*> <*> <*>)"
+E205,x=<*>
+E206,"ciod: Error loading <*> -n <*>: invalid or missing program image, No such file or directory"
+E207,ciodb exited normally with exit code <*>
+E208,Ido packet timeout
+E209,Power deactivated: R01-M1-NF
+E210,Power deactivated: R01-M1-N6
+E211,Power deactivated: R01-M1-N0
+E212,Power deactivated: R01-M1-N4
+E213,Power deactivated: <*>
+E214,"Node card VPD check: missing <*> node, VPD ecid <*> in processor card slot <*>"
+E215,DeclareServiceNetworkCharacteristics has been run but the DB is not empty
+E216,DeclareServiceNetworkCharacteristics has been run with the force option but the DB is not empty
+E217,Added <*> subnets and <*> addresses to DB
+E218,BGLMaster has been started: ./BGLMaster --consoleip <*> --consoleport <*> --configfile <*> --autorestart y
+E219,Found invalid node ecid in processor card slot <*> ecid <*>
+E220,Node card status: ALERT <*> ALERT <*> ALERT <*> ALERT <*> is (are) active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is not asserted. Temperature Mask is not active. No temperature error. Temperature Limit Error Latch is clear. PGOOD is asserted. PGOOD error latch is clear. MPGOOD is OK. MPGOOD error latch is clear. The <*> volt rail is OK. The <*> volt rail is OK.
+E221,idoproxy exited normally with exit code <*>
+E222,"Problem communicating with service card, ido chip: <*> java.io.IOException: Could not find EthernetSwitch on port:address <*>"
+E223,Bad cable going into LinkCard (<*>) Jtag (<*>) Port (<*>) - <*>
+E224,Missing reverse cable: Cable <*> F (J04) --> <*> C (J06) is present BUT the reverse cable <*> F (J12) --> <*> C (J14) is missing
+E225,Error: unable to mount filesystem
+E226,Lustre mount FAILED : <*> : block_id : location
+E227,"idoproxydb hit ASSERT condition: ASSERT expression=<*> Source file=<*> Source line=<*> Function=int IdoTransportMgr::SendPacket(IdoUdpMgr*, BglCtlPavTrace*)"
+E228,"Target=<*> Message=JtagId All all zeros, power good may be low"
+E229,Microloader Assertion
+E230,Missing reverse cable: Cable R00-M0-L0 <*> F (J11) --> R00-M1-L0 <*> C (J10) is present BUT the reverse cable R00-M1-L0 <*> F (J09) --> R00-M0-L0 <*> C (J08) is missing
+E231,Missing reverse cable: Cable R00-M0-L2 <*> F (<*>) --> <*>-L2 <*> C (<*>) is present BUT the reverse cable <*>-L2 <*> F (<*>) --> R00-M0-L2 <*> C (<*>) is missing
+E232,Missing reverse cable: Cable <*> (<*>) --<*> <*> (<*>) is <*> reverse cable <*> (<*>) --<*> <*> (<*>) is missing
+E233,idoproxydb hit ASSERT condition: ASSERT expression=<*>(nMsgLen > <*>) Source file=<*> Source line=<*> Function=int IdoMarshalerRecvBuffer::ReadBlock(IdoMsg::IdoMsgHdr*&)
+E234,idoproxydb hit ASSERT condition: ASSERT expression=<*>(RecvMsgHdr.ulLen > <*>) Source file=<*> Source line=<*> Function=virtual int IdoMarshalerIo::RunRecv()
+E235,ciod: Error reading message prefix after LOAD_MESSAGE on CioStream socket to <*>: Link has been severed
+E236,EndServiceAction <*> performed upon <*> by <*>
+E237,MidplaneSwitchController::receiveTrain() iap failed: <*> status=<*>
+E238,rts tree/torus link training failed: wanted: A C X+ X- Y+ Y- Z+ Z- got: A C X+ X- Y- Z+ Z-
+E239,rts tree/torus link training failed: wanted: C X+ X- Y+ Y- Z+ Z- got: C X+ <*> Z+ Z-
+E240,rts tree/torus link training failed: wanted: <*> X+ X- Y+ Y- Z+ Z- got: <*> X+ X- Y- Z+ Z-
+E241,rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: A B C X+ X- Y- Z+ Z-
+E242,rts tree/torus link training failed: wanted: A C X+ X- Y+ Y- Z+ Z- got: A C X+ <*> Z+ Z-
+E243,rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: A B C X- Y- Z+ Z-
+E244,rts tree/torus link training failed: wanted: B C X+ X- Y+ Y- Z+ Z- got: B C X- Y- Z+ Z-
+E245,rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: A B C X- Y+ Y- Z+ Z-
+E246,rts tree/torus link training failed: wanted: <*> X+ X- Y+ Y- Z+ Z- got: <*> X- Y+ Y- Z+ Z-
+E247,rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: <*> X+ X- Y+ Y- Z+ Z-
+E248,rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: <*> X- Y+ Y- Z+ Z-
+E249,rts tree/torus link training failed: wanted: A C X+ X- Y+ Y- Z+ Z- got: A C X+ X- Y- Z+
+E250,rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: A B C X+ X- Y- Z+
+E251,rts tree/torus link training failed: wanted: C X+ X- Y+ Y- Z+ Z- got: C <*> Y+ Y- Z+
+E252,rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: A B C X- Y- Z+
+E253,rts tree/torus link training failed: wanted: A C X+ X- Y+ Y- Z+ Z- got: A C X+ X- Y+ Y- Z+
+E254,rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: A B C X+ X- Y+ Y- Z+
+E255,rts tree/torus link training failed: wanted: <*> got: <*>
+E256,rts tree/torus link training failed: wanted: <*> X+ X- Y+ Y- Z+ Z- got: <*> X+ X- Y+ Y- Z+
+E257,rts tree/torus link training failed: wanted: A B C X+ X- Y+ Y- Z+ Z- got: A B C X- Y+ Y- Z+
+E258,rts tree/torus link training failed: wanted: A C X+ X- Y+ Y- Z+ Z- got: A C X- Y+ Y- Z+
+E259,rts tree/torus link training failed: wanted: C <*> got: C <*>
+E260,rts tree/torus link training failed: wanted: <*> X+ X- Y+ Y- Z+ Z- got: <*> X+ Y+ Z+
+E261,"ddr: Unable to steer rank=<*>, symbol=<*> - rank is already steering symbol <*> Due to multiple symbols being over the correctable error threshold, consider replacing the card"
+E262,ciodb exited abnormally due to signal: Aborted
+E263,"ciod: Error loading <*> invalid or missing program image, Permission denied"
+E264,ciod: generated <*> core files for program <*>
+E265,rts: kernel terminated for reason <*>
+E266,rts: bad message header: cpu <*> invalid (softheader=<*> <*> <*>) PSR0=<*> PSR1=<*> PRXF=<*> PIXF=<*>
+E267,rts: bad message header: index <*> greater than total <*> (softheader=<*> <*> <*>) PSR0=<*> PSR1=<*> PRXF=<*> PIXF=<*>
+E268,rts: bad message header: expecting type <*> instead of type <*> (softheader=<*> <*> <*>) PSR0=<*> PSR1=<*> PRXF=<*> PIXF=<*>
+E269,kernel panic
+E270,external input interrupt (unit=<*> bit=<*>): 1M tree receiver <*> in resynch mode
+E271,mmcs_db_server has been started: ./mmcs_db_server --useDatabase BGL --dbproperties serverdb.properties --iolog <*> --reconnect-blocks all --shutdown-timeout <*>
+E272,iar <*> dear <*>
+E273,"NFS Mount failed on <*> slept <*> seconds, retrying (<*>)"
+E274,Lustre mount FAILED : <*> : point <*>
+E275,external input interrupt (unit=<*> bit=<*>): tree header with no target waiting
+E276,power module status fault detected on node card. status registers are: <*>
+E277,program
+E278,<*> torus receiver sram ecc error(s) (dcr <*>) detected and corrected
+E279,Node card status: no ALERTs are active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is not asserted. Temperature Mask is not active. No temperature error. Temperature Limit Error Latch is clear. PGOOD IS NOT ASSERTED. PGOOD ERROR LATCH IS ACTIVE. MPGOOD IS NOT OK. MPGOOD ERROR LATCH IS ACTIVE. The <*> volt rail is OK. THE <*> VOLT RAIL IS NOT OK.
+E280,"Error sending packet on tree network, packet at address <*> is not aligned"
+E281,data cache flush parity error detected. attempting to correct
+E282,data cache <*> parity error detected. attempting to correct
+E283,L3 major internal error
+E284,"Error receiving packet on tree network, expecting type <*> instead of type <*> (softheader=<*> <*> <*>) PSR0=<*> PSR1=<*> PRXF=<*> PIXF=<*>"
+E285,ddr: activating redundant bit steering for next allocation: rank=<*> symbol=<*>
+E286,L1 DCACHE summary averages: #ofDirtyLines: <*> out of <*> #ofDirtyDblWord: <*> out of <*>
+E287,idoproxydb hit ASSERT condition: ASSERT expression=pTargetMgr Source file=<*> Source line=<*> Function=<*>
+E288,No power module U58 found found on link card
+E289,Temperature Over Limit on link card
+E290,Link PGOOD error latched on link card
+E291,BGLMaster has been started: ./BGLMaster --consoleip <*> --consoleport <*> --configfile <*> --autorestart y --db2profile <*> --dbproperties <*>
+E292,mmcs_db_server has been started: ./mmcs_db_server --useDatabase BGL --dbproperties <*> --iolog <*> --reconnect-blocks all --shutdown-timeout <*>
+E293,"critical input interrupt (unit=<*> bit=<*>): warning for torus <*> wire, suppressing further interrupts of same type"
+E294,"critical input interrupt (unit=<*> bit=<*>): warning for tree <*> wire, suppressing further interrupts of same type"
+E295,<*> tree receiver <*> in re-synch state event(s) (dcr <*>) detected over <*> seconds
+E296,<*> torus receiver <*> input pipe error(s) (dcr <*>) detected and corrected over <*> seconds
+E297,<*> ddr error(s) detected and corrected on rank <*> symbol <*> over <*> seconds
+E298,total of <*> ddr error(s) detected and corrected over <*> seconds
+E299,<*> L3 EDRAM error(s) (dcr <*>) detected and corrected over <*> seconds
+E300,idoproxy communication failure: socket closed
+E301,General Purpose Registers:
+E302,Special Purpose Registers:
+E303,msr=<*> dear=<*> esr=<*> fpscr=<*>
+E304,dbcr0=<*> dbsr=<*> ccr0=<*>
+E305,Floating Point Status and Control Register: <*>
+E306,exception summary........................<*>
+E307,enabled exception summary................<*>
+E308,invalid operation exception summary......<*>
+E309,underflow exception......................<*>
+E310,divide-by-zero exception.................<*>
+E311,inexact exception........................<*>
+E312,invalid (<*>)...........................<*>
+E313,fraction rounded.........................<*>
+E314,fraction inexact.........................<*>
+E315,quiet NaN................................<*>
+E316,minus inf................................<*>
+E317,minus normalized number..................<*>
+E318,minus denormalized number................<*>
+E319,plus zero................................<*>
+E320,plus denormalized number.................<*>
+E321,plus normalized number...................<*>
+E322,plus infinity............................<*>
+E323,reserved.........................<*>
+E324,invalid operation exception (<*>)...<*>
+E325,enable invalid operation exceptions......<*>
+E326,enable overflow exceptions...............<*>
+E327,enable underflow exceptions..............<*>
+E328,enable divide-by-zero exceptions.........<*>
+E329,enable inexact exceptions................<*>
+E330,enable non-IEEE mode.....................<*>
+E331,round nearest............................<*>
+E332,round toward <*>...................<*>
+E333,Floating Point Registers:
+E334,"ciod: Received signal <*> code=<*>, errno=<*>, address=<*>"
+E335,"PrepareForService is being done on this Midplane (mLctn(<*>), mCardSernum(<*>), iWhichCardsToPwrOff(<*>)) by root"
+E336,Power Good signal deactivated: <*> A service action may be required.
+E337,<*> torus sender <*> retransmission error(s) (dcr <*>) detected and corrected over <*> seconds
+E338,ciod: Error reading message prefix on CioStream socket to <*> Link has been severed
+E339,EndServiceAction is restarting the Node cards in Midplane <*> as part of Service Action <*>
+E340,Target=<*> Message=Invalid JtagId = ffffffff Run environmental monitor to diagnose possible hardware failure.
+E341,ciod: Error reading message prefix on CioStream socket to <*> Connection reset by peer
+E342,"com.ibm.bgldevices.BulkPowerModule with VPD of com.ibm.bgldevices.BulkPowerModule$VpdReply: IBM Part Number: <*> Vendor: Cherokee International, Vendor Serial Number: <*> Assembly Revision:"
+E343,<*> L3 <*> error(s) (dcr <*>) detected and corrected over <*> seconds
+E344,monitor caught java.lang.IllegalStateException: while executing I2C Operation caught java.net.SocketException: Broken pipe and is stopping
+E345,monitor caught java.lang.IllegalStateException: while executing CONTROL Operation caught java.net.SocketException: Broken pipe and is stopping
+E346,"ciod: Error loading -mode VN: invalid or missing program image, No such file or directory"
+E347,MACHINE CHECK PLB write IRQ (mc=<*> iar <*> lr <*>)
+E348,MACHINE CHECK DCR read timeout (mc=<*> iar <*> lr <*>)
+E349,ciod: Error reading message prefix on CioStream socket to <*> Connection timed out
+E350,mmcs_db_server has been started: ./mmcs_db_server --useDatabase BGL --dbproperties db.properties --iolog <*> --reconnect-blocks all --shutdown-timeout <*> --shutdown-timeout <*>
+E351,machine check interrupt (bit=<*>): L2 dcache unit read return parity error
+E352,EndServiceAction is restarting the Link cards in Midplane <*> as part of Service Action <*>
+E353,MidplaneSwitchController::clearPort() bll_clear_port failed: <*>
+E354,ciod: Error creating node map from file <*>: No such file or directory
+E355,ciod: Error creating node map from file <*>: Argument list too long
+E356,<*> torus <*> sram <*> error(s) (dcr <*>) detected and corrected over <*> seconds
+E357,<*> microseconds spent in the rbs signal handler during <*> calls. <*> microseconds was the maximum time for a single instance of a correctable ddr.
+E358,"<*> total interrupts. <*> critical input interrupts. <*> microseconds total spent on critical input interrupts, <*> microseconds max time in a critical input interrupt."
+E359,instance of a correctable ddr. RAS KERNEL INFO <*> microseconds spent in the rbs signal handler during <*> calls. <*> microseconds was the maximum time for a single instance of a correctable ddr.
+E360,"max time in a cr RAS KERNEL INFO <*> total interrupts. <*> critical input interrupts. <*> microseconds total spent on critical input interrupts, <*> microseconds max time in a critical input interrupt."
+E361,"external input interrupt (unit=<*> bit=<*>): number of corrected SRAM errors has exceeded threshold, suppressing further interrupts of same type"
+E362,Kernel detected <*> integer alignment exceptions (<*> dear <*> (<*> dear <*> (<*> dear <*> (<*> dear <*> (<*> dear <*> (<*> dear <*> (<*> dear <*> (<*> dear <*>
+E363,dear <*> (<*> RAS KERNEL INFO Kernel detected <*> integer alignment exceptions (<*>) iar <*> dear <*> (<*>) iar <*> dear <*> (<*>) iar <*> dear <*> (<*>) iar <*> dear <*> (<*>) iar <*> dear <*> (<*>) iar <*> dear <*> (<*>) iar <*> dear <*> (<*>) iar <*> dear <*>
+E364,ciod: LOGIN chdir(<*>) failed: Input/output error
+E365,ciod: for node <*> incomplete data written to core file core.<*>
+E366,<*> torus non-crc error(s) (dcr <*>) detected and corrected over <*> seconds

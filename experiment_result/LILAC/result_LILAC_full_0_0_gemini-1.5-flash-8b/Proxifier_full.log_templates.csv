@@ -1,0 +1,11 @@
+EventId,EventTemplate
+E1,"<*> close, <*> bytes sent, <*> bytes received, lifetime <*>"
+E2,"proxy.cse.cuhk.edu.hk:<*> close, <*> bytes (<*> KB) sent, <*> bytes received, lifetime <*> sec"
+E3,<*> open through proxy <*> HTTPS
+E4,"<*> close, <*> bytes (<*> KB) sent, <*> bytes (<*> KB) received, lifetime <*>"
+E5,"<*> close, <*> bytes sent, <*> bytes (<*> KB) received, lifetime <*>"
+E6,"<*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>"
+E7,<*> open through proxy <*> <*>
+E8,"<*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>"
+E9,<*> error : <*>
+E10,"<*> close, <*> bytes sent, <*> bytes (<*> MB) received, lifetime <*>"

@@ -1,0 +1,48 @@
+EventId,EventTemplate
+E1,"<*> ""GET <*> <*>"" status: <*> len: <*> time: <*>"
+E2,[instance: <*>] Creating image
+E3,[instance: <*>] VM Stopped (Lifecycle Event)
+E4,"While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor."
+E5,[instance: <*>] VM Started (Lifecycle Event)
+E6,[instance: <*>] VM Paused (Lifecycle Event)
+E7,[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.
+E8,image <*> at (<*>): checking
+E9,"image <*> at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage"
+E10,Active base files: <*>
+E11,Creating event network-vif-plugged:<*> for instance <*>
+E12,"<*> ""POST <*> <*>"" status: <*> len: <*> time: <*>"
+E13,[instance: <*>] VM Resumed (Lifecycle Event)
+E14,[instance: <*>] Instance spawned successfully.
+E15,[instance: <*>] Took <*> seconds to spawn the instance on the hypervisor.
+E16,[instance: <*>] Took <*> seconds to build instance.
+E17,"<*> ""DELETE <*>"" status: <*> len: <*> time: <*>"
+E18,[instance: <*>] Terminating instance
+E19,[instance: <*>] Instance destroyed successfully.
+E20,[instance: <*>] Deleting instance files <*>
+E21,[instance: <*>] Deletion of <*> complete
+E22,[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.
+E23,[instance: <*>] Took <*> seconds to deallocate network for instance.
+E24,HTTP exception thrown: No instances found for any event
+E25,Unknown base file: <*>
+E26,Removable base files: <*>
+E27,Removing base or swap file: <*>
+E28,"[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU"
+E29,"[instance: <*>] Total memory: <*> MB, used: <*> MB"
+E30,"[instance: <*>] memory limit: <*> MB, free: <*> MB"
+E31,"[instance: <*>] Total disk: <*> GB, used: <*> GB"
+E32,"[instance: <*>] <*> not specified, defaulting to unlimited"
+E33,"[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU"
+E34,[instance: <*>] Claim successful
+E35,Auditing locally available compute resources for node <*>
+E36,Total usable vcpus: <*> total allocated vcpus: <*>
+E37,Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[<*>]
+E38,Compute_service record updated for <*>
+E39,Successfully synced instances from host '<*>'.
+E40,The instance sync for host <*> did not match. Re-created its InstanceList.
+E41,Base or swap file too young to remove: <*>
+E42,couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported
+E43,Running instance usage audit for host <*> from <*> to <*> instances.
+E44,Error during ComputeManager._run_image_cache_manager_pass
+E45,Bad response code while validating token: <*>
+E46,"Identity response: <*>"">"
+E47,Unable to validate token: Failed to fetch token data from <*>

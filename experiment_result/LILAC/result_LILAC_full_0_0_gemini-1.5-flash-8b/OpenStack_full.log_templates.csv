@@ -1,0 +1,46 @@
+EventId,EventTemplate
+E1,"<*> ""<*> <*> <*>"" status: <*> len: <*> time: <*>"
+E2,[instance: <*>] Creating <*>
+E3,[instance: <*>] VM Stopped (Lifecycle Event)
+E4,"While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor."
+E5,[instance: <*>] VM Started (Lifecycle Event)
+E6,[instance: <*>] VM Paused (Lifecycle Event)
+E7,[instance: <*>] During sync_power_state the instance has a pending task (<*>). Skip.
+E8,image <*> at (<*>): checking
+E9,"image <*> at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage"
+E10,Active base files: <*>
+E11,Creating event <*> for instance <*>
+E12,[instance: <*>] VM Resumed (Lifecycle Event)
+E13,[instance: <*>] Instance spawned successfully.
+E14,[instance: <*>] Took <*> seconds to spawn the instance on the hypervisor.
+E15,[instance: <*>] Took <*> seconds to build instance.
+E16,[instance: <*>] Terminating instance
+E17,[instance: <*>] Instance destroyed successfully.
+E18,[instance: <*>] Deleting instance files <*>
+E19,[instance: <*>] Deletion of <*>_del complete
+E20,[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.
+E21,[instance: <*>] Took <*> seconds to deallocate network for instance.
+E22,HTTP exception thrown: <*>
+E23,Unknown base file: <*>
+E24,Removable base files: <*>
+E25,Removing base or swap file: <*>
+E26,"[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*>"
+E27,"[instance: <*>] Total memory: <*> MB, used: <*> MB"
+E28,"[instance: <*>] memory limit: <*> MB, free: <*> MB"
+E29,"[instance: <*>] Total disk: <*> GB, used: <*> GB"
+E30,"[instance: <*>] <*>, defaulting to unlimited"
+E31,"[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU"
+E32,[instance: <*>] Claim successful
+E33,Auditing locally available compute resources for node <*>
+E34,"Total usable vcpus: <*>, total allocated vcpus: <*>"
+E35,Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=<*>
+E36,Compute_service record updated for <*>
+E37,Successfully synced instances from host '<*>'.
+E38,The instance sync for host <*> did not match. Re-created its InstanceList.
+E39,Base or swap file too young to remove: <*>
+E40,"couldn't obtain the vcpu count from domain id: <*>, exception: <*>"
+E41,Running instance usage audit for host <*> from <*> to <*>. <*> instances.
+E42,Error during <*>
+E43,Bad response code while validating token: <*>
+E44,Identity response: <*>
+E45,Unable to validate token: Failed to fetch token data from <*>

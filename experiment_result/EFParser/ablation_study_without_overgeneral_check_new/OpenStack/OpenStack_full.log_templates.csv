@@ -1,0 +1,44 @@
+EventId,EventTemplate
+E1,"<*> ""GET <*> <*>"" status: <*> len: <*> time: <*>"
+E2,[instance: <*>] Creating image
+E3,[instance: <*>] VM <*> (Lifecycle Event)
+E4,"While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor."
+E5,[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.
+E6,image <*> at (<*>): checking
+E7,"image <*> at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage"
+E8,<*> base files: <*>
+E9,Creating event network-vif-plugged:<*> for instance <*>
+E10,"<*> ""POST <*> <*>"" status: <*> len: <*> time: <*>"
+E11,[instance: <*>] Instance spawned successfully.
+E12,[instance: <*>] Took <*> seconds to <*> the instance on the hypervisor.
+E13,[instance: <*>] Took <*> seconds to build instance.
+E14,"<*> ""DELETE <*> <*>"" status: <*> len: <*> time: <*>"
+E15,[instance: <*>] Terminating instance
+E16,[instance: <*>] Instance <*> successfully.
+E17,[instance: <*>] Deleting instance files <*>
+E18,[instance: <*>] Deletion of <*> complete
+E19,[instance: <*>] Took <*> seconds to deallocate network for instance.
+E20,HTTP exception thrown: <*>
+E21,Unknown base file: <*>
+E22,Removing base or swap file: <*>
+E23,"[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*> CPU"
+E24,"[instance: <*>] Total memory: <*> MB, used: <*> MB"
+E25,"[instance: <*>] memory limit: <*> MB, free: <*> MB"
+E26,"[instance: <*>] Total disk: <*> GB, used: <*> GB"
+E27,"[instance: <*>] disk limit not specified, defaulting to unlimited"
+E28,"[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU"
+E29,"[instance: <*>] vcpu limit not specified, defaulting to unlimited"
+E30,[instance: <*>] Claim successful
+E31,Auditing locally available compute resources for node <*>
+E32,Total usable vcpus: <*> total allocated vcpus: <*>
+E33,Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[<*>]
+E34,Compute_service record updated for <*>
+E35,Successfully synced instances from host '<*>'.
+E36,The instance sync for host <*> did not match. Re-created its InstanceList.
+E37,Base or swap file too young to remove: <*>
+E38,couldn't obtain the vcpu count from domain id: <*> exception: Requested operation is not valid: cpu affinity is not supported
+E39,Running instance usage audit for host <*> from <*> to <*> instances.
+E40,Error during ComputeManager._run_image_cache_manager_pass
+E41,Bad response code while validating token: <*>
+E42,Identity response: <*>
+E43,Unable to validate token: Failed to fetch token data from <*>

@@ -1,0 +1,644 @@
+Parsing file: ./dataset/Proxifier
+./dataset/Proxifier/Proxifier_full.log_structured.csv
+===========================================
+Line-0/21320: No match. <*> close, 0 bytes sent, 0 bytes received, lifetime <*>
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: <*> close, 403 bytes sent, 426 bytes received, lifetime <*>
+Reference log 2: <*> close, 501 bytes sent, 530 bytes received, lifetime <*>
+Reference log 3: <*> close, 599 bytes sent, 248 bytes received, lifetime <*>
+Primary Log: <*> close, 0 bytes sent, 0 bytes received, lifetime <*>
+Output Template:
+
+Total basic query times = 1
+Total basic tokens consumed = 592
+	============  Response  ====================
+<*> close, {placeholder} bytes sent, {placeholder} bytes received, lifetime <*>
+	============  Query time  ====================
+0.8606350421905518
+	Post Template: `<*> close, <*> bytes sent, <*> bytes received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes sent, <*> bytes received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes sent, <*> bytes received, lifetime <*>`
+----------  start over-general check  ----------
+	Post Template: `<*> close, <*> bytes sent, <*> bytes received, lifetime <*>`
+----------  finish over-general check  ----------
+template after check: <*> close, <*> bytes sent, <*> bytes received, lifetime <*>
+queried_new_template:  <*> close, <*> bytes sent, <*> bytes received, lifetime <*>
+===========================================
+===========================================
+Line-12/21320: No match. <*> close, 1228 bytes (<*> <*>) sent, 0 bytes received, lifetime <*>
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: <*> close, 485545 bytes (474 <*>) sent, 945 bytes received, lifetime 00:11
+Reference log 2: <*> close, 1195 bytes (<*> <*>) sent, 421 bytes received, lifetime 00:16
+Reference log 3: <*> close, 247036 bytes (241 <*>) sent, 156 bytes received, lifetime <*>
+Primary Log: <*> close, 1228 bytes (<*> <*>) sent, 0 bytes received, lifetime <*>
+Output Template:
+
+Total basic query times = 2
+Total basic tokens consumed = 1232
+	============  Response  ====================
+<*> close, {placeholder} bytes ({placeholder} <*>) sent, {placeholder} bytes received, lifetime <*>
+	============  Query time  ====================
+0.6262567043304443
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>`
+----------  start over-general check  ----------
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>`
+----------  finish over-general check  ----------
+template after check: <*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>
+----------- Check whether need merge -----------
+Corresponding tokens: [[], [], [], [], ['(<*>)'], [], [], [], [], [], []]
+Corresponding similar tokens:[[], [], [], [], [], [], [], [], [], [], []]
+log_template1: <*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>
+log_template2: <*> close, <*> bytes sent, <*> bytes received, lifetime <*>
+fail to pass check to merge
+queried_new_template:  <*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>
+===========================================
+===========================================
+Line-13/21320: No match. <*> open through proxy <*> HTTPS
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: <*> open through proxy <*> HTTPS
+Output Template:
+
+Total basic query times = 3
+Total basic tokens consumed = 1723
+	============  Response  ====================
+<*> open through proxy <*> HTTPS
+	============  Query time  ====================
+0.7418432235717773
+	Post Template: `<*> open through proxy <*> HTTPS`
+	Post Template: `<*> open through proxy <*> HTTPS`
+	Post Template: `<*> open through proxy <*> HTTPS`
+----------  start over-general check  ----------
+	Post Template: `<*> open through proxy <*> HTTPS`
+----------  finish over-general check  ----------
+template after check: <*> open through proxy <*> HTTPS
+queried_new_template:  <*> open through proxy <*> HTTPS
+===========================================
+===========================================
+Line-48/21320: No match. <*> close, 1036 bytes (<*> <*>) sent, 34151 bytes (<*> <*>) received, lifetime <*>
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: <*> close, 2430 bytes (<*> <*>) sent, 530823 bytes (518 <*>) received, lifetime 00:02
+Reference log 2: <*> close, 176425 bytes (172 <*>) sent, 77636 bytes (<*> <*>) received, lifetime 03:00
+Reference log 3: <*> close, 1166 bytes (<*> <*>) sent, 320323 bytes (312 <*>) received, lifetime <*>
+Primary Log: <*> close, 1036 bytes (<*> <*>) sent, 34151 bytes (<*> <*>) received, lifetime <*>
+Output Template:
+
+Total basic query times = 4
+Total basic tokens consumed = 2401
+	============  Response  ====================
+<*> close, {placeholder} bytes ({placeholder} <*>) sent, {placeholder} bytes ({placeholder} <*>) received, lifetime <*>
+	============  Query time  ====================
+0.6901049613952637
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>`
+----------  start over-general check  ----------
+	Post Template: `<*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>`
+----------  finish over-general check  ----------
+template after check: <*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>
+----------- Check whether need merge -----------
+Corresponding tokens: [[], [], [], [], [], [], [], [], ['(<*>)'], [], [], []]
+Corresponding similar tokens:[[], [], [], [], [], [], [], [], [], [], [], []]
+log_template1: <*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>
+log_template2: <*> close, <*> bytes (<*>) sent, <*> bytes received, lifetime <*>
+fail to pass check to merge
+queried_new_template:  <*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>
+===========================================
+===========================================
+Line-69/21320: No match. <*> close, 451 bytes sent, 18846 bytes (<*> <*>) received, lifetime <*>
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: <*> close, 830 bytes sent, 112553 bytes (109 <*>) received, lifetime 00:41
+Reference log 2: <*> close, 426 bytes sent, 4377 bytes (<*> <*>) received, lifetime 00:02
+Reference log 3: <*> close, 439 bytes sent, 114955 bytes (112 <*>) received, lifetime <*>
+Primary Log: <*> close, 451 bytes sent, 18846 bytes (<*> <*>) received, lifetime <*>
+Output Template:
+
+Total basic query times = 5
+Total basic tokens consumed = 3044
+	============  Response  ====================
+<*> close, {placeholder} bytes sent, {placeholder} bytes ({placeholder} <*>) received, lifetime <*>
+	============  Query time  ====================
+0.5761241912841797
+	Post Template: `<*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>`
+	Post Template: `<*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>`
+----------  start over-general check  ----------
+	Post Template: `<*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>`
+----------  finish over-general check  ----------
+template after check: <*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>
+----------- Check whether need merge -----------
+Corresponding tokens: [[], [], [], [], [], [], [], [], [], [], [], []]
+Corresponding similar tokens:[[], [], [], [], ['(<*>)'], [], [], [], [], [], [], []]
+log_template1: <*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>
+log_template2: <*> close, <*> bytes (<*>) sent, <*> bytes (<*>) received, lifetime <*>
+fail to pass check to merge
+queried_new_template:  <*> close, <*> bytes sent, <*> bytes (<*>) received, lifetime <*>
+===========================================
+===========================================
+Line-2296/21320: No match. <*> open through proxy <*> SOCKS5
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: <*> open through proxy <*> SOCKS5
+Output Template:
+
+Total basic query times = 6
+Total basic tokens consumed = 3536
+	============  Response  ====================
+<*> open through proxy <*>
+	============  Query time  ====================
+0.7173452377319336
+	Post Template: `<*> open through proxy <*>`
+	Post Template: `<*> open through proxy <*>`
+	Post Template: `<*> open through proxy <*>`
+----------  start over-general check  ----------
+	Post Template: `<*> open through proxy <*>`
+----------  finish over-general check  ----------
+template after check: <*> open through proxy <*>
+----------- Check whether need merge -----------
+Corresponding tokens: [[], [], [], [], [], []]
+Corresponding similar tokens:[[], [], [], [], [], ['HTTPS']]
+log_template1: <*> open through proxy <*>
+log_template2: <*> open through proxy <*> HTTPS
+fail to pass check to merge
+queried_new_template:  <*> open through proxy <*>
+===========================================
+===========================================
+Line-2582/21320: No match. <*> error : A connection request was canceled before the completion.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: <*> error : A connection request was canceled before the completion.
+Output Template:
+
+Total basic query times = 7
+Total basic tokens consumed = 4037
+	============  Response  ====================
+<*> error : A connection request was canceled before the completion.
+	============  Query time  ====================
+0.6043369770050049
+	Post Template: `<*> error : A connection request was canceled before the completion.`
+	Post Template: `<*> error : A connection request was canceled before the completion.`
+	Post Template: `<*> error : A connection request was canceled before the completion.`
+----------  start over-general check  ----------
+	Post Template: `<*> error : A connection request was canceled before the completion.`
+----------  finish over-general check  ----------
+template after check: <*> error : A connection request was canceled before the completion.
+queried_new_template:  <*> error : A connection request was canceled before the completion.
+===========================================
+===========================================
+Line-2586/21320: No match. <*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: <*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.
+Output Template:
+
+Total basic query times = 8
+Total basic tokens consumed = 4549
+	============  Response  ====================
+<*> error : Could not connect through proxy {placeholder} - Proxy closed the connection unexpectedly.
+	============  Query time  ====================
+0.9568078517913818
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.`
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.`
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.`
+----------  start over-general check  ----------
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.`
+----------  finish over-general check  ----------
+template after check: <*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.
+queried_new_template:  <*> error : Could not connect through proxy <*> - Proxy closed the connection unexpectedly.
+===========================================
+===========================================
+Line-4103/21320: No match. <*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code 403
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: <*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code 503
+Reference log 2: wpad:80 error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code 503
+Reference log 3: srkodhptqlryvjp:80 error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code 503
+Primary Log: <*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code 403
+Output Template:
+
+Total basic query times = 9
+Total basic tokens consumed = 5194
+	============  Response  ====================
+<*> error : Could not connect through proxy {placeholder} - Proxy server cannot establish a connection with the target, status code {placeholder}
+	============  Query time  ====================
+0.6590628623962402
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>`
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>`
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>`
+----------  start over-general check  ----------
+	Post Template: `<*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>`
+----------  finish over-general check  ----------
+template after check: <*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>
+queried_new_template:  <*> error : Could not connect through proxy <*> - Proxy server cannot establish a connection with the target, status code <*>
+===========================================
+===========================================
+Line-15022/21320: No match. <*> error : Could not connect to proxy <*> - Could not resolve <*> error 11001
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: <*> error : Could not connect to proxy <*> - connection attempt failed with error 10061
+Reference log 2: awqiizxequsixgr:80 error : Could not connect to proxy <*> - Could not resolve <*> error 11001
+Reference log 3: nmjylyjluykle:80 error : Could not connect to proxy <*> - Could not resolve <*> error 11001
+Primary Log: <*> error : Could not connect to proxy <*> - Could not resolve <*> error 11001
+Output Template:
+
+Total basic query times = 10
+Total basic tokens consumed = 5818
+	============  Response  ====================
+<*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>
+	============  Query time  ====================
+0.6555440425872803
+	Post Template: `<*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>`
+	Post Template: `<*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>`
+	Post Template: `<*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>`
+----------  start over-general check  ----------
+	Post Template: `<*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>`
+----------  finish over-general check  ----------
+template after check: <*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>
+queried_new_template:  <*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>
+===========================================
+===========================================
+Line-18136/21320: No match. <*> error : Could not connect to proxy <*> - connection attempt failed with error 10061
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: <*> error : Could not connect to proxy <*> - Could not resolve <*> error 11001
+Primary Log: <*> error : Could not connect to proxy <*> - connection attempt failed with error 10061
+Output Template:
+
+Total basic query times = 11
+Total basic tokens consumed = 6365
+	============  Response  ====================
+<*> error : Could not connect to proxy <*> - {placeholder} error {placeholder}
+	============  Query time  ====================
+0.6492750644683838
+	Post Template: `<*> error : Could not connect to proxy <*> - <*> error <*>`
+	Post Template: `<*> error : Could not connect to proxy <*> - <*> error <*>`
+	Post Template: `<*> error : Could not connect to proxy <*> - <*> error <*>`
+----------  start over-general check  ----------
+	Post Template: `<*> error : Could not connect to proxy <*> - connection attempt failed with error <*>`
+----------  finish over-general check  ----------
+template after check: <*> error : Could not connect to proxy <*> - connection attempt failed with error <*>
+----------- Check whether need merge -----------
+Corresponding tokens: [[], [], [], [], [], [], [], [], [], [], ['connection', 'attempt', 'failed', 'with'], [], []]
+Corresponding similar tokens:[[], [], [], [], [], [], [], [], [], [], ['Could', 'not', 'resolve', '<*>'], [], []]
+log_template1: <*> error : Could not connect to proxy <*> - connection attempt failed with error <*>
+log_template2: <*> error : Could not connect to proxy <*> - Could not resolve <*> error <*>
+fail to pass check to merge
+queried_new_template:  <*> error : Could not connect to proxy <*> - connection attempt failed with error <*>
+===========================================
+start writing log structured csv.
+end writing log structured csv.
+Parsing done. [Time taken: 0:00:14.145748]
+Final total query times = 11
+Final total tokens consumed = 6365
+
+=== Evaluation on Proxifier ===
+Evaluate parsing result: ./result/gemini-1.5-flash-8b/Proxifier/Proxifier_full.log_structured.csv
+Start compute grouping accuracy
+Grouping_Accuracy (GA): 1.0000, FGA: 1.0000,
+Grouping Accuracy calculation done. [Time taken: 0.014]
+Parsing_Accuracy (PA): 0.9996
+Parsing Accuracy calculation done. [Time taken: 0.001]
+1-num-8, {'<*> open through proxy <*> SOCKS5'} | {'<*> open through proxy <*>'}
+PTA: 0.9091, RTA: 0.9091 FTA: 0.9091
+Identify : 11, Groundtruth : 11
+Template-level accuracy calculation done. [Time taken: 0.006]

@@ -1,0 +1,72 @@
+EventId,EventTemplate
+E1,Reading configuration from: <*>
+E2,Defaulting to majority quorums
+E3,autopurge.snapRetainCount set to <*>
+E4,autopurge.purgeInterval set to <*>
+E5,Purge task is not scheduled.
+E6,Starting quorum peer
+E7,binding to port <*>
+E8,tickTime set to <*>
+E9,minSessionTimeout set to <*>
+E10,maxSessionTimeout set to <*>
+E11,initLimit set to <*>
+E12,<*> not found! Creating with a reasonable default of <*>. This should only happen when you are upgrading your installation
+E13,My election bind port: <*>
+E14,LOOKING
+E15,"New election. My id = <*>, proposed zxid=<*>"
+E16,"Notification: <*> (<*>), <*> (<*>), <*> (<*>), <*> (<*>), <*> (<*>), <*> (<*>), <*> (<*>)"
+E17,Cannot open channel to <*> at election address <*>
+E18,Notification time out: <*>
+E19,Received connection request <*>
+E20,FOLLOWING
+E21,TCP NoDelay set to: <*>
+E22,"Server environment:zookeeper.version=<*>, built on <*> <*> <*>"
+E23,Server environment:host.name=<*>
+E24,Server environment:<*>=<*>
+E25,Created server with tickTime <*> minSessionTimeout <*> maxSessionTimeout <*> datadir <*> snapdir <*>
+E26,FOLLOWING - LEADER ELECTION TOOK - <*>
+E27,Getting a diff from the leader <*>
+E28,Snapshotting: <*> to <*>
+E29,"Connection broken for id <*>, my id = <*>, error = <*>"
+E30,Interrupting <*>
+E31,Interrupted while waiting for message on queue
+E32,<*> worker leaving thread
+E33,Got zxid <*> expected <*>
+E34,Creating new log file: <*>
+E35,Accepted socket connection from <*>
+E36,Connection request from <*>; will be dropped if server is in r-o mode
+E37,Client attempting to establish new session at <*>
+E38,Established session <*> with negotiated timeout <*> for client <*>
+E39,caught <*> exception
+E40,Closed socket connection for client <*> which had sessionid <*>
+E41,Revalidating client: <*>
+E42,Exception when using channel: for id <*> my id = <*> error = <*>
+E43,Unexpected Exception:
+E44,Exception causing close of session <*> due to <*>: <*>
+E45,Reading snapshot <*>
+E46,"Have smaller server identifier, so dropping the connection: (<*>, <*>)"
+E47,Exception when following the leader
+E48,shutdown called
+E49,Shutting down
+E50,shutting down
+E51,<*> exited loop!
+E52,shutdown of request processor complete
+E53,<*> exited!
+E54,"Unexpected exception, tries=<*>, connecting to <*>"
+E55,LEADING
+E56,LEADING - LEADER ELECTION TOOK - <*>
+E57,Follower sid: <*> : info : <*>
+E58,Synchronizing with Follower sid: <*> maxCommittedLog=<*> minCommittedLog=<*> peerLastZxid=<*>
+E59,Sending <*>
+E60,Commiting zxid <*> from <*> not first!
+E61,First is <*>
+E62,Have quorum of supporters; starting up and setting last processed zxid: <*>
+E63,"Expiring session <*>, timeout of <*> exceeded"
+E64,Processed session termination for sessionid: <*>
+E65,Unexpected exception causing shutdown while sock still open
+E66,******* GOODBYE <*> ********
+E67,Shutdown called
+E68,exception while shutting down acceptor: <*>: <*>
+E69,Getting a snapshot from <*>
+E70,Closed socket connection for client <*> (no session established for client)
+E71,Got user-level KeeperException when processing sessionid:<*> type:<*> cxid:<*> zxid:<*> txntype:<*> reqpath:<*> Error Path:<*> Error:KeeperErrorCode = <*> for <*>

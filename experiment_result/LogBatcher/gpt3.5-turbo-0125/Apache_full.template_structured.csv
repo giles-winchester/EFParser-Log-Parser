@@ -1,0 +1,33 @@
+EventID,EventTemplate,Occurrence
+E1,[client <*>] File does not exist: <*>,20861
+E2,[client <*>] Directory index forbidden by rule: <*>,6745
+E3,jk2_init() Found child <*> in scoreboard slot <*>,6335
+E4,workerEnv.init() ok <*>,5708
+E5,mod_jk child workerEnv in error state <*>,4349
+E6,[client <*>] script not found or unable to stat: <*>,3301
+E7,mod_jk2 Shutting down,1336
+E8,mod_jk child init <*> <*>,1259
+E9,jk2_init() Can't find child <*> in scoreboard,971
+E10,"env.createBean2(): Factory error creating <*> ( <*>, <*>)",180
+E11,"child process <*> still did not exit, sending a SIGTERM",168
+E12,[client <*>] attempt to invoke directory as script: <*>,92
+E13,LDAP: Built with OpenLDAP LDAP SDK,53
+E14,LDAP: SSL support unavailable,53
+E15,Digest: generating secret for digest authentication ...,45
+E16,Digest: done,45
+E17,config.update(): Can't create <*>:jni,45
+E18,config.update(): Can't create vm:,45
+E19,config.update(): Can't create worker.jni:onStartup,45
+E20,config.update(): Can't create worker.jni:onShutdown,45
+E21,mod_python: Creating <*> session mutexes based on <*> max processes and <*> max threads.,45
+E22,mod_security/<*> configured,45
+E23,<*> (<*>) configured -- resuming normal operations,45
+E24,[client <*>] request failed: URI too long (longer than <*>),39
+E25,"Graceful restart requested, doing restart",37
+E26,<*>.mapUri() uri must start with /,27
+E27,[client <*>] Invalid URI in request GET <*>,27
+E28,[client <*>] request failed: error reading the headers,14
+E29,suEXEC mechanism enabled (wrapper: <*>),8
+E30,[client <*>] client sent <*> request without hostname (see RFC2616 section <*>): /,8
+E31,[client <*>] Attempt to serve directory: <*>,1
+E32,"[client <*>] mod_security: Access denied with code <*>. Error reading POST data, error_code=<*> [hostname ""<*>""] [uri ""<*>""]",1

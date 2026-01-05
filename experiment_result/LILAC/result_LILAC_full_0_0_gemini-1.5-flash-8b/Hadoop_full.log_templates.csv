@@ -1,0 +1,228 @@
+EventId,EventTemplate
+E1,loaded properties from <*>
+E2,Scheduled snapshot period at <*> second(s).
+E3,<*> metrics system started
+E4,Executing with tokens:
+E5,"Kind: <*>, Service: <*>, Ident: <*>"
+E6,Sleeping for <*> before retrying again. Got <*> now.
+E7,mapreduce.cluster.local.dir for child: <*>
+E8,"<*> is deprecated. Instead, use <*>"
+E9,ProcfsBasedProcessTree currently is supported only on <*>.
+E10,Using ResourceCalculatorProcessTree : <*>
+E11,Processing split: <*>+<*>
+E12,(EQUATOR) <*> kvi <*>(<*>)
+E13,mapreduce.task.io.sort.mb: <*>
+E14,soft limit at <*>
+E15,bufstart = <*>; bufvoid = <*>
+E16,kvstart = <*>; length = <*>
+E17,Map output collector class = <*>
+E18,Spilling map output
+E19,Finished spill <*>
+E20,(RESET) equator <*> kv <*>(<*>) kvi <*>(<*>)
+E21,I/O error constructing remote block reader.
+E22,"Failed to connect to <*> for <*>, add to deadNodes and continue. <*>: <*>"
+E23,Successfully connected to <*> for <*>
+E24,Starting flush of map output
+E25,Merging <*> sorted segments
+E26,"Down to the last merge-pass, with <*> segments left of total size: <*> bytes"
+E27,Task:<*> is done. And is in the process of committing
+E28,Task <*> done.
+E29,Using ShuffleConsumerPlugin: <*>
+E30,"MergerManager: memoryLimit=<*>, maxSingleShuffleLimit=<*>, mergeThreshold=<*>, ioSortFactor=<*>, memToMemMergeOutputsThreshold=<*>"
+E31,<*> Thread started: EventFetcher for fetching <*> Events
+E32,<*>: Got <*> new map-outputs
+E33,Assigning <*> with <*> to <*>
+E34,assigned <*> of <*> to <*> to fetcher#<*>
+E35,for url=<*> sent hash and received reply
+E36,<*>: Shuffling to disk since <*> is greater than maxSingleShuffleLimit (<*>)
+E37,fetcher#<*> about to shuffle output of map <*> decomp: <*> len: <*> to <*>
+E38,Ignoring obsolete output of KILLED map-task: '<*>'
+E39,Created MRAppMaster for application <*>
+E40,OutputCommitter set in config <*>
+E41,OutputCommitter is <*>
+E42,Registering class <*> for class <*>
+E43,Default file system [<*>]
+E44,Emitting job history data to the <*> server is not enabled
+E45,Adding job token for <*> to jobTokenSecretManager
+E46,Not uberizing <*> because: <*>;
+E47,Input size for job <*> = <*>. Number of splits = <*>
+E48,Number of reduces for job <*> = <*>
+E49,"MRAppMaster launching <*>, <*>, multi-container job <*>."
+E50,Using <*> class <*>
+E51,Starting Socket Reader <*> for port <*>
+E52,Adding protocol <*> to the server
+E53,<*> starting
+E54,Instantiated MRClientService at <*>
+E55,Logging to <*>(<*>) via <*>
+E56,Http request log for <*> is not defined
+E57,Added global filter <*> (class=<*>)
+E58,Added filter <*> (class=<*>) to context <*>
+E59,adding path spec: <*>
+E60,Jetty bound to port <*>
+E61,jetty-<*>
+E62,Extract jar:file:<*> to <*>
+E63,Started HttpServer2$<*>
+E64,Web app /<*> started at <*>
+E65,Registered webapp <*> modules
+E66,JOB_CREATE <*>
+E67,nodeBlacklistingEnabled:true
+E68,maxTaskFailuresPerNode is <*>
+E69,blacklistDisablePercent is <*>
+E70,Connecting to ResourceManager at <*>
+E71,"maxContainerCapability: <memory:<*>, vCores:<*>"
+E72,queue: <*>
+E73,Upper limit on the thread pool size is <*>
+E74,yarn.client.max-cached-nodemanagers-proxies : <*>
+E75,Resolved <*> to <*>
+E76,<*> Task Transitioned from <*> to <*>
+E77,<*> TaskAttempt Transitioned from <*> to <*>
+E78,"mapResourceRequest:<memory:<*>, vCores:<*>"
+E79,"Event Writer setup for JobId: <*>, File: <*>"
+E80,Before Scheduling: PendingReds:<*> ScheduledMaps:<*> ScheduledReds:<*> AssignedMaps:<*> AssignedReds:<*> CompletedMaps:<*> CompletedReds:<*> ContAlloc:<*> ContRel:<*> HostLocal:<*> RackLocal:<*>
+E81,"getResources() for <*>: ask=<*> release=<*> newContainers=<*> finishedContainers=<*> resourcelimit=<memory:<*>, vCores:<*> knownNMs=<*>"
+E82,"Recalculating schedule, headroom=<*>,<*>"
+E83,Reduce slow start threshold not met. completedMapsForReduceSlowstart <*>
+E84,Got allocated containers <*>
+E85,Assigned container <*> to attempt <*>
+E86,After Scheduling: PendingReds:<*> ScheduledMaps:<*> ScheduledReds:<*> AssignedMaps:<*> AssignedReds:<*> CompletedMaps:<*> CompletedReds:<*> ContAlloc:<*> ContRel:<*> HostLocal:<*> RackLocal:<*>
+E87,The job-jar file on the remote FS is <*>
+E88,The job-conf file on the remote FS is <*>
+E89,Adding <*> tokens and <*> secret keys for NM use for launching container
+E90,Size of <*> is <*>
+E91,Putting <*> token in <*>
+E92,Processing the event EventType: <*> for container <*> taskAttempt <*>
+E93,Launching <*>
+E94,Opening proxy : <*>
+E95,Shuffle port returned by ContainerManager for <*> : <*>
+E96,TaskAttempt: [<*>] using containerId: [<*> on NM: [<*>]
+E97,ATTEMPT_START <*>
+E98,Auth successful for <*> (auth:SIMPLE)
+E99,JVM with ID : <*> asked for a task
+E100,JVM with ID: <*> given task: <*>
+E101,Progress of TaskAttempt <*> is : <*>
+E102,Exception in <*>
+E103,Abandoning <*>
+E104,Excluding datanode <*>
+E105,Done acknowledgement from <*>
+E106,KILLING <*>
+E107,Task succeeded with attempt <*>
+E108,Num completed Tasks: <*>
+E109,Reduce slow start threshold reached. Scheduling <*>.
+E110,All maps assigned. Ramping up all remaining reduces:<*>
+E111,Received completed container <*>
+E112,Diagnostics report from <*>: Container killed by the ApplicationMaster.
+E113,Assigned to <*>
+E114,DefaultSpeculator.addSpeculativeAttempt -- we are speculating <*>
+E115,We launched <*> speculations. Sleeping <*> milliseconds.
+E116,Scheduling a redundant attempt for task <*>
+E117,MapCompletionEvents request from <*> startIndex <*> maxEvents <*>
+E118,Killing taskAttempt:<*> because it is running on unusable node:04DN8IQ.fareast.corp.microsoft.com:<*>
+E119,Diagnostics report from <*>: Container released on a <*> node
+E120,Could not delete <*>
+E121,completedMapPercent <*> totalResourceLimit:<*> finalMapResourceLimit:<*> finalReduceResourceLimit:<*> netScheduledMapResource:<*> netScheduledReduceResource:<*>
+E122,Ramping up <*>
+E123,Socket Reader <*> for port <*>: readAndProcess from client <*> threw exception [<*>]
+E124,Issuing kill to other attempt <*>
+E125,Commit-pending state update from <*>
+E126,<*> given a go for committing the task output.
+E127,Commit go/no-go request from <*>
+E128,Result of canCommit for <*>: <*>
+E129,Calling handler for <*>
+E130,We are finishing cleanly so this is the last <*>
+E131,Notify RMCommunicator isAMLastRetry: <*>
+E132,RMCommunicator notified that shouldUnregistered is: <*>
+E133,Notify <*> isAMLastRetry: <*>
+E134,JobHistoryEventHandler notified that forceJobCompletion is <*>
+E135,Calling stop for all the services
+E136,Stopping <*>. Size of the outstanding queue size is <*>
+E137,Copying <*> to <*>
+E138,Copied to done location: <*>
+E139,Moved tmp to done: <*>
+E140,Setting job diagnostics to <*>
+E141,History url is <*>
+E142,Waiting for application to be successfully unregistered.
+E143,Final Stats: PendingReds:<*> ScheduledMaps:<*> ScheduledReds:<*> AssignedMaps:<*> AssignedReds:<*> CompletedMaps:<*> CompletedReds:<*> ContAlloc:<*> ContRel:<*> HostLocal:<*> RackLocal:<*>
+E144,Deleting staging directory <*> <*>
+E145,Stopping server on <*>
+E146,Stopping IPC Server listener on <*>
+E147,Stopping <*> Responder
+E148,<*> thread interrupted
+E149,Read <*> bytes from map-output for <*>
+E150,<*> freed by fetcher#<*> in <*>
+E151,<*> is interrupted.. Returning
+E152,finalMerge called with <*> in-memory map-outputs and <*> on-disk map-outputs
+E153,"Merging <*> files, <*> bytes from disk"
+E154,"Merging <*> segments, <*> bytes from memory into reduce"
+E155,Merging <*> intermediate segments out of a total of <*>
+E156,Task <*> is allowed to commit now
+E157,Saved output of task <*> to <*>
+E158,Recovery is enabled. Will try to recover from previous life on best effort basis.
+E159,Previous history file is at <*>
+E160,Read from history task <*>
+E161,Read completed tasks from history <*>
+E162,"Recovering task <*> from prior app attempt, status was <*>"
+E163,Stopping <*> metrics system...
+E164,<*> metrics system stopped.
+E165,<*> metrics system shutdown complete.
+E166,"Communication exception: <*>: <*>; Host Details : local host is: ""<*>""; destination host is: ""<*>"";"
+E167,Retrying connect to server: <*>. Already tried <*> time(s); maxRetries=<*>
+E168,"Releasing unassigned and invalid container Container: [<*>, <*>, <*>, <*>, <*>, <*>], RM may have assignment issues"
+E169,Container complete event for unknown container id <*>
+E170,Cannot assign container <*> for a map as either container <*> or no pending map tasks - maps.isEmpty=<*>
+E171,"Retrying connect to server: <*>. Already tried <*> time(s); retry policy is RetryUpToMaximumCountWithFixedSleep(maxRetries=<*>, sleepTime=<*> MILLISECONDS)"
+E172,Killing taskAttempt:<*> because it is running on unusable node:MININT-75DGDAM1.fareast.corp.microsoft.com:<*>
+E173,Address change detected. Old: <*> New: <*>
+E174,Failed to renew lease for [<*>] for <*> seconds. Will retry shortly ...
+E175,ERROR IN CONTACTING <*>.
+E176,Communication exception: <*>: Call From <*> to <*> failed on connection exception: <*>: <*>; For more details see: <*>
+E177,TaskAttempt killed because it ran on unusable node <*>: <*>. AttemptId:<*>
+E178,DFSOutputStream ResponseProcessor exception for block <*>: <*>
+E179,"Error Recovery for block <*> in pipeline <*>, <*>: bad datanode <*>"
+E180,"Could not obtain <*>: <*> after checking nodes = [<*>, <*>], ignoredNodes = <*> <*>. Will get new block locations from namenode and retry..."
+E181,"DFS chooseDataNode: got # <*> <*>, will wait for <*> msec."
+E182,DFS Read
+E183,Exception running child : <*> : <*> from <*> to <*> failed on <*> exception: <*>: <*>; For more details see: <*>
+E184,Runnning cleanup for the task <*>
+E185,Exception cleaning up: <*>: <*> from <*> to <*> failed on <*> exception: <*>: <*>; For more details see: <*>
+E186,"Slow ReadProcessor read fields took <*> (threshold=<*>); ack: seqno: <*> status: <*> status: <*> downstreamAckTimeNanos: <*>, targets: [<*>, <*>]"
+E187,DataStreamer Exception
+E188,Task: <*> - exited : <*>: <*> failed on <*> exception: <*>: <*>; For more details see: <*>
+E189,Diagnostics report from <*>: Error: <*>: <*> from <*> to <*> failed on <*>: <*>; For more details see: <*>
+E190,Task cleanup failed for attempt <*>
+E191,Error writing History Event: <*>
+E192,<*> failures on node <*>
+E193,Added <*> to list of failed maps
+E194,Could not contact RM after <*> milliseconds.
+E195,Error communicating with RM: Could not contact RM after <*> milliseconds.
+E196,"In stop, writing event <*>"
+E197,Service <*> failed in state <*>; cause: <*>: <*>
+E198,Diagnostics report from <*>: cleanup failed for container <*> : <*>: <*>
+E199,Exception while <*>
+E200,Graceful stop failed
+E201,Diagnostics report from <*>: AttemptID:<*> Timed out after <*> secs
+E202,Ramping down all scheduled reduces:<*>
+E203,Going to preempt <*> due to lack of space for maps
+E204,Preempting <*>
+E205,Reduce preemption successful <*>
+E206,Connection retry failed with <*> attempts in <*> seconds
+E207,Failed to connect to <*> with <*> map outputs
+E208,Reporting fetch failure for <*> to <*>
+E209,Error communicating with RM: Resource Manager doesn't recognize AttemptId: <*>
+E210,Found jobId <*> to have not been closed. Will close
+E211,Communication exception: <*>: <*> from <*> to <*> failed on <*>: <*>; For more details see: <*>
+E212,Process Thread Dump: <*>
+E213,"Last retry, killing <*>"
+E214,Diagnostics report from <*>: Error: <*>: <*>
+E215,Ignoring exception during close for <*>
+E216,Exception running child : <*> : <*>
+E217,Task: <*> - failed due to FSError: <*>: <*>
+E218,"Assigning container Container: [ContainerId: <*>, NodeId: <*>, NodeHttpAddress: <*>, Resource: <*>, Priority: <*>, Token: <*>, ] to fast fail map"
+E219,Assigned from <*>
+E220,Task: <*> - exited : <*>
+E221,"Unable to parse prior job history, aborting recovery"
+E222,Could not parse the <*> file. Will not have old <*>
+E223,Killing taskAttempt:<*> because it is running on unusable node:MININT-FNANLI5.fareast.corp.microsoft.com:<*>
+E224,Error closing writer for JobID: <*>
+E225,"IPC Server handler <*> on <*>, call statusUpdate(<*>, <*>), rpc version=<*>, client version=<*>, methodsFingerPrint=<*> from <*> Call#<*> Retry#<*>: <*>"
+E226,IPC Server handler <*> on <*> caught an exception
+E227,Shuffle failed : local error on this node: <*>

@@ -1,0 +1,47 @@
+EventID,EventTemplate,Occurrence
+E1,<*> <*> status: <*> len: <*> time: <*>,98733
+E2,image <*> at (<*>): checking,12043
+E3,"image <*> at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage",12043
+E4,Active base files: <*>,12035
+E5,[instance: <*>] VM Resumed (Lifecycle Event),4132
+E6,[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.,4049
+E7,Unknown base file: <*>,3059
+E8,Removable base files: <*>,3059
+E9,[instance: <*>] VM Stopped (Lifecycle Event),2067
+E10,[instance: <*>] Creating image,2066
+E11,[instance: <*>] VM Started (Lifecycle Event),2066
+E12,[instance: <*>] VM Paused (Lifecycle Event),2066
+E13,[instance: <*>] Instance spawned successfully.,2066
+E14,[instance: <*>] Took <*> seconds to spawn the instance on the hypervisor.,2066
+E15,[instance: <*>] Took <*> seconds to build instance.,2066
+E16,Creating event network-vif-plugged:<*> for instance <*>,2065
+E17,[instance: <*>] Took <*> seconds to deallocate network for instance.,2065
+E18,"[instance: <*>] Attempting claim: memory <*>, disk <*>, vcpus <*> CPU",2065
+E19,"[instance: <*>] Total memory: <*>, used: <*>",2065
+E20,"[instance: <*>] memory limit: <*>, free: <*>",2065
+E21,"[instance: <*>] Total disk: <*>, used: <*>",2065
+E22,"[instance: <*>] disk limit not specified, defaulting to unlimited",2065
+E23,"[instance: <*>] Total vcpu: <*> VCPU, used: <*> VCPU",2065
+E24,"[instance: <*>] vcpu limit not specified, defaulting to unlimited",2065
+E25,[instance: <*>] Claim successful,2065
+E26,[instance: <*>] Terminating instance,2064
+E27,[instance: <*>] Instance destroyed successfully.,2064
+E28,[instance: <*>] Deleting instance files <*>,2064
+E29,[instance: <*>] Deletion of <*> complete,2064
+E30,[instance: <*>] Took <*> seconds to destroy the instance on the hypervisor.,2064
+E31,HTTP exception thrown: No instances found for any event,2064
+E32,Removing base or swap file: <*>,2064
+E33,Auditing locally available compute resources for node <*>,1739
+E34,"Total usable vcpus: <*>, total allocated vcpus: <*>",1739
+E35,Final resource view: name=<*> phys_ram=<*> used_ram=<*> phys_disk=<*> used_disk=<*> total_vcpus=<*> used_vcpus=<*> pci_stats=[],1739
+E36,<*> record updated for <*>,1739
+E37,Base or swap file too young to remove: <*>,995
+E38,Successfully synced instances from host '<*>'.,502
+E39,The instance sync for host <*> did not match. Re-created its InstanceList.,364
+E40,"While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor.",45
+E41,Running instance usage audit for host <*> from <*> <*> to <*> <*>. <*> instances.,30
+E42,"couldn't obtain the vcpu count from domain id: <*>, exception: Requested operation is not valid: cpu affinity is not supported",12
+E43,Error during <*>,8
+E44,Bad response code while validating token: <*>,2
+E45,"Identity response: <!DOCTYPE HTML PUBLIC ""-//IETF//DTD HTML <*>//EN"">",2
+E46,Unable to validate token: Failed to fetch token data from identity server,2

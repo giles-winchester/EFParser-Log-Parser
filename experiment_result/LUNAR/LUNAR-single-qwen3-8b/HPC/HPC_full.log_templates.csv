@@ -1,0 +1,105 @@
+EventId,EventTemplate
+E1,<*> failed to configure resourcemgmt subsystem err = <*>
+E2,wait (command <*>)
+E3,boot (command <*>)
+E4,halt (command <*>)
+E5,clusterAddMember (command <*>)
+E6,risBoot (command <*>)
+E7,bootGenvmunix (command <*>)
+E8,member_delete (command <*>)
+E9,haltcluster (command <*>)
+E10,Command has completed successfully
+E11,Targeting domains:<*> and nodes:<*>
+E12,Targeting domains:<*> and nodes:<*> child of command <*>
+E13,psu failure\ ambient=<*>
+E14,PSU status ( on off )
+E15,PSU status ( off on )
+E16,ambient=<*> threshold exceeded
+E17,Temperature (<*>) exceeds warning threshold
+E18,ClusterFileSystem: There is no server for ServerFileSystem domain <*>
+E19,NIFF: node <*> detected a failed network connection on network <*> via interface <*>
+E20,ServerFileSystem: An ServerFileSystem domain panic has occurred on <*>
+E21,Fan speeds ( <*> )
+E22,fan failure\ ambient=<*>
+E23,Command has been aborted
+E24,Command Failed on: <*>
+E25,Failed subcommands <*>
+E26,Failed subcommands 3825\ 3845\ <*>
+E27,Failed subcommands 3923\ <*>
+E28,Failed subcommands 3923\ 3925\ 3927\ 3931\ 3937\ <*>
+E29,power/control ok
+E30,power/control problem
+E31,no recent update
+E32,update received
+E33,Link error
+E34,Link in reset
+E35,Link ok
+E36,Link error on broadcast tree Interconnect-<*>
+E37,ServerFileSystem: ServerFileSystem domain <*> is full
+E38,ServerFileSystem domain <*> is full
+E39,ClusterFileSystem: ServerFileSystem domain <*> is no longer served by node <*>
+E40,running
+E41,configured out
+E42,blocked
+E43,not responding
+E44,starting
+E45,closing
+E46,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E47,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok>
+E48,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E49,active
+E50,inconsistent nodesets <*> <ok> <*> <ok>
+E51,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E52,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E53,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E54,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E55,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E56,responding
+E57,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E58,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E59,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E60,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E61,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E62,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E63,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E64,unknown
+E65,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E66,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E67,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E68,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E69,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E70,inconsistent nodesets <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok> <*> <ok>
+E71,warning
+E72,critical
+E73,normal
+E74,ambient=<*>
+E75,boot (command <*>) Error: Unknown We failed to determine the state of this node
+E76,halt (command <*>) Error: timeout waiting for SRM prompt
+E77,boot (command <*>) Error: Console-Busy Port already in use
+E78,Linkerror event interval expired
+E79,clusterAddMember (command <*>) Error: cluster_add_member failed unexpectedly\ check /cluster/admin/cluster_add_member.log: <ABORT code errored: kill: <*>: no such process>
+E80,risBoot (command <*>) Error: Timed out while waiting for SRM prompt: <ABORT code completed>
+E81,risBoot (command <*>) Error: failed to RIS boot: <ABORT code completed>
+E82,bootGenvmunix (command <*>) Error: Timeout waiting for system to come up: <ABORT code completed>
+E83,member_delete (command <*>) Error: <*> is NOT a member of cluster <*>
+E84,bootGenvmunix (command <*>) Error: node returned to srm while booting: <ABORT code completed>
+E85,boot (command <*>) Error: HALT asserted\ cannot continue
+E86,boot (command <*>) Error: timeout waiting for Loading LMF licenses
+E87,boot (command <*>) Error: timeout while booting.
+E88,boot (command <*>) Error: node went to SRM while trying to boot
+E89,haltcluster (command <*>) Error: timeout waiting for SRM prompts
+E90,Failed subcommands 2120\ 2123\ <*>
+E91,Command Cancelled - cluster would lose quorum
+E92,halt (command <*>) Error: Couldn\047t Connect to console (state = REFUSED)
+E93,clusterAddMember (command <*>) Error: Cannot run clusterAddMember\ because <*> connection state is REFUSED and needs to be SRM
+E94,boot (command <*>) Error: node went to SRM while booting
+E95,haltcluster (command <*>) Error: haltcluster: bad spawn id
+E96,member_delete (command <*>) Error: node is up according to cluster_get_info
+E97,Failed subcommands 2988\ 2989\ 2990\ 2991\ 2992\ 2994\ <*>
+E98,link errors remain current
+E99,boot (command <*>) Error: System could not find kernel
+E100,wait (command <*>) Error: Unknown We failed to determine the state of this node
+E101,boot (command <*>) Error: CMF-Port This node\047s port is not connected
+E102,wait (command <*>) Error: Console-Busy Port already in use
+E103,NIFF: node <*> has detected an available network connection on network <*> via interface <*>
+E104,Component State Change: Component <*> is in the available state (HWID=<*>)

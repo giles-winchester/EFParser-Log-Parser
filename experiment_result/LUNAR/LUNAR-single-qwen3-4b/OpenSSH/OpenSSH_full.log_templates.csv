@@ -1,0 +1,43 @@
+EventId,EventTemplate
+E1,reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!
+E2,Invalid user <*> from <*>
+E3,input_userauth_request: invalid user <*> [preauth]
+E4,pam_unix(<*>:auth): check pass; user <*>
+E5,Failed password for invalid user <*> from <*> port <*> ssh2
+E6,Connection closed by <*> [preauth]
+E7,Received disconnect from <*>: <*>: Bye Bye [preauth]
+E8,pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>
+E9,Failed password for <*> from <*> port <*> ssh2
+E10,message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]
+E11,Disconnecting: Too many authentication failures for <*> [preauth]
+E12,PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>
+E13,PAM service(sshd) ignoring max retries; <*> > <*>
+E14,Did not receive identification string from <*>
+E15,error: Received disconnect from <*>: <*>: <*>: Auth fail [preauth]
+E16,Received disconnect from <*>: <*>: Closed due to user request. [preauth]
+E17,error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]
+E18,Accepted password for <*> from <*> port <*> ssh2
+E19,pam_unix(sshd:session): session opened for user <*> by (uid=<*>)
+E20,Received disconnect from <*>: <*>: disconnected by user
+E21,pam_unix(sshd:session): session closed for user <*>
+E22,fatal: Write failed: Connection reset by peer [preauth]
+E23,fatal: Read from socket failed: Connection reset by peer [preauth]
+E24,Bad packet length <*> [preauth]
+E25,Disconnecting: Packet corrupt [preauth]
+E26,Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!
+E27,Received disconnect from <*>: <*>: [preauth]
+E28,fatal: no hostkey alg [preauth]
+E29,Bad protocol version identification <*> from <*> port <*>
+E30,Bad protocol version identification 'GET / <*> <*>' from <*> port <*>
+E31,Received disconnect from <*>: <*>: Client disconnecting normally [preauth]
+E32,error: Received disconnect from <*>: <*>: <*>: timeout in waiting for rekeying process. [preauth]
+E33,Failed password for invalid user from <*> port <*> ssh2
+E34,error: connect_to <*> port <*>: failed.
+E35,Corrupted MAC on input. [preauth]
+E36,Bad protocol version identification 'GET /manager/html <*>' from <*> port <*>
+E37,error: Received disconnect from <*>: <*>: <*>: User authentication canceled by user [preauth]
+E38,Received disconnect from <*>: <*>: disconnect [preauth]
+E39,error: Received disconnect from <*>: <*>: Authentication cancelled by user. [preauth]
+E40,Received disconnect from <*>: <*>: Disconnect requested by Windows SSH Client.
+E41,Bad protocol version identification 'CONNECT <*> <*>' from <*> port <*>
+E42,"Received disconnect from <*>: <*>: Normal Shutdown, Thank you for playing [preauth]"

@@ -1,0 +1,66 @@
+EventId,EventTemplate
+E1,<*> failed to configure resourcemgmt subsystem err = <*>
+E2,wait (command <*>)
+E3,boot (command <*>)
+E4,halt (command <*>)
+E5,clusterAddMember (command <*>)
+E6,<*> (command <*>)
+E7,Command has completed successfully
+E8,Targeting domains:<*> and nodes:<*>
+E9,psu failure\ ambient=<*>
+E10,PSU status ( <*> )
+E11,ambient=<*> threshold exceeded
+E12,Temperature (<*>) exceeds warning threshold
+E13,ClusterFileSystem: There is no server for ServerFileSystem domain <*>
+E14,NIFF: node <*> detected a failed network connection on network <*> via interface <*>
+E15,ServerFileSystem: An ServerFileSystem domain panic has occurred on <*>
+E16,Fan speeds ( <*> <*> <*> <*> <*> <*> )
+E17,fan failure\ ambient=<*>
+E18,Command has been aborted
+E19,Command Failed on: <*>
+E20,Failed subcommands <*>
+E21,power/control ok
+E22,power/control problem
+E23,no recent update
+E24,update received
+E25,Link error
+E26,Link in reset
+E27,Link ok
+E28,Link error on broadcast tree <*>
+E29,ServerFileSystem: ServerFileSystem domain <*> is full
+E30,ServerFileSystem domain <*> is full
+E31,ClusterFileSystem: ServerFileSystem domain <*> is no longer served by node <*>
+E32,running
+E33,configured out
+E34,blocked
+E35,not responding
+E36,starting
+E37,closing
+E38,inconsistent nodesets <*> <*> <ok> <*> <*> <ok> <*> <*> <ok> <*> <*> <ok> <*> <*> <ok>
+E39,inconsistent nodesets <*>-<*> <*> <ok> <*>-<*> <*> <ok> <*>-<*> <*> <ok>
+E40,active
+E41,inconsistent nodesets <*> <*> <ok> <*> <*> <ok>
+E42,responding
+E43,unknown
+E44,warning
+E45,critical
+E46,normal
+E47,ambient=<*>
+E48,boot (command <*>) Error: <*>
+E49,halt (command <*>) Error: <*>
+E50,Linkerror event interval expired
+E51,clusterAddMember (command <*>) Error: cluster_add_member failed unexpectedly\ check <*>: <ABORT code errored: kill: <*>: no such process>
+E52,risBoot (command <*>) Error: Timed out while waiting for SRM prompt: <*>
+E53,risBoot (command <*>) Error: failed to RIS boot: <*>
+E54,bootGenvmunix (command <*>) Error: Timeout waiting for system to come up: <ABORT code completed>
+E55,member_delete (command <*>) Error: <*> is NOT a member of cluster <*>
+E56,bootGenvmunix (command <*>) Error: node returned to srm while booting: <*>
+E57,haltcluster (command <*>) Error: timeout waiting for SRM prompts
+E58,Command Cancelled - <*>
+E59,clusterAddMember (command <*>) Error: Cannot run clusterAddMember because <*> connection state is <*> and needs to be <*>
+E60,haltcluster (command <*>) Error: haltcluster: <*>
+E61,member_delete (command <*>) Error: <*>
+E62,link errors remain current
+E63,wait (command <*>) Error: <*>
+E64,NIFF: node <*> has detected an available network connection on network <*> via interface <*>
+E65,Component State Change: Component <*> is in the <*> state (HWID=<*>)

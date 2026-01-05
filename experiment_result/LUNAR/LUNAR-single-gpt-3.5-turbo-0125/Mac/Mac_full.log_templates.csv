@@ -1,0 +1,674 @@
+EventId,EventTemplate
+E1,AppleThunderboltNHIType2::prePCIWake - power up complete - took <*> us
+E2,AppleThunderboltGenericHAL::earlyWake - complete - took <*> milliseconds
+E3,AirPort: Link Down on <*> Reason <*> (Unspecified).
+E4,ARPT: <*>: wl0: wl_update_tcpkeep_seq: Original Seq: <*> Ack: <*> Win size: <*>
+E5,Bluetooth -- LE is supported - Disable LE meta event
+E6,ARPT: <*>: wl0: wl_update_tcpkeep_seq: Updated seq/ack/win from UserClient Seq <*> Ack <*> Win size <*>
+E7,ARPT: <*>: wl0: leaveModulePoweredForOffloads: Wi-Fi will stay on.
+E8,ARPT: <*>: AirPort_Brcm43xx::platformWoWEnable: WWEN[<*>]
+E9,ARPT: <*>: AirPort_Brcm43xx::syncPowerState: WWEN[<*>]
+E10,IOThunderboltSwitch<0>(<*>)::listenerCallback - Thunderbolt HPD packet for route = <*> port = <*> unplug = <*>
+E11,AppleCamIn::systemWakeCall - messageType = <*>
+E12,AppleThunderboltNHIType2::waitForOk2Go2Sx - intel_rp = <*> dlla_reporting_supported = <*>
+E13,AppleThunderboltNHIType2::waitForOk2Go2Sx - retries = <*>
+E14,Wake reason: <*>
+E15,AppleCamIn::<*>
+E16,RTC: PowerByCalendarDate setting ignored
+E17,Previous sleep cause: <*>
+E18,TBT W (<*>): <*> [x]
+E19,AirPort: Link Down on <*> Reason <*> (<*>).
+E20,en0: channel changed to <*>
+E21,en0::<*>::postMessage bssid changed
+E22,en0: <*>.11d country code set to '<*>'.
+E23,en0: Supported channels <*>
+E24,-[NetworkAnalyticsEngine _writeJournalRecord:fromCellFingerprint:key:atLOI:ofKind:lqm:isFaulty:] Hashing of the primary key failed. Dropping the journal record.
+E25,ARPT: <*>: ARPT: Wake Reason: Wake on Scan offload
+E26,AirPort: Link Up on <*>
+E27,"setting hostname to ""<*>"""
+E28,USBMSC Identifier (non-unique): <*>
+E29,[HID] [ATC] AppleDeviceManagementHIDEventService::processWakeReason Wake reason: <*> (<*>)
+E30,nw_nat64_post_new_ifstate successfully changed NAT64 ifstate from <*> to <*>
+E31,"<*>: scheduler_evaluate_activity told me to run this job; however, but the start time isn't for <*> seconds. Ignoring."
+E32,network changed: v4(<*>) v6(en0:<*>) DNS! Proxy SMB
+E33,in6_unlink_ifa: IPv6 address <*> has no prefix
+E34,<*>: Could not write data to client PID[<*>](<*>) because of error - aborting connection
+E35,"<*>: DNSServiceCreateConnection: <*> registered records, <*> kDNSServiceFlagsShareConnection operation PID[<*>](<*>)"
+E36,-> DNSServiceGetAddrInfo <*> v4v6 <*> PID[<*>]()
+E37,-[NETClientConnection evaluateCrazyIvan46] CI46 - Perform CrazyIvan46! <*>
+E38,Saw change in network reachability (isReachable=<*>)
+E39,network changed: <*>(en0-:<*>) DNS- Proxy-
+E40,Captive: <*> en0: Inactive
+E41,[<*>] <<<< CRABS >>>> crabsFlumeHostUnavailable: [<*>] Byte flume reports host unavailable.
+E42,__42-[NETClientConnection evaluateCrazyIvan46]_block_invoke CI46 - Hit by torpedo! QQ.<*> <*>
+E43,-[NETClientConnection effectiveBundleID] using process name <*> as bundle ID (this is expected for daemons without bundle ID
+E44,__73-[NetworkAnalyticsEngine observeValueForKeyPath:ofObject:change:context:]_block_invoke unexpected switch value <*>
+E45,[<*>:WARNING:dns_config_service_posix.cc(<*>)] Failed to read DnsConfig.
+E46,"PM response took <*> ms (<*>, <*>)"
+E47,"Setting BTCoex Config: enable_2G:<*>, profile_2g:<*>, enable_5G:<*>, profile_5G:<*>"
+E48,<*> : BTLE scanner Powered On
+E49,"network_reachability_changed : network is not reachable, netbiosd is shutting down"
+E50,-[UABestAppSuggestionManager notifyBestAppChanged:type:options:bundleIdentifier:activityType:dynamicIdentifier:when:confidence:deviceName:deviceIdentifier:deviceType:] (null) UASuggestedActionType=<*> (null)/(null) opts=(null) when=<*> confidence=<*> from=(null)/(null) (UABestAppSuggestionManager.m #<*>)
+E51,IO80211AWDLPeerManager::setAwdlOperatingMode Setting the AWDL operation mode from AUTO to SUSPENDED
+E52,"IO80211AWDLPeerManager::setAwdlSuspendedMode() Suspending AWDL, enterQuietMode(true)"
+E53,ARPT: <*>: wlc_dump_aggfifo:
+E54,ARPT: <*>: framerdy <*> bmccmd <*> framecnt <*>
+E55,ARPT: <*>: AQM agg params <*> maxlen hi/lo <*> minlen <*> adjlen <*>
+E56,ARPT: <*>: AQM agg results <*> len hi/lo: <*> BAbitmap(<*>) <*>
+E57,Received Capture Event
+E58,CCFile::captureLog
+E59,CCFile::captureLog Received Capture notice id: <*> reason = <*>
+E60,"CCFile::copyFile fileName is [<*>-01_08,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-01_08,<*>]-io80211Family-<*>.pcapng, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_09,<*>]=AssocFail:sts:5_rsn:0/IO80211AWDLPeerManager//[<*>-01_08,<*>]-io80211Family-<*>.pcapng"
+E61,CCIOReporterFormatter::refreshSubscriptionsFromStreamRegistry clearing out any previous subscriptions
+E62,CCIOReporterFormatter::addRegistryChildToChannelDictionary streams <*>
+E63,CCFile::captureLogRun Skipping current file Dir file <*> Current File <*>
+E64,CCFile::captureLogRun() Exiting CCFile::captureLogRun
+E65,"CCFile::copyFile fileName is <*> source path:<*>/OneStats/<*>-CCIOReporter-<*>.xml, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_09,<*>]=AssocFail:sts:5_rsn:0/OneStats/<*>-CCIOReporter-<*>.xml"
+E66,"CCFile::captureLogRun Skipping current file Dir file <*>-CCIOReporter-<*>.xml, Current File <*>-CCIOReporter-<*>.xml"
+E67,"CCFile::copyFile fileName is [<*>-01_08,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-01_08,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_09,<*>]=AssocFail:sts:5_rsn:0/DriverLogs//[<*>-01_08,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E68,doSaveChannels@<*>: Will write to: /Library/Logs/CrashReporter/CoreCapture/IOReporters/[<*>] - <*>:sts:<*>.xml
+E69,en0: BSSID changed to <*>
+E70,Captive: [CNInfoNetworkActive:<*>] en0: SSID <*> making interface primary (cache indicates network not captive)
+E71,network changed: DNS* <*>
+E72,Captive: <*>: Not probing <*> (cache indicates not captive)
+E73,network changed: <*>(en0!:<*>) DNS+ Proxy+ SMB
+E74,Unexpected payload found for message <*> dataLen <*>
+E75,network changed: v4(en0:<*>) v6(<*>:<ip>) DNS! Proxy SMB
+E76,IO80211AWDLPeerManager::setAwdlOperatingMode Setting the AWDL operation mode from SUSPENDED to AUTO
+E77,IO80211AWDLPeerManager::setAwdlAutoMode Resuming AWDL
+E78,[<*>] <<<< CRABS >>>> crabsFlumeHostAvailable: [<*>] Byte flume reports host available again.
+E79,QQ(<*>) deny mach-lookup <*>
+E80,############################## _getSysMsgList
+E81,AOSKit ERROR: XPC CLIENT: Connection <*> event handler received event with type: <*> Description: [Connection interrupted]
+E82,Thermal pressure state: <*> Memory pressure state: <*>
+E83,FA||Url||taskID[<*>] dealloc
+E84,ASL Sender Statistics
+E85,"ARPT: <*>: wl0: Roamed or switched channel, reason <*> bssid <*> last RSSI <*>"
+E86,<*>: Frequent transitions for interface <*> (<*>)
+E87,ARPT: <*>: wl0: setup_keepalive: interval <*> retry_interval <*> retry_count <*>
+E88,ARPT: <*>: wl0: setup_keepalive: Local IP: <*>
+E89,ARPT: <*>: wl0: setup_keepalive: Local port: <*> Remote port: <*>
+E90,ARPT: <*>: wl0: setup_keepalive: Seq: <*> Ack: <*> Win size: <*>
+E91,ARPT: <*>: wl0: MDNS: <*> Addr: <*>
+E92,"ARPT: <*>: wl0: MDNS: <*> SRV Recs, <*> TXT Recs"
+E93,ARPT: <*>: AirPort_Brcm43xx::powerChange: System Sleep
+E94,"ARPT: <*>: IOPMPowerSource Information: onSleep, SleepType: Normal Sleep, 'ExternalConnected': <*> 'TimeRemaining': <*>,"
+E95,Unable to start NetBIOS name service:
+E96,__42-[NETClientConnection evaluateCrazyIvan46]_block_invoke CI46 - Hit by torpedo! NeteaseMusic.<*> <*>
+E97,tcp_connection_handle_connect_conditions_bad <*> failed: <*> - No network route
+E98,CCProfileMonitor::freeResources done
+E99,Got an <*> error: <*>
+E100,"<*>::profileRemoved, Owner: <*> Name: <*>"
+E101,Location icon should now be in state '<*>'
+E102,"NETWORK: requery, <*> items, fQueryRetries, <*> fLastRetryTimestamp, <*>"
+E103,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/dispatcher.arpc, NSErrorFailingURLKey=https://<*>/dispatcher.arpc, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=https://<*>/dispatcher.arpc, NSErrorFailingURLKey=https://<*>/dispatcher.arpc, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E104,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>/clls/wloc, NSErrorFailingURLKey=https://<*>/clls/wloc, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E105,"NETWORK: no response from server, reachability, <*> queryRetries, <*>"
+E106,network changed: <*>(en0:<*>) DNS! Proxy SMB
+E107,tcp_connection_destination_perform_socket_connect <*> connectx to <*> failed: [<*>] Network is down
+E108,AutoSubmitPreference is <*>
+E109,[<*>] [Refusing to parse response to PROPPATCH because of content-type: [<*>].]
+E110,CCProfileMonitor::profileCallback Entered token:<*>
+E111,CCProfileMonitor::setStreamEventHandler
+E112,CCXPCService::setStreamEventHandler Registered for notification callback.
+E113,"CCFile::copyFile fileName is [<*>-01_09,<*>]-io80211Family-<*>.pcapng, source path:/var/log/CoreCapture/<*>/IO80211AWDLPeerManager//[<*>-01_09,<*>]-io80211Family-<*>.pcapng, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_09,<*>]=<*>:0/IO80211AWDLPeerManager//[<*>-01_09,<*>]-io80211Family-<*>.pcapng"
+E114,"CCFile::copyFile fileName is [<*>-01_09,<*>]-CCIOReporter-<*>.xml, source path:/var/log/CoreCapture/<*>/OneStats//[<*>-01_09,<*>]-CCIOReporter-<*>.xml, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_<*>/OneStats//[<*>-01_09,<*>]-CCIOReporter-<*>.xml"
+E115,"CCFile::copyFile fileName is [<*>-01_09,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-01_09,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_09,<*>]=<*>/DriverLogs//[<*>-01_09,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E116,"wifi scan failed with error: Error Domain=<*> Code=<*> ""(null)"""
+E117,-> DNSServiceQueryRecord <*> (PTR) PID[<*>]()
+E118,SOSAccountThisDeviceCanSyncWithCircle sync with device failure: Error Domain=<*> Code=<*> <*> UserInfo=<*>}
+E119,dnssd_clientstub ConnectToServer: connect()-> No of tries: <*>
+E120,<*> deny network-outbound <*>
+E121,dnssd_clientstub ConnectToServer: connect() failed path:<*> Socket:<*> Err:<*> Errno:<*> Operation not permitted
+E122,Sandbox: <*> deny(<*>) network-outbound <*>
+E123,Unrecognized attribute value: t:<*>
+E124,-[SOAPParser:<*> parser:didStartElement:namespaceURI:qualifiedName:attributes:] Type not found in EWSItemType for ExchangePersonIdGuid (t:ExchangePersonIdGuid)
+E125,ARPT: <*>: ARPT: Wake Reason: Wake on Scan offload; Disconnect reason: Class <*> frame received from nonassociated STA
+E126,"CCFile::copyFile fileName is <*> source path:<*>/IO80211AWDLPeerManager//<*>, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>=AssocFail:sts:2_rsn:0/IO80211AWDLPeerManager//<*>"
+E127,"CCFile::copyFile fileName is [<*>]-CCIOReporter-<*>.xml, source path:<*>/OneStats//[<*>]-CCIOReporter-<*>.xml, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>]=<*>/OneStats//[<*>]-CCIOReporter-<*>.xml"
+E128,tcp_connection_tls_session_error_callback_imp <*> error <*>
+E129,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""A server with the specified hostname could not be found."" UserInfo=<*>/clls/wloc, NSErrorFailingURLKey=https://<*>/clls/wloc, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}}, NSErrorFailingURLStringKey=https://<*>/clls/wloc, NSErrorFailingURLKey=https://<*>/clls/wloc, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}"
+E130,(DiskStore.Normal:<*>) <*>
+E131,Stream <*> is sending an event before being opened
+E132,RTC: Maintenance <*> sleep <*>
+E133,"CCFile::copyFile fileName is [<*>]-io80211Family-<*>.pcapng, source path:<*>/IO80211AWDLPeerManager//[<*>]-io80211Family-<*>.pcapng, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>]=<*>/IO80211AWDLPeerManager//[<*>]-io80211Family-<*>.pcapng"
+E134,"arp_client_transmit(<*>) failed, Network is down (<*>)"
+E135,"DHCP <*>: ARP detect <*> failed, arp_client_transmit(<*>) failed, Network is down (<*>)"
+E136,[<*>] bootp_transmit(): bpf_write(<*>) failed: Network is down (<*>)
+E137,DHCP <*>: <*> transmit failed
+E138,"CCFile::copyFile fileName is [<*>-01_10,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-01_10,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_10,<*>]=AuthFail:sts:5_rsn:0/DriverLogs//[<*>-01_10,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E139,"CCFile::copyFile fileName is <*> source path:<*>/OneStats//<*>-CCIOReporter-<*>.xml, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>=AuthFail:sts:5_rsn:0/OneStats//<*>-CCIOReporter-<*>.xml"
+E140,full wake promotion (reason <*>) <*> ms
+E141,Telling CSI to exit low power.
+E142,send_datagram_available_ping: pid <*> failed to act on a ping it dequeued before timing out.
+E143,CGXDisplayDidWakeNotification <*>: posting kCGSDisplayDidWake
+E144,handle_will_sleep_auth_and_shield_windows: Reordering authw <*> (<*>)
+E145,handle_will_sleep_auth_and_shield_windows: err <*>
+E146,<*> : Starting AirDrop server for user <*> on wake
+E147,<*> : Scanning mode Contacts Only
+E148,button report: <*>
+E149,Couldn't find a requirement string for masquerading client <*>
+E150,AIDA Notification plugin running
+E151,Checking iCDP status for DSID <*> (checkWithServer=<*>)
+E152,"XPC Error while checking if iCDP is enabled for DSID <*>: Error Domain=NSCocoaErrorDomain Code=<*> ""The connection to service named <*> was invalidated."" UserInfo=<*>"
+E153,Daemon connection invalidated!
+E154,<*>(<*>) deny <*>
+E155,"CFPasteboardRef CFPasteboardCreate(CFAllocatorRef, CFStringRef) : failed to create global data"
+E156,Sandbox: SpotlightNetHelp(<*>) deny(<*>) ipc-posix-shm-read-data CFPBS:<*>:
+E157,Sandbox: SpotlightNetHelp(<*>) deny(<*>) file-read-data <*>
+E158,CGSConnectionByID: <*> is not a valid connection ID.
+E159,SpotlightNetHelp(<*>) deny ipc-posix-shm-read-data CFPBS:<*>:
+E160,enabling pid=<*> for plug-in <*>(<*>) <*>
+E161,Endpoint has been activated through legacy launch(<*>) APIs. Please switch to XPC or bootstrap_check_in(): <*>
+E162,Session <*> created
+E163,securityd_xpc_dictionary_handler cloudd[<*>] copy_matching Error Domain=NSOSStatusErrorDomain Code=<*> <*> (paramErr: error in user parameter list) UserInfo=<*>
+E164,SecOSStatusWith error:[<*>] Error Domain=NSOSStatusErrorDomain Code=<*> <*> (<*>: <*>) UserInfo=<*>}
+E165,"ignored is_io_service_close(<*>,IOHIDParamUserClient)"
+E166,Error in <*>: <*>
+E167,plugin <*> invalidated
+E168,host connection <NSXPCConnection: <*> connection from pid <*> invalidated
+E169,Unable to simultaneously satisfy constraints:
+E170,tcp_connection_destination_handle_tls_close_notify <*> closing socket due to TLS CLOSE_NOTIFY alert
+E171,"Path not allowed in target domain: type = pid, path = <*> error = <*>: The specified service did not ship in the requestor's bundle, origin = <*>"
+E172,KeychainGetICDPStatus: keychain: <*>
+E173,KeychainGetICDPStatus: status: <*>
+E174,<*> : Started generating hashes
+E175,<*> : Adding my hashes manually
+E176,<*> : Finished generating hashes
+E177,ASSERTION FAILED: <*> -[DriverServices getDeviceAddress:] line: <*>
+E178,CFNetwork SSLHandshake failed (<*>)
+E179,<*> : BTLE scanner Powered Off
+E180,Failed to <*> a scan - central is not powered on: <*>
+E181,<*> [AirPlayUIAgent] BecomingInactive: NSWorkspaceWillSleepNotification
+E182,Peripheral manager is not powered on
+E183,2017/07/0<*> <*> | I | VoipWrapper | DAVEngineImpl.cpp:<*>:Close | close video chat. llFriendUIN = <*>.
+E184,"device_generate_desktop_screenshot: authw <*>(<*>), shield <*>(<*>)"
+E185,"device_generate_lock_screen_screenshot: authw <*>(<*>)[<*>, <*> <*>] shield <*>(<*>), dev [<*>]"
+E186,no sleep images for <*>
+E187,Service <*> tried to hijack endpoint <*> from owner: <*>
+E188,"CoreAnimation: warning, deleted thread with uncommitted CATransaction; set CA_DEBUG_TRANSACTIONS=<*> in environment to log backtraces."
+E189,kern_open_file_for_direct_io(<*>)
+E190,<*> took <*> ms
+E191,Opened file <*> size <*> extents <*> maxio <*> ssd <*>
+E192,polled file major <*> minor <*> blocksize <*> pollers <*>
+E193,<*> GoogleSoftwareUpdateAgent[3<*>/0x7fff79824000] [lvl=<*>] -[KSAgentApp setupLoggerOutput] Agent settings: <KSAgentSettings:<*> bundleID=<*> lastCheck=<*> checkInterval=<*> uiDisplayInterval=<*> sleepInterval=<*> jitterInterval=<*> maxRunInterval=<*> isConsoleUser=<*> ticketStorePath=<*> runMode=<*> daemonUpdateEngineBrokerServiceName=<*> daemonAdministrationServiceName=<*> logEverything=<*> logBufferSize=<*> alwaysPromptForUpdates=<*> productIDToUpdate=(null) lastUIDisplayed=(null) alwaysShowStatusItem=<*> updateCheckTag=(null) printResults=NO userInitiated=NO>
+E194,"no application identifier provided, can't use provisioning profiles [pid=<*>]"
+E195,<*> : BTLE discovered device with hash <*> 0000>
+E196,network changed: v4(en0:<*>) DNS* Proxy SMB
+E197,"CCFile::copyFile fileName is [<*>-01_11,<*>]-AirPortBrcm4360_Logs-<*>.txt, source path:/var/log/CoreCapture/<*>/DriverLogs//[<*>-01_11,<*>]-AirPortBrcm4360_Logs-<*>.txt, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>/[<*>-01_11,<*>]=AuthFail:sts:5_rsn:0/DriverLogs//[<*>-01_11,<*>]-AirPortBrcm4360_Logs-<*>.txt"
+E198,-[ABAddressBook save] failed. (<ABAddressBook: <*>)
+E199,Wake reason: EC.LidClose (Maintenance)
+E200,<IMMacNotificationCenterManager: <*>: notification observer: <*> notification: __CFNotification <*>
+E201,<IMMacNotificationCenterManager: <*>: NC Disabled: NO
+E202,<*> : Purged contact hashes
+E203,<*> : Discoverable mode changed to Off
+E204,<*> : BTLE scanning stopped
+E205,<IMMacNotificationCenterManager: <*>: DND Enabled: <*>
+E206,<IMMacNotificationCenterManager: <*>: Updating enabled: <*> (Topics: (
+E207,magsafeStateChanged state changed old <*> new <*>
+E208,Sandbox: storeaccountd(<*>) deny(<*>) file-write-create /Users/xpc/Library/Caches/<*>
+E209,storeaccountd(<*>) deny file-write-create /Users/xpc/Library/Caches/<*>
+E210,<INFO> RQD: create user info for daily using
+E211,<WORKFLOW>: sdk send an request to server[http://<*>/analytics/rqdsync] with <*> and data[<*>] for <*> <*>[<*>]
+E212,<INFO> RQD: UserInfoUploadHandler success finish request with <*> records
+E213,<INFO> RQD: UserInfoUploadHandler clean <*> records
+E214,<INFO> RQD: Persist userinfo data with count <*>
+E215,"CCFile::copyFile fileName is <*> source path:<*>/DriverLogs//<*>, dest path:/Library/Logs/CrashReporter/CoreCapture/<*>DriverLogs//<*>"
+E216,"IOPMrootDomain: idle cancel, state <*>"
+E217,"ARPT: <*>: IOPMPowerSource Information: onSleep, SleepType: Standby, 'ExternalConnected': No, 'TimeRemaining': <*>,"
+E218,hibernate image path: <*>
+E219,efi pagecount <*>
+E220,hibernate_page_list_setall(preflight <*>) start
+E221,hibernate_page_list_setall time: <*> ms
+E222,pages <*> wire <*> act <*> inact <*> cleaned <*> spec <*> zf <*> throt <*> compr <*> xpmapped <*>
+E223,could discard act <*> inact <*> purgeable <*> spec <*> cleaned <*>
+E224,WARNING: hibernate_page_list_setall skipped <*> xpmapped pages
+E225,hibernate_page_list_setall preflight pageCount <*> est comp <*> setfile <*> min <*>
+E226,vm_compressor_flush - starting
+E227,vm_compressor_flush completed - took <*> msecs
+E228,hibernate_flush_memory: buffer_cache_gc freed up <*> wired pages
+E229,hibernate_alloc_pages act <*> inact <*> anon <*> throt <*> spec <*> wire <*> wireinit <*>
+E230,hibernate_teardown started
+E231,hibernate_teardown: wired_pages <*> free_pages <*> active_pages <*> inactive_pages <*> speculative_pages <*> cleaned_pages <*> compressor_pages <*>
+E232,hibernate_teardown_pmap_structs done: last_valid_compact_indx <*>
+E233,hibernate_teardown: mark_as_unneeded_pages <*>
+E234,hibernate_teardown completed - discarded <*>
+E235,did discard act <*> inact <*> purgeable <*> spec <*> cleaned <*>
+E236,hibernate_page_list_setall found pageCount <*>
+E237,"IOHibernatePollerOpen, ml_get_interrupts_enabled <*>"
+E238,IOHibernatePollerOpen(<*>)
+E239,encryptStart <*>
+E240,bitmap_size <*> previewSize <*> writing <*> pages @ <*>
+E241,hibernate_rebuild started
+E242,hibernate_rebuild_pmap_structs done: last_valid_compact_indx <*>
+E243,hibernate_rebuild completed - took <*> msecs
+E244,"booter start at <*> ms smc <*> ms, [<*>, <*> <*>] total <*> ms, dsply <*> ms, tramp <*> ms"
+E245,hibernate_machine_init: state <*> image pages <*> sum was <*> imageSize <*> image1Size <*> conflictCount <*> nextFree <*>
+E246,"hibernate_newruntime_map time: <*> ms, IOPolledFilePollersOpen(), ml_get_interrupts_enabled <*>"
+E247,IOPolledFilePollersOpen(<*>) <*> ms
+E248,hibernate_machine_init reading
+E249,PMStats: Hibernate read took <*> ms
+E250,"hibernate_machine_init pagesDone <*> sum2 <*> time: <*> ms, disk(<*>) <*> Mb/s, comp bytes: <*> time: <*> ms <*> Mb/s, crypt bytes: <*> time: <*> ms <*> Mb/s"
+E251,Previous shutdown cause: <*>
+E252,[HID] [MT] <*> entered
+E253,AppleActuatorHIDEventDriver: message service is terminated
+E254,<*> Entered
+E255,AppleActuatorHIDEventDriver: stop
+E256,Host controller terminated
+E257,[BluetoothHIDDeviceController] EventServiceDisconnectedCallback
+E258,[BluetoothHIDDeviceController]ERROR: Could not find the disconnected object
+E259,BuildActDeviceEntry enter
+E260,[HID] [ATC] [Error] AppleDeviceManagementHIDEventService::start Could not make a string from out <*> notification key
+E261,BuildActDeviceEntry exit
+E262,[BluetoothHIDDeviceController] EventServiceConnectedCallback
+E263,Error: [<*>][_setEventService:]Couldn't copy BD_ADDR
+E264,[HID] [MT] MTActuatorManagement::getActuatorRef Calling MTActuatorOpen() outside of MTTrackpadHIDManager.
+E265,"CFPasteboardCopyDataReturn __CFPasteboardCopyData(CFPasteboardRef, CFIndex, CFIndex, CFStringRef, Boolean, Boolean) : Lock timeout"
+E266,CFPasteboardBeginGenerationReturn CFPasteboardBeginGeneration(<*>) : Lock timeout
+E267,"int32_t CFPasteboardSetData(CFPasteboardRef, CFIndex, CFIndex, CFStringRef, CFDataRef, CFOptionFlags) : Lock timeout"
+E268,IOBluetoothUSBDFU::probe
+E269,IOBluetoothUSBDFU::probe avoid Bluetooth automatic firmware update because USB Bluetooth active
+E270,**** [IOBluetoothHostControllerUSBTransport][start] -- completed -- result = TRUE -- <*> ****
+E271,**** [BroadcomBluetoothHostControllerUSBTransport][start] -- Completed (matched on Device) -- <*> ****
+E272,[IOBluetoothFamily][staticBluetoothTransportShowsUp] -- Received Bluetooth Controller register service notification -- <*>
+E273,**** [<*>][<*>] -- Delay HCI Reset by <*> ****
+E274,"VDCAssistant: Found a camera (<*>) , but was not able to start it up (<*> -- (os/kern) successful)"
+E275,[IOBluetoothHostController::<*>] calling <*>
+E276,**** [IOBluetoothFamily][ProcessBluetoothTransportShowsUpActionWL] -- calling IOBluetoothFamily's registerService() -- <*> -- <*> -- <*> ****
+E277,**** [IOBluetoothFamily][ProcessBluetoothTransportShowsUpActionWL] -- Connected to the transport successfully -- <*> -- <*> -- <*> ****
+E278,INIT -- Host controller is published
+E279,hciControllerOnline; HID devices? <*>
+E280,hostControllerOnline - Number of Paired devices = <*> List of Paired devices = (
+E281,CoreAnimation: timed out fence <*>
+E282,vm_compressor_fastwake_warmup (<*>) - starting
+E283,<*> : Discoverable mode changed to Contacts Only
+E284,<*> : BTLE scanning started
+E285,"[<*>] [Sync report for calendar home iCloud, failed with error Error Domain=NSURLErrorDomain Code=-<*> ""<N/ASCII>"" UserInfo=<*>}, NSErrorFailingURLStringKey=https://13957525385%<*>.com@<*>/874161398/calendars/, NSErrorFailingURLKey=https://13957525385%<*>.com@<*>/874161398/calendars/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=<N/ASCII>}]"
+E286,[<*>] [Adding [<CalDAVAccountRefreshQueueableOperation: <*>; Sequence: 0>] to failed operations.]
+E287,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=https://<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E288,"<*> 3512df40, [LogMessageLogging]: [aid-types_12000] - Request to send LogMessages of count (<*>) failed with Error: Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=https://<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E289,"<*> [LogMessageLogging]: [aid-<*>] - Request to send LogMessages of count (<*>) failed with Error: Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E290,vm_compressor_fastwake_warmup completed - took <*> msecs
+E291,"DB Error: <*> ""no such table: <*>"""
+E292,"DB Query: select * from <*> where flag = <*> and type != <*> and bubbleid > <*> order by time desc, msgRelatedFlag asc, msgId desc limit <*>"
+E293,DB Path: /Users/xpc/Library/Containers/<*>/Data/Documents/contents/<*>/QQ.db
+E294,Internal name did not resolve to internal address!
+E295,-[ISGenerateImageOp generateImageWithCompletion:] Failed to composit image for descriptor <ISBindingImageDescriptor: <*>.
+E296,Error returned from iconservicesagent: <*>
+E297,Invalid Connection ID <*>
+E298,"In -[NSApplication(NSQuietSafeQuit) <*>], _LSSetApplicationInformationItem(<*>) returned error <*>"
+E299,<*> GoogleSoftwareUpdateAgent[<*>/0x700000<*>000] [lvl=<*>] -[KSAgentApp(KeystoneThread) runKeystonesInThreadWithArg:] Starting engine thread
+E300,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp(KeystoneThread) runKeystonesInThreadWithArg:] No functional system update engine detected. Only user tickets will be processed.
+E301,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp(KeystoneThread) runKeystonesInThreadWithArg:] Checking with local engine: <KSUpdateEngine:<*>
+E302,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp performSelfUpdateWithEngine:] Checking for self update with Engine: <KSUpdateEngine:<*>
+E303,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp performSelfUpdateWithEngine:] This process may be killed if self-update is necessary. In such cases, sub-processes may still be running to complete the self-update."
+E304,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp updateProductWithProductID:usingEngine:] Checking for updates for <*> using engine <KSUpdateEngine:<*>
+E305,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSUpdateEngine updateProductID:] KSUpdateEngine updating product ID: ""<*>"""
+E306,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSCheckAction performAction] KSCheckAction checking <*> ticket(s).
+E307,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSUpdateCheckAction performAction] KSUpdateCheckAction starting update check for ticket(s): {(<*>
+E308,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] +[KSCodeSigningVerification verifyBundle:applicationId:error:] KSCodeSigningVerification verifying code signing for <*> with the requirement 'anchor apple generic and certificate <*>[<*>] exists and certificate leaf[<*>] exists and certificate leaf[subject.OU]=""EQHXZ8M8AV"" and (identifier=""<*>"")'"
+E309,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSUpdateCheckAction performAction] KSUpdateCheckAction running KSServerUpdateRequest: <KSOmahaServerUpdateRequest:<*>
+E310,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSOutOfProcessFetcher(PrivateMethods) launchedHelperTaskForToolPath:error:] KSOutOfProcessFetcher launched <*> with process id: <*>
+E311,"<*> GoogleSoftwareUpdateAgent[31702/0x7000002a0000] [lvl=<*>] -[KSOutOfProcessFetcher beginFetchWithDelegate:] KSOutOfProcessFetcher fetching from URL: ""https://<*>/service/update2?cup2hreq=<*>"""
+E312,<*> ksfetch[<*>] [lvl=<*>] KSHelperReceiveAllData() KSHelperTool read <*> bytes from stdin.
+E313,<*> ksfetch[3<*>/0x7fff79824000] [lvl=<*>] main() Fetcher received a request: <NSMutableURLRequest: <*> <*>/service/update2?cup2hreq=<*>&cup2key=<*> }
+E314,<*> ksfetch[<*>] [lvl=<*>] main() Fetcher received a download path: <*>/download
+E315,<*> ksfetch[<*>/0x7fff79824000] [lvl=<*>] main() ksfetch fetching URL (<NSMutableURLRequest: <*> <*>/service/update2?cup2hreq=<*> }) to folder:/tmp/KSOutOfProcessFetcher.<*>/download
+E316,<*> ksfetch[<*>] [lvl=<*>] main() Setting up download file handles...
+E317,<*> ksfetch[3<*>/0x7fff79824000] [lvl=<*>] -[FetchDelegate fetcher:finishedWithData:] Fetcher downloaded successfully data of length: <*>
+E318,<*> ksfetch[<*>] [lvl=<*>] main() ksfetch done fetching.
+E319,<*> ksfetch[<*>] [lvl=<*>] main() Fetcher is exiting.
+E320,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSOutOfProcessFetcher(PrivateMethods) helperErrorAvailable:] KSOutOfProcessFetcher helper tool raw STDERR:
+E321,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSOutOfProcessFetcher(PrivateMethods) helperDidTerminate:] KSOutOfProcessFetcher fetch ended for URL: ""<*>=<*>"""
+E322,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSUpdateCheckAction(KSServerUpdateRequestDelegate) serverRequest:fetchedWithResponse:] KSUpdateCheckAction received KSServerUpdateResponse: <KSOmahaServerUpdateResponse:<*>
+E323,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSOmahaServer updateInfosForUpdateResponse:updateRequest:infoStore:upToDateTickets:updatedTickets:events:errors:] Response passed CUP validation.
+E324,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSUpdateCheckAction(PrivateMethods) finishAction] KSUpdateCheckAction found updates: <*>
+E325,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSPrefetchAction performAction] KSPrefetchAction no updates to prefetch.
+E326,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSMultiUpdateAction performAction] KSSilentUpdateAction had no updates to apply.
+E327,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp(KeystoneDelegate) updateEngineFinishedWithErrors:] Keystone finished: errors=<*>
+E328,<*> GoogleSoftwareUpdateAgent[3<*>] [lvl=<*>] -[KSUpdateEngine(PrivateMethods) updateFinish] KSUpdateEngine update processing complete.
+E329,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp updateProductWithProductID:usingEngine:] Done checking for updates for '""<*>""' using engine <KSUpdateEngine:<*>"
+E330,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp performSelfUpdateWithEngine:] Finished self update check.
+E331,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp(KeystoneThread) runKeystonesInThreadWithArg:] About to run checks for any other apps.
+E332,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp updateProductWithProductID:usingEngine:] Checking for updates for ""All Products"" using engine <KSUpdateEngine:<*>"
+E333,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSUpdateEngine updateAllExceptProduct:] KSUpdateEngine updating all installed products, except:'<*>'."
+E334,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] +[KSCodeSigningVerification verifyBundle:applicationId:error:] KSCodeSigningVerification verifying code signing for '/Applications/Google Chrome.app' with the requirement 'anchor apple generic and certificate <*>[<*>] exists and certificate leaf[<*>] exists and certificate leaf[subject.OU]=""EQHXZ8M8AV"" and (identifier=""<*>"")'"
+E335,<*> ksfetch[31704/0x7fff79824000] [lvl=<*>] main() ksfetch fetching URL (<NSMutableURLRequest: <*> <*>/service/update2?cup2hreq=00e1b245bbb3dacf031e6b10da9832d5b18f1978bc8d10017fcbae0fe31ebb21&cup2key=<*> }) to folder:/tmp/KSOutOfProcessFetcher.2hyHzQtYVW/download
+E336,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp updateProductWithProductID:usingEngine:] Done checking for updates for '""All Products""' using engine <KSUpdateEngine:<*>"
+E337,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentUploader fetcher:finishedWithData:] Successfully uploaded stats to <NSMutableURLRequest: <*> <*>/service/update2 }
+E338,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp uploadStats:] Successfully uploaded stats <KSStatsCollection:<*> path=""<*>"", count=<*>, stats={"
+E339,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp(KeystoneThread) runKeystonesInThreadWithArg:] Finished with engine thread
+E340,<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSAgentApp checkForUpdates] Finished update check.
+E341,Error <*> creating authorization
+E342,Actually performing action comment for <*>
+E343,Performing context menu action
+E344,-[SFLListManager(ServiceReplyProtocol) notifyChanges:toListWithIdentifier:] Notified of item changes to list with identifier <*>
+E345,Triggering diganostics messages cleanup
+E346,Could not find access page in directory <*>
+E347,Removed expired problem report: file://<*>
+E348,Cleaning up expired diagnostic messages database at path: /var/log/DiagnosticMessages/<*>
+E349,Service exited with abnormal code: <*>
+E350,Could not signal service <*>: <*>: Could not find specified service
+E351,[<*>] fragManifold_PushBytes signalled err=-<*> (kFigManifoldError_UnexpectedInitData) (Second 'ftyp' atom encountered) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FormatHandlers/Movie/FigMovieFragmentManifold.c line <*>
+E352,jemmytest
+E353,WARNING: Type1 font data isn't in the correct format required by the Adobe Type <*> Font Format specification.
+E354,Page bounds <*>
+E355,Sandbox: <*>(<*>) deny(<*>) <*>
+E356,[<*>] CMSampleBufferCallForEachSample signalled err=<*> (err) ([aborting loop early due to error from callback]) at /Library/Caches/<*>/Sources/CoreMedia_frameworks/<*>/Sources/Core/FigSampleBuffer/FigSampleBuffer.c line <*>
+E357,handle_will_sleep_auth_and_shield_windows: Deferring.
+E358,Central manager is not powered on
+E359,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller <*>/] Error Domain=CoreDAVErrorDomain Code=<*> ""(null)"""
+E360,"[CardDAVPlugin-ERROR] Exception caught while running sync with server: Error Domain=CoreDAVErrorDomain Code=<*> ""(null)"""
+E361,"[Accounts] Current connection, <NSXPCConnection: <*> connection from pid <*> doesn't have account access."
+E362,"[Accounts] Failed to update account with identifier <*> error: Error Domain=ABAddressBookErrorDomain Code=<*> ""(null)"""
+E363,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>/dispatcher.arpc, NSErrorFailingURLKey=https://<*>/dispatcher.arpc, _kCFStreamErrorCodeKey=-<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The request timed out.}}, NSErrorFailingURLStringKey=https://<*>/dispatcher.arpc, NSErrorFailingURLKey=https://<*>/dispatcher.arpc, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The request timed out.}"
+E364,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>/clls/wloc, NSErrorFailingURLKey=https://<*>/clls/wloc, _kCFStreamErrorCodeKey=-<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The request timed out.}}, NSErrorFailingURLStringKey=https://<*>/clls/wloc, NSErrorFailingURLKey=https://<*>/clls/wloc, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The request timed out.}"
+E365,vm_compressor_record_warmup (<*>)
+E366,Failed to start scanning
+E367,"<*> : SDWormholeServer::failedToStartScanningWithError Error Domain=NSMachErrorDomain Code=<*> ""(os/kern) no access"" UserInfo=<*>"
+E368,***** Received request to scan at <*>/60ms *****
+E369,[<*>] [WARNING: CalDAVAccountRefreshQueueableOperation :: <*> refresh failed]
+E370,-[WebSocketNetWork <*>]
+E371,ERROR | -<*> | Attempted to add an observer when already observing
+E372,"<*> GoogleSoftwareUpdateAgent[<*>] [lvl=<*>] -[KSOutOfProcessFetcher beginFetchWithDelegate:] KSOutOfProcessFetcher fetching from URL: ""https://<*>/service/update2?cup2hreq=<*>&cup2key=<*>"""
+E373,"blued: unable to relinquishBluetoothPagingLockAndReply Error Domain=<*> Code=<*> ""(null)"""
+E374,tcp_connection_destination_perform_socket_connect <*> connectx to <*> failed: [<*>] Network is unreachable
+E375,nw_path_query_lqm Tried to query LQM on path with no interfaces
+E376,sigio_handler: sigio_handler_active != <*>
+E377,Extension remained dirty for too long after trying to exit. Killing.
+E378,"<*> [NetworkDefaults]: Error updating network defaults: Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>/configurations/pep/config/geo/<*>, NSErrorFailingURLKey=https://<*>/configurations/pep/config/geo/<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The request timed out.}"
+E379,XPC Activity invoked with state=<*>
+E380,Running <*> periodic task.
+E381,Killing auth hosts
+E382,Session <*> destroyed
+E383,hfs: mounted <*> on device <*>
+E384,(Volume.Normal:<*>) volume:<*> ********** Bootstrapped Creating a default store:<*> SpotLoc:(null) SpotVerLoc:(null) occlude:<*> <*>
+E385,(ImportBailout.Error:<*>) Asked to exit for Diskarb
+E386,Logging disabled completely for device:<*>: <*>
+E387,hfs: unmount initiated on <*>
+E388,Finder(<*>) System Policy: deny file-write-create /Volumes/Recovery HD/.Trashes/501
+E389,-[NETAWDManager reportStats:metricID:] AWDServerConnection newMetricContainerWithIdentifier failed for metric <*> server <*> not reporting:
+E390,moduleFromLegacyDefaults: <*>
+E391,Attempted search for modules of unknown type (<*>)
+E392,"Application App:""loginwindow"" asn:<*> pid:<*> refs=<*> @ <*> tried to be brought forward, but isn't in fPermittedFrontApps ( ( ""LSApplication:<*> pid=<*> ""ScreenSaverEngine"""")), so denying. : LASSession.cp <*> SetFrontApplication() q=LSSession 100007/0x186a7 queue"
+E393,"[cps/setfront] Failed setting the front application to loginwindow, psn <*>, securitySessionID=<*>, err=-<*>"
+E394,ERROR | -<*> | Attempted to remove an observer when not observing
+E395,SecTaskLoadEntitlements failed error=<*>
+E396,"[<*>] <<< FigDiskCacheRepository >>> fdcr_GetFileStats: stat failed for /private/var/folders/nt/fvzdv1fn7n1d5bpgqb_wcfxh0000gn/T/<*>/WebKit/MediaCache/CachedMedia-<*>, err = <*>"
+E397,[<*>] FigAgglomeratorSetObjectForKey signalled err=<*> (kFigStringConformerError_ParamErr) (NULL key) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/LegibleOutput/FigAgglomerator.c line <*>
+E398,[<*>] <<<< Boss >>>> figPlaybackBossPrerollCompleted: unexpected preroll-complete notification
+E399,[<*>] itemasync_SetProperty signalled err=-<*> (kFigBaseObjectError_Invalidated) (invalidated) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/Player/FigPlayer_Async.c line <*>
+E400,handle_will_sleep_auth_and_shield_windows: NULL shield_window (lock state: <*>)
+E401,GVA warning: addNewReferenceEntry_MMCO mmcoFunc1 not found requested <*> curr = <*>
+E402,GVA warning: addNewReferenceEntry_MMCO force release <*>
+E403,"NSURLSession/NSURLConnection HTTP load failed (kCFStreamErrorDomainSSL, <*>)"
+E404,"<<<< FigByteStream >>>> FigByteStreamStatsLogOneRead: ByteStream read of <*> bytes @ <*> took <*> secs. to complete, <*> reads >= <*> sec."
+E405,[<*>] <<<< IQ-CA >>>> piqca_setUsePreQueue: (<*>) rejecting report of layer being serviced - IQ has not yet begun to update
+E406,[<*>] itemasync_CopyProperty signalled err=-<*> (kFigBaseObjectError_Invalidated) (invalidated) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/Player/FigPlayer_Async.c line <*>
+E407,Failed to connect (<*>) outlet from (<*>) to (<*>): missing setter or instance variable
+E408,<*>(<*>)<*> deny ipc-posix-sem SandboxingDetectionTest
+E409,[<*>] vtDecompressionDuctCreate signalled err=-<*> (err) (Could not select and open decoder instance) at /Library/Caches/<*>/Sources/CoreMedia_frameworks/<*>/Sources/VideoToolbox/VTDecompressionSession.c line <*>
+E410,"[<*>] <<<< CRABS >>>> crabsFlumeConnectionToHostLost: [<*>] Byte flume reports connection to host lost. No error specified, using kCFURLErrorCannotConnectToHost."
+E411,SysAdmChk: Throttling activity execution. memFlags:<*> thermalLevel:<*>
+E412,"[CardDAVPlugin-ERROR] -_handleAddsOrModifies:<*> Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>, NSErrorFailingURLKey=<*>, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The request timed out.}}, NSErrorFailingURLStringKey=<*>, NSErrorFailingURLKey=<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The request timed out.}"
+E413,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller supportsRequestCompressionAtURL:<*>/carddav/v1/principals/xpcben%40gmail.com/] Error Domain=NSURLErrorDomain Code=-<*> ""The network connection was lost."" UserInfo=<*>/carddav/v1/principals/xpcben%40gmail.com/, NSErrorFailingURLKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, _kCFStreamErrorCodeKey=-<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The network connection was lost.}}, NSErrorFailingURLStringKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, NSErrorFailingURLKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The network connection was lost.}"
+E414,[CardDAVPlugin-ERROR] -getHomeInfo:[_controller containersAtURLs:{(<*>
+E415,DEAD_PROCESS: <*> ttys000
+E416,Connecting to Dropbox on '<*>'
+E417,Connected to Dropbox on '<*>'.
+E418,Garcon is ready (<*> alive).
+E419,Invalidating watch set.
+E420,Watch set is now: <*>
+E421,Garcon destroyed (<*> alive).
+E422,client <*> plug-in <*> election := <*>
+E423,"[QL] After retry, preview was from a different type for <QLPreview <*>"
+E424,[<*>] (Fig) signalled err=<*>
+E425,[<*>] sgffr_generateSingleSampleBuffer signalled err=<*> (err) (FigScheduledReadRequestRead failed) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FormatHandlers/SampleGeneratorForFormatReader.c line <*>
+E426,[<*>] videoMentorThreadCreateSampleBuffer signalled err=<*> (err) (FigSampleGeneratorCreateSampleBufferAtCursor failed) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FormatHandlers/VideoMentor.c line <*>
+E427,_CGXRemoveWindowFromWindowMovementGroup: window <*> is not attached to window <*>
+E428,<<<< MediaValidator >>>> mv_ValidateRFC4281CodecId: Unrecognized codec <*>.(null). Failed codec specific check.
+E429,<<<< MediaValidator >>>> mv_LookupCodecSupport: Unrecognized codec <*>
+E430,[<*>] mv_LowLevelCheckIfVideoPlayableUsingDecoder signalled err=-<*> (kFigMediaValidatorError_VideoCodecNotSupported) (video codec <*>) at line <*>
+E431,payload Data <*>
+E432,[<*>] EAPOLControlAuthInfoIsValid(): Ignoring SaveCredentialsOnSuccessfulAuthentication since no credentials were specified
+E433,en0 START uid <*> gid <*>
+E434,en0: <*>
+E435,network changed: v4(en0-:<*>) v6(en0-:<*>) DNS- Proxy-
+E436,en0 EAP-PEAP: successfully authenticated
+E437,AirPort: RSN handshake complete on <*>
+E438,"CoreText: *** Unmapped <*> <CTFont: <*> [<*>]>{type = mutable dict, count = <*>,"
+E439,wake time set <*> s
+E440,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller principalPropertiesAtURL:https://xpcben%40gmail.com@<*>/carddav/v1/principals/xpcben%40gmail.com/] Error Domain=NSURLErrorDomain Code=-<*> ""The network connection was lost."" UserInfo=<*>/carddav/v1/principals/xpcben%40gmail.com/, NSErrorFailingURLKey=https://xpcben%40gmail.com@<*>/carddav/v1/principals/xpcben%40gmail.com/, _kCFStreamErrorCodeKey=-<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The network connection was lost.}}, NSErrorFailingURLStringKey=https://xpcben%40gmail.com@<*>/carddav/v1/principals/xpcben%40gmail.com/, NSErrorFailingURLKey=https://xpcben%40gmail.com@<*>/carddav/v1/principals/xpcben%40gmail.com/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The network connection was lost.}"
+E441,full wake request (reason <*>) <*> ms
+E442,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller principalPropertiesAtURL:<*>/principals/users/<*>/] Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>/principals/users/<*>/, NSErrorFailingURLKey=<*>/principals/users/<*>/, _kCFStreamErrorCodeKey=-<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The request timed out.}}, NSErrorFailingURLStringKey=<*>/principals/users/<*>/, NSErrorFailingURLKey=<*>/principals/users/<*>/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The request timed out.}"
+E443,"newHeight=<*>,oldHeight=<*>"
+E444,ARPT: <*>: ARPT: Wake Reason: Wake on TCP Timeout
+E445,Configuration Notice:
+E446,"<*>://DB05755C-483D-44B7-B93B-ED06E57FF420/<*>/p<*>: scheduler returned false; however, this job is <*> seconds overdue. Running anyway."
+E447,"mDNSOffloadUserClient: GetKeepaliveData: tcp.info sysctl failed, err=<*>. <*> -> <*>"
+E448,ARPT: <*>: wl0: wl_update_tcpkeep_seq: mDNSOffloadUserClient::GetKeepaliveData failed
+E449,process <*>[<*>] caught causing excessive wakeups. Observed wakeups rate (per sec): <*>; Maximum permitted wakeups rate (per sec): <*>; Observation period: <*> seconds; Task lifetime number of wakeups: <*>
+E450,Invoking spindump for pid=<*> wakeups_rate=<*> duration=<*> because of excessive wakeups
+E451,Saved wakeups_resource.diag report for <*> version <*> to <*>
+E452,AppleCameraGetProperties: SetPropertyNotificationPort status=<*>
+E453,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""The network connection was lost."" UserInfo=<*> <*>/clls/wloc, NSErrorFailingURLKey=https://<*>/clls/wloc, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The network connection was lost.}}, NSErrorFailingURLStringKey=https://<*>/clls/wloc, NSErrorFailingURLKey=https://<*>/clls/wloc, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The network connection was lost.}"
+E454,failed to copy buffer for AID: <*> PID: <*>
+E455,<*> STOP
+E456,Service only ran for <*> seconds. Pushing respawn out by <*> seconds.
+E457,"ARPT: <*>: wl0: Beacon Loss Event, last RSSI[<*>]"
+E458,setsockopt - IP_ADD_MEMBERSHIP error -<*> errno <*> (Can't assign requested address) group <*> on <*>
+E459,en0: DAD complete for <*> - duplicate found.
+E460,network changed: v4(en0:<*>) v6(<*>) DNS Proxy SMB
+E461,[<*>] <<<< FigPlayerSurrogate >>>> surrogatePlayer_respondToLoadingOfItemAssetTypeInternal: Avoiding unexpected additional FigPlayerAddToPlayQueue!
+E462,tcp_connection_destination_perform_socket_connect <*> connectx to <*> failed: [<*>] Can't assign requested address
+E463,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller supportsRequestCompressionAtURL:https://<*>/principals/users/<*>/] Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>/principals/users/<*>/, NSErrorFailingURLKey=https://<*>/principals/users/<*>/, _kCFStreamErrorCodeKey=-<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The request timed out.}}, NSErrorFailingURLStringKey=https://<*>/principals/users/<*>/, NSErrorFailingURLKey=https://<*>/principals/users/<*>/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The request timed out.}"
+E464,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller supportsRequestCompressionAtURL:<*>/carddav/v1/principals/xpcben%40gmail.com/] Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>/carddav/v1/principals/xpcben%40gmail.com/, NSErrorFailingURLKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, _kCFStreamErrorCodeKey=-<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The request timed out.}}, NSErrorFailingURLStringKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, NSErrorFailingURLKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The request timed out.}"
+E465,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller supportsRequestCompressionAtURL:<*>/874161398/principal/] Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>/874161398/principal/, NSErrorFailingURLKey=<*>/874161398/principal/, _kCFStreamErrorCodeKey=-<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The request timed out.}}, NSErrorFailingURLStringKey=<*>/874161398/principal/, NSErrorFailingURLKey=<*>/874161398/principal/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The request timed out.}"
+E466,"<*> [CountryConfiguration]: Could not determine current country code: Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/pep/gcc, NSErrorFailingURLKey=https://<*>/pep/gcc, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=https://<*>/pep/gcc, NSErrorFailingURLKey=https://<*>/pep/gcc, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E467,"en0: possible hardware address duplication detected, disabling IPv6 for interface."
+E468,[<*>] [Failed to refresh <CalManagedSubscriptionInfo: <*> (entity: SubscriptionInfo; id: <*> <<*>/SubscriptionInfo/p1> ; data: {
+E469,tcp_connection_destination_perform_socket_connect <*> connectx to <*> failed: [<*>] No route to host
+E470,[<*>] [Coalescing failed operation [<CalDAVAccountRefreshQueueableOperation: <*>; Sequence: 0>]]
+E471,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller principalPropertiesAtURL:<*>/carddav/v1/principals/<*>/] Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>/carddav/v1/principals/<*>/, NSErrorFailingURLKey=<*>/carddav/v1/principals/<*>/, _kCFStreamErrorCodeKey=-<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The request timed out.}}, NSErrorFailingURLStringKey=<*>/carddav/v1/principals/<*>/, NSErrorFailingURLKey=<*>/carddav/v1/principals/<*>/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The request timed out.}"
+E472,network changed: v6(en0!:<*>) DNS Proxy SMB
+E473,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller supportsRequestCompressionAtURL:<*>/carddav/v1/principals/xpcben%40gmail.com/] Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/carddav/v1/principals/xpcben%40gmail.com/, NSErrorFailingURLKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, NSErrorFailingURLKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E474,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller supportsRequestCompressionAtURL:<*>/874161398/principal/] Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/874161398/principal/, NSErrorFailingURLKey=<*>/874161398/principal/, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=<*>/874161398/principal/, NSErrorFailingURLKey=<*>/874161398/principal/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E475,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller supportsRequestCompressionAtURL:<*>/principals/users/<*>/] Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/principals/users/<*>/, NSErrorFailingURLKey=<*>/principals/users/<*>/, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=<*>/principals/users/<*>/, NSErrorFailingURLKey=<*>/principals/users/<*>/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E476,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller supportsRequestCompressionAtURL:https://<*>/principal/] Error Domain=NSURLErrorDomain Code=-<*> ""A server with the specified hostname could not be found."" UserInfo=<*>/principal/, NSErrorFailingURLKey=https://<*>/principal/, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}}, NSErrorFailingURLStringKey=https://<*>/principal/, NSErrorFailingURLKey=https://<*>/principal/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}"
+E477,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller supportsRequestCompressionAtURL:https://xpc_ben%<*>.com@<*>/principals/users/558548ec28fbd965ade28995b355b70d/] Error Domain=NSURLErrorDomain Code=-<*> ""A server with the specified hostname could not be found."" UserInfo=<*>/principals/users/558548ec28fbd965ade28995b355b70d/, NSErrorFailingURLKey=https://xpc_ben%<*>.com@<*>/principals/users/558548ec28fbd965ade28995b355b70d/, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}}, NSErrorFailingURLStringKey=https://xpc_ben%<*>.com@<*>/principals/users/558548ec28fbd965ade28995b355b70d/, NSErrorFailingURLKey=https://xpc_ben%<*>.com@<*>/principals/users/558548ec28fbd965ade28995b355b70d/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}"
+E478,network changed
+E479,"<*> 35422b00, [CountryConfiguration]: Could not determine current country code: Error Domain=NSURLErrorDomain Code=-<*> ""A server with the specified hostname could not be found."" UserInfo=<*>/pep/gcc, NSErrorFailingURLKey=https://<*>/pep/gcc, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}}, NSErrorFailingURLStringKey=https://<*>/pep/gcc, NSErrorFailingURLKey=https://<*>/pep/gcc, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}"
+E480,*** -[NSRecursiveLock unlock]: lock (<NSRecursiveLock: <*> '<*> <*>') unlocked when not locked
+E481,*** Break on _NSLockError() to debug.
+E482,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller principalPropertiesAtURL:https://<*>/carddav/v1/principals/<*>/] Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/carddav/v1/principals/<*>/, NSErrorFailingURLKey=https://<*>/carddav/v1/principals/<*>/, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=https://<*>/carddav/v1/principals/<*>/, NSErrorFailingURLKey=https://<*>/carddav/v1/principals/<*>/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E483,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller principalPropertiesAtURL:https://<*>/874161398/principal/] Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*> <*>/874161398/principal/, NSErrorFailingURLKey=https://<*>/874161398/principal/, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=https://<*>/874161398/principal/, NSErrorFailingURLKey=https://<*>/874161398/principal/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E484,"doSaveChannels@<*>: Will write to: <*>/[<*>-03_18,<*>] - BeaconLost.xml"
+E485,Surface testing disallowed updates for <*> sequential attempts...
+E486,Surface test allowed updates after <*> attempts (<*> ms)
+E487,<*> ERROR: >aq> <*>: AQBuffer * <*> has enqueue count of <*>
+E488,Removing excessive log: file://<*>
+E489,"[<*>] [Account refresh failed with error: Error Domain=CoreDAVHTTPStatusErrorDomain Code=<*> ""(null)"" UserInfo=<*>, CalDAVErrFromRefresh=YES, CoreDAVHTTPHeaders=<CFBasicHash <*> [<*>]>{type = immutable dict, count = <*>,"
+E490,Warning: I could not find the column named '<*>'.
+E491,Sandbox: <*>(<*>) Sandbox: deny(<*>) .<*>
+E492,it(<*>) deny(<*>) file-read-data <*>
+E493,SSaandbox:ndb ox: <*>(<*>) ddeennyy(<*>) fifleile-re-raedad--ddaattaa <*>
+E494,time set <*> s
+E495,[<*>] FigFileForkOpenMainByCFURL signalled err=<*> (errno) (open failed) at /Library/Caches/<*>/Sources/CoreMedia_frameworks/<*>/Sources/Platform/Darwin/DarwinFile.c line <*>
+E496,[<*>] <<<< FigFile >>>> FigFileForkOpenMainByCFURL: opening url <*> path <*> options <*> failed errno <*> Resource temporarily unavailable
+E497,Sandbox: <*>: WebKit(co98m.ap54) plede.WebKny(<*>)i file-reat(d-data98 /priv54) ate/etc/hosts
+E498,deny(<*>) file-read-data <*>
+E499,MessageTracer: load_domain_prefix_whitelist:<*>: Opening whitelist file: <*>
+E500,"tcp_connection_get_statistics called with null connection, dumping backtrace:"
+E501,network changed: Proxy
+E502,ImageIO: CGImageDestinationFinalize image destination does not have enough images
+E503,extension <*> -> <*>
+E504,[<*>] figHttpRequestDidReceiveResponseCallback signalled err=-<*> (kFigHTTPError_Forbidden) (<*> Forbidden) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FigHTTP/FigHTTPRequestCFURLConnection.c line <*>
+E505,[<*>] HTTPRequest figHTTPRequestCreateErrorComment: encountered an error: HTTP <*>: <*>
+E506,[<*>] HTTPRequest figHttpRequestDidReceiveResponseCallback: received http response <*> (error -<*>) for <*>
+E507,[<*>] HTTPRequest figHTTPDumpFinalURLAndRemoteAddress: address <*> final url <*>
+E508,[<*>] clientHandledCustomURLCancel signalled err=-<*> (kFigHTTPError_ParamErr) (No matching request found) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FigHTTP/FigClientHandledCustomURLProvider.c line <*>
+E509,*** -[AVAssetResourceLoadingRequest finishLoading] was sent to an instance of AVAssetResourceLoadingRequest that was already finished. Ignoring.
+E510,<*> ERROR: <*>: timed out after <*> (<*>); mMajorChangePending=<*>
+E511,Sandbox: Finder(<*>) System Policy: deny(<*>) file-write-create <*>
+E512,notify name <*> has been registered <*> times - this may be a leak
+E513,#<*> [I:<*>] found no caching servers
+E514,LaunchServices: Could not store lsd-identifiers file at /private/var/db/lsd/<*>
+E515,Cocoa scripting error for '<*>': four character codes must be four characters long.
+E516,.sdef warning for argument <*> of command <*> in suite '<*>': <*> is not a valid type name.
+E517,.sdef warning for attribute <*> of class <*> in suite '<*>': <*> is not a valid type name.
+E518,Using your own bundle identifier as an NSUserDefaults suite name does not make sense and will not work. Break on _NSUserDefaults_Log_Nonsensical_Suites to find this
+E519,[<*>] FigAtomStreamAdvanceToNextAtomWithType signalled err=-<*> (kFigAtomStream_BadLengthInAtom) (Atom had a bogus length) at /Library/Caches/<*>/Sources/CoreMedia_frameworks/<*>/Sources/Utilities/FigAtomStream.c line <*>
+E520,"[<*>] <<< FFR_Common >>> FigFormatReaderCreateForStreamReturningMatchingContainerLabelType: *** Could not find format reader for URL <*> path <*> extension ""mkv"" FileType '' MIMETYPE ""(null)"" SuggFileName ""(null)"" SuggNameExtension ""(null)"""
+E521,[<*>] FigFormatReaderCreateForStreamReturningMatchingContainerLabelType signalled err=-<*> (kFigFormatReaderError_FileNotRecognized) (Unrecognized content) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FormatHandlers/FigFormatReader_Common.c line <*>
+E522,Got xpc error message in libspindump client connection: Connection invalid
+E523,Service exited due to signal: Segmentation fault: <*>
+E524,"BUG in libdispatch client: kevent[EVFILT_MEMORYSTATUS] add: ""Operation not supported"" - <*>"
+E525,objc[<*>]: Class <*> is implemented in both <*> and <*> One of the two will be used. Which one is undefined.
+E526,Saved crash report for Finder[<*>] version <*> (<*>) to <*>
+E527,[QL] No sandbox token for request <*> it will probably fail
+E528,"[QL] No sandbox token for thumbnail request file://<*>, it will probably fail"
+E529,QLStephen: Could not determine attribtues of file file://<*>
+E530,<*> : Hash <*> exists in contacts
+E531,<*> : AirDrop server enabled on port <*>
+E532,ARPT: <*>: AWDL Sync Enabled <*> data path state[<*>]
+E533,<*> : Bonjour advertise <*> started
+E534,IO80211AWDLMulticastPeer::transmitSuccess(): Alert. Expecting to receive tx status for sequence <*> got <*>
+E535,<*> : AirDrop server idle timeout
+E536,<*> : AirDrop server disabled
+E537,<*> : Terminate AirDrop P2P link
+E538,IO80211AWDLPeerManager::monitorAWDLState Disabling AWDL due to no services and no active sockets
+E539,"[<*>] HTTPRequest figHttpRequestDidFailCallback: Network error: domain=kCFErrorDomainCFNetwork, code=-<*>, Error Domain=kCFErrorDomainCFNetwork Code=-<*> ""?????????????"" UserInfo=<*>.mp4?yx=&refer=weibo_app&Expires=<*>&ssig=aibi0PZbJO&KID=unistore,video, NSErrorFailingURLKey=http://<*>/stream/<*>.mp4?yx=&refer=weibo_app&Expires=<*>&ssig=aibi0PZbJO&KID=unistore,video, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=?????????????} for http://<*>/stream/<*>.mp4?yx=&refer=weibo_app&Expires=<*>&ssig=aibi0PZbJO&KID=unistore,video"
+E540,"[<*>] <<< CFByteFlume >>> FigCFHTTPReadResponse: [<*>] New network problem detected, error =<*> Error Domain=kCFErrorDomainCFNetwork Code=-<*> ""?????????????"" UserInfo=<*>.mp4?yx=&refer=weibo_app&Expires=<*>&ssig=<*>&KID=unistore,video, NSErrorFailingURLKey=http://<*>/stream/<*>.mp4?yx=&refer=weibo_app&Expires=<*>&ssig=<*>&KID=unistore,video, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=?????????????}"
+E541,[<*>] sgffr_generatePartialChunkSampleBuffer signalled err=<*> (err) (FigScheduledReadRequestRead failed) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FormatHandlers/SampleGeneratorForFormatReader.c line <*>
+E542,[<*>] audioMentorThreadForwardOrReversePlayback signalled err=<*> (err) (FigSampleGeneratorCreateSampleBufferAtCursor failed) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FormatHandlers/AudioMentor.c line <*>
+E543,[<*>] <<<< CRABS >>>> crabsDoJump: [<*>] thread <*> crabsMoveFirehose failed for block <*>
+E544,__42-[NETClientConnection evaluateCrazyIvan46]_block_invoke CI46 - Hit by torpedo! <*>
+E545,[<*>] <<< CFByteFlume >>> fbf_TCPConnEventHandler: [<*>] tcp_connection failed during reconnection attempt: error = <*>
+E546,[<*>] <<< CFByteFlume >>> fbf_TCPConnEventHandler: [<*>] tcp_connection succeeded in reconnection attempt. Network problem appears to be resolved.
+E547,[<*>] <<< CFByteFlume >>> fbf_ResumeRetryAttempt: [<*>] Reconnection attempt already in progress. Leave it alone. (Unexpected race condition?)
+E548,SIO_CRABS siocrabsFinishUnlocked: abandoned stream; cancelling remaining requests
+E549,[<*>] <<<< CRABS >>>> crabsWaitForLoad: [<*>] Wait time out - -<*> (msRequestTimeout -<*>)
+E550,"Google Chrome[<*>] triggered unnest of range <*> of DYLD shared region in VM map <*> While not abnormal for debuggers, this increases system memory footprint until the target exits."
+E551,<*> ksinstall[35632/0xa4388000] [lvl=<*>] -[KeystoneInstallTool main] Google Software Update installer started.
+E552,<*> ksinstall[35632/0xa4388000] [lvl=<*>] -[KeystoneInstallTool main] Google Software Update installer starting Installation.
+E553,<*> ksinstall[35632/0xa4388000] [lvl=<*>] -[KeystoneInstallBackend install] Google Software Update attempting to install.
+E554,"Google Chrome He[<*>] triggered unnest of range <*>->0x7fff93e00000 of DYLD shared region in VM map <*> While not abnormal for debuggers, this increases system memory footprint until the target exits."
+E555,NSWindow warning: adding an unknown subview: <*> Break on NSLog to debug.
+E556,Call stack:
+E557,<*> ksinstall[<*>] [lvl=<*>] -[KeystoneInstallBackend shouldInstallWithVersion:error:] Google Software Update found version that is the same or newer: <*>.
+E558,Using ticket store: <*> store=<*>
+E559,Creating a new ticket...
+E560,Created ticket <*>
+E561,KSKeyedPersistentStore store directory does not exist. [<*> - '/Library/Google/GoogleSoftwareUpdate/TicketStore' - 'KSKeyedPersistentStore.m:<*>']
+E562,KSPersistentTicketStore failed to load tickets. (productID: <*>) [<*> - '<*>'] (KSKeyedPersistentStore store directory does not exist. - <*> [<*>])
+E563,ksadmin cannot access the ticket store:<KSUpdateError:<*>
+E564,Errors logged by ksadmin: KSKeyedPersistentStore store directory does not exist. <*> - <*> - 'KSKeyedPersistentStore.m:<*>'>
+E565,[ChromeExistion Version:<*>]
+E566,ChromeExistion main linkUrl = <*>
+E567,ChromeExistion main isUndetectWithCommand = <*>
+E568,ChromeExistion main isBrowserDetect = <*>
+E569,the url = <*>
+E570,after trim url = <*>
+E571,url host = <*>
+E572,ChromeExistion main isUndetectWebsite = <*>
+E573,"ChromeExistion main strSendMsg = <*>,""commandkey"":<*>,""browserkey"":<*>"
+E574,Caching encoded userInfo to use until we are marked dirty again (UAUserActivity.m #<*>
+E575,Returning cached encoded userInfo (<*>)
+E576,[<*>] <<< CFByteFlume >>> FigCFHTTPCopyBandwidthInfo: [<*>] dead connection? returning <*> for bandwidth and clearing history
+E577,"[<*>] HTTPRequest figHttpRequestDidFailCallback: Network error: domain=kCFErrorDomainCFNetwork, code=-<*>, Error Domain=kCFErrorDomainCFNetwork Code=-<*> ""?????????????"" UserInfo=<*>.mp4?yx=&refer=weibo_app&Expires=<*>&ssig=34o4iEpRBW&KID=unistore,video, NSErrorFailingURLKey=http://<*>/stream/<*>.mp4?yx=&refer=weibo_app&Expires=<*>&ssig=34o4iEpRBW&KID=unistore,video, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=?????????????} for http://<*>/stream/<*>.mp4?yx=&refer=weibo_app&Expires=<*>&ssig=34o4iEpRBW&KID=unistore,video"
+E578,"[<*>] <<< FFR_Common >>> FigFormatReaderCreateForStreamReturningMatchingContainerLabelType: *** Could not create format reader for URL http://<*>/stream/<*>?yx=&refer=weibo_app&Expires=<*>=<*>=unistore,video FileType '????' MIMETYPE video/mp4 SuggFileName (null) instantiationError = -<*>"
+E579,[<*>] FigFormatReaderCreateForStreamReturningMatchingContainerLabelType signalled err=<*> (instantiationError) (Error creating FormatReader) at <*>/Sources/CoreMedia/<*>/Prototypes/FormatHandlers/FigFormatReader_Common.c line <*>
+E580,Skipping STATUS for <*> because CHECK failed with error: <*>
+E581,"LSCopyApplicationURLsForBundleIdentifier error:Error Domain=NSOSStatusErrorDomain Code=<*> ""kLSApplicationNotFoundErr: E.g. no application claims the file"""
+E582,[<*>] FigDCP_GetCacheFileVersion signalled err=-<*> (kFigDiskCacheProviderError_InvalidCacheFile) (unsupported file version) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FigByteStreamPrototypes/FigLimitedDiskCacheProvider.c line <*>
+E583,"tcp_connection_destination_write_setup_notsent_lowat <*> disabling low latency, setsockopt TCP_NOTSENT_LOWAT to <*> on fd <*> failed: [<*>] Invalid argument, dumping backtrace:"
+E584,[<*>] figHttpRequestDidReceiveResponseCallback signalled err=-<*> (kFigHTTPError_FileNotFound) (<*> File Not Found) at /Library/Caches/<*>/Sources/CoreMedia/<*>/Prototypes/FigHTTP/FigHTTPRequestCFURLConnection.c line <*>
+E585,[<*>] HTTPRequest figHTTPRequestCreateErrorComment: encountered an error: HTTP <*>: File Not Found
+E586,*** WebKit discarding exception: <NSRangeException> *** -[__NSArrayM objectAtIndex:]: index <*> beyond bounds for empty array
+E587,handle_will_sleep_auth_and_shield_windows: Ordering out authw <*> shield <*> (lock state: <*>)
+E588,disable_update_timeout: UI updates were forcibly disabled by application <*> for over <*> seconds. Server has re-enabled them.
+E589,common_reenable_update: UI updates were finally reenabled by application <*> after <*> seconds [<*>] (server forcibly re-enabled them after <*> seconds [<*>.00fps])
+E590,No items found in keychain
+E591,Reverting sleep with relative wake
+E592,RTC: Alarm <*> sleep <*>
+E593,"NSFileSandboxingRequestRelatedItemExtension: an error was received from pboxd instead of a token. Domain: NSPOSIXErrorDomain, code: <*>"
+E594,"+[NSFileCoordinator addFilePresenter:] could not get a sandbox extension. primaryPresentedItemURL: file://<*>, presentedItemURL: file://<*>"
+E595,"service_resolve_router_complete en0: ARP failed, arp_client_transmit(en0) failed, Network is down (<*>)"
+E596,Unrecognized XSSimpleTypeDefinition: <*>
+E597,childFrame with no value: <_SOAPParserFrame: <*> EWSMailboxTypeTypeDefinition:__NSCFString (Inlined Arrays: (null))
+E598,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller principalPropertiesAtURL:https://xpc_ben%<*>.com@<*>/principals/users/<*>/] Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/principals/users/<*>/, NSErrorFailingURLKey=https://xpc_ben%<*>.com@<*>/principals/users/<*>/, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=https://xpc_ben%<*>.com@<*>/principals/users/<*>/, NSErrorFailingURLKey=https://xpc_ben%<*>.com@<*>/principals/users/<*>/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E599,network changed: v4(en0!:<*>) v6(en0!:<*>) DNS+ Proxy+ SMB
+E600,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller principalPropertiesAtURL:<*> Error Domain=NSURLErrorDomain Code=-<*> ""The request timed out."" UserInfo=<*>, NSErrorFailingURLKey=<*>, _kCFStreamErrorCodeKey=-<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The request timed out.}}, NSErrorFailingURLStringKey=<*>, NSErrorFailingURLKey=<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=-<*>, NSLocalizedDescription=The request timed out.}"
+E601,ERROR: send_all(<*>) wrote <*> of <*> errno <*> (<*>)
+E602,[HID] [MT] MTSimpleHIDManager::deviceDidBootload device bootloaded
+E603,"select(<*>, <*> 0L, 0L, &<*>) error: Bad file descriptor"
+E604,setup(?:obsolete) failed rcode=<*>
+E605,"<*> ksfetch[36437/0x7fff79824000] [lvl=<*>] -[FetchDelegate fetcher:failedWithError:] Fetcher generated error: Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/service/update2?cup2hreq=3deec61d8076a6d4b52a074bb62e0b77bb0097187311b6c35796823f0c2098ed&cup2key=<*>, NSErrorFailingURLKey=https://<*>/service/update2?cup2hreq=3deec61d8076a6d4b52a074bb62e0b77bb0097187311b6c35796823f0c2098ed&cup2key=<*>, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=https://<*>/service/update2?cup2hreq=3deec61d8076a6d4b52a074bb62e0b77bb0097187311b6c35796823f0c2098ed&cup2key=<*>, NSErrorFailingURLKey=https://<*>/service/update2?cup2hreq=3deec61d8076a6d4b52a074bb62e0b77bb0097187311b6c35796823f0c2098ed&cup2key=<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E606,<*> GoogleSoftwareUpdateAgent[36436/0x7000002a0000] [lvl=<*>] -[KSOutOfProcessFetcher(PrivateMethods) helperDidTerminate:] The Internet connection appears to be offline. [NSURLErrorDomain:-<*>] (The Internet connection appears to be offline. [kCFErrorDomainCFNetwork:-<*>])
+E607,<*> GoogleSoftwareUpdateAgent[36436/0x7000002a0000] [lvl=<*>] -[KSServerUpdateRequest(PrivateMethods) fetcher:failedWithError:] KSServerUpdateRequest fetch failed. (productID: <*>) [<*> - '<*>://<*>/service/update2?cup2hreq=<*>&cup2key=<*>'] (The Internet connection appears to be offline. [NSURLErrorDomain:-<*>])
+E608,<*> GoogleSoftwareUpdateAgent[36436/0x7000002a0000] [lvl=<*>] -[KSUpdateCheckAction(KSServerUpdateRequestDelegate) startFallBackForRequest:] KSUpdateCheckAction running fallback KSServerUpdateRequest: <KSOmahaServerUpdateRequest:<*>
+E609,"<*> GoogleSoftwareUpdateAgent[36436/0x7000002a0000] [lvl=<*>] -[KSOutOfProcessFetcher beginFetchWithDelegate:] KSOutOfProcessFetcher fetching from URL: ""http://<*>/service/update2?cup2hreq=<*>"""
+E610,"<*> ksfetch[36439/0x7fff79824000] [lvl=<*>] -[FetchDelegate fetcher:failedWithError:] Fetcher generated error: Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/service/update2?cup2hreq=3deec61d8076a6d4b52a074bb62e0b77bb0097187311b6c35796823f0c2098ed&cup2key=<*>, NSErrorFailingURLKey=http://<*>/service/update2?cup2hreq=3deec61d8076a6d4b52a074bb62e0b77bb0097187311b6c35796823f0c2098ed&cup2key=<*>, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=http://<*>/service/update2?cup2hreq=3deec61d8076a6d4b52a074bb62e0b77bb0097187311b6c35796823f0c2098ed&cup2key=<*>, NSErrorFailingURLKey=http://<*>/service/update2?cup2hreq=3deec61d8076a6d4b52a074bb62e0b77bb0097187311b6c35796823f0c2098ed&cup2key=<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E611,"<*> ksfetch[36444/0x7fff79824000] [lvl=<*>] -[FetchDelegate fetcher:failedWithError:] Fetcher generated error: Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/service/update2?cup2hreq=1a0ffcef35b0476b0ed0eb432c8d31ea408014829966fd6560490d452a136395&cup2key=<*>, NSErrorFailingURLKey=https://<*>/service/update2?cup2hreq=1a0ffcef35b0476b0ed0eb432c8d31ea408014829966fd6560490d452a136395&cup2key=<*>, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=https://<*>/service/update2?cup2hreq=1a0ffcef35b0476b0ed0eb432c8d31ea408014829966fd6560490d452a136395&cup2key=<*>, NSErrorFailingURLKey=https://<*>/service/update2?cup2hreq=1a0ffcef35b0476b0ed0eb432c8d31ea408014829966fd6560490d452a136395&cup2key=<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E612,"<*> ksfetch[36445/0x7fff79824000] [lvl=<*>] -[FetchDelegate fetcher:failedWithError:] Fetcher generated error: Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/service/update2?cup2hreq=1a0ffcef35b0476b0ed0eb432c8d31ea408014829966fd6560490d452a136395&cup2key=<*>, NSErrorFailingURLKey=http://<*>/service/update2?cup2hreq=1a0ffcef35b0476b0ed0eb432c8d31ea408014829966fd6560490d452a136395&cup2key=<*>, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=http://<*>/service/update2?cup2hreq=1a0ffcef35b0476b0ed0eb432c8d31ea408014829966fd6560490d452a136395&cup2key=<*>, NSErrorFailingURLKey=http://<*>/service/update2?cup2hreq=1a0ffcef35b0476b0ed0eb432c8d31ea408014829966fd6560490d452a136395&cup2key=<*>, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E613,"[CardDAVPlugin-ERROR] -_handleAddsOrModifies:<*>/carddav/<*>/contacts/ Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>/carddav/<*>/contacts/, NSErrorFailingURLKey=<*>/carddav/<*>/contacts/, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}}, NSErrorFailingURLStringKey=<*>/carddav/<*>/contacts/, NSErrorFailingURLKey=<*>/carddav/<*>/contacts/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E614,ARPT: <*>: <*>: <*>: Wi-Fi will turn off.
+E615,"ARPT: <*>: ChangeVCO => vco:<*>, xtalF:<*>, frac: <*> ndivMode: <*> ndivint: <*>"
+E616,ARPT: <*>: Data written into the PLL_CNTRL_ADDR2: <*>
+E617,ARPT: <*>: Data written into the <*> (Fractional): <*>
+E618,[Warning] Broadcasting no devices for account IDSDAccount: <*> [Service: IDSDService: <*> [Identifier: <*> Display Name: ScreenSharing Topic: <*> Service: <*> Protocol: <*>] Login: <*> UniqueID: <*> Account Type: Apple ID Registration: (null) Registered: YES Linked Accounts: (null)] even though we have some
+E619,Unknown class <*> in Interface Builder file at path <*>.
+E620,-[<*> getEnabledMediaTypesWithReply:]
+E621,NSScanner: nil string argument
+E622,-[NETPowerManager powerPolicyForTimeslot:<*>] failed to find policy for workload <*> timeslot <*> / <*>
+E623,"code validation failed in the process of getting signing information: Error Domain=NSOSStatusErrorDomain Code=-<*> ""(null)"" UserInfo=<*>"
+E624,<*> returned no results; the request may have timed out.
+E625,network changed: v6(<*>) DNS- Proxy SMB
+E626,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""The network connection was lost."" UserInfo=<*> <*>/dispatcher.arpc, NSErrorFailingURLKey=https://<*>/dispatcher.arpc, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The network connection was lost.}}, NSErrorFailingURLStringKey=https://<*>/dispatcher.arpc, NSErrorFailingURLKey=https://<*>/dispatcher.arpc, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The network connection was lost.}"
+E627,"[CardDAVPlugin-ERROR] -_handleAddsOrModifies:https://xpcben%40gmail.com@<*>/carddav/v1/principals/xpcben%40gmail.com/lists/default/ Error Domain=NSURLErrorDomain Code=-<*> ""The Internet connection appears to be offline."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://xpcben%40gmail.com@<*>/carddav/v1/principals/xpcben%40gmail.com/lists/default/, NSErrorFailingURLKey=https://xpcben%40gmail.com@<*>/carddav/v1/principals/xpcben%40gmail.com/lists/default/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The Internet connection appears to be offline.}"
+E628,[<*>] [Account xpc_ben@<*>.com@https://<*>/caldav/principals/users/xpc_ben%<*>.com/ timed out when executing operation: <CalDAVAccountRefreshQueueableOperation: <*>; Sequence: 0>]
+E629,-[PVTextSearchIndexManager indexForContainer:forSearchBasis:]: elapsed time = <*>
+E630,realpath() returned NULL for <*>
+E631,Could not get event name for stream/token: <*>: <*>: Request for stale data
+E632,CoreAnimation: failed to receive fence reply: <*>
+E633,CoreAnimation: failed to send fence reply: <*>
+E634,"[CardDAVPlugin-ERROR] -getPrincipalInfo:[_controller supportsRequestCompressionAtURL:<*>/carddav/v1/principals/xpcben%40gmail.com/] Error Domain=NSURLErrorDomain Code=-<*> ""A server with the specified hostname could not be found."" UserInfo=<*>/carddav/v1/principals/xpcben%40gmail.com/, NSErrorFailingURLKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}}, NSErrorFailingURLStringKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, NSErrorFailingURLKey=<*>/carddav/v1/principals/xpcben%40gmail.com/, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}"
+E635,"(UID <*>) Found <*> plugin types, <*> plugins"
+E636,__mDNSGetRemoteMAC_block_invoke: Mach communication failed: <*> (os/kern) no space available
+E637,dynamic_cast error <*>: One or more of the following type_info's has hidden visibility. They should all have public visibility. <*> <*>.
+E638,Failed to obtain sandbox extension for path=<*>. Errno:<*>
+E639,__net_helper_get_connection_block_invoke_3 could not connect to networkd
+E640,"__nw_path_evaluator_start_helper_connection_block_invoke net_helper_path_evaluation_start callback failed, dumping backtrace:"
+E641,"nw_path_evaluator_start_helper_connection net_helper_path_evaluation_start failed, dumping backtrace:"
+E642,Service exited due to signal: Killed: <*>
+E643,box: <*>(<*>) deny(<*>) file-read-data <*>
+E644,NSAllowAppKitWeakReferences=YES
+E645,ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to <*>
+E646,"*** Assertion failure in +[LUTextAccessor rangeOfTermInString:containingOffset:language:partOfSpeech:], /Library/Caches/<*>/Sources/Lookup/Lookup-<*>.1/Framework/Classes/LUTextAccessor.m:<*>"
+E647,Lookup: Unhandled exception <*> caught in -[LULookupDefinitionModule lookupAnimationControllerForString:range:options:originProvider:inView:]
+E648,USER_PROCESS: <*>
+E649,Metadata.framework [Error]: void _MDItemMarkAsUsedForPath(<*>): was called with a NULL path
+E650,INSTALLED:<*> <*>(<*>) <__NSConcreteUUID <*> /Applications/Skype.app/Contents/PlugIns/<*>
+E651,UNINSTALLED:<*> <*>(<*>) <*> /Applications/Skype.app/Contents/PlugIns/<*>
+E652,"notice USBMuxBonjourDeviceListenerCreate: LOCKDOWN_V2_BONJOUR_SERVICE_NAME is _apple-mobdev2._tcp,<*>"
+E653,Unknown class <*> in Interface Builder file.
+E654,Mac Agent inited !!!
+E655,schedule invalidation <DYTransport <*> error: lost transport connection (<*>)>
+E656,Uncommited CATransaction. Set CA_DEBUG_TRANSACTIONS=<*> in environment to debug.
+E657,-[<*>(Drawing) batchDrawData:]@<*>: Conversion error: some text may not be rendered
+E658,"[<*>] <<< FFR_Common >>> FigFormatReaderCreateForStreamReturningMatchingContainerLabelType: *** Could not find format reader for URL <*> path <*> extension <*> FileType '' MIMETYPE ""(null)"" SuggFileName ""(null)"" SuggNameExtension ""(null)"""
+E659,SSandbandbox: ox: <*>(le.WebKit(<*>) <*>) deny(deny(<*>) 1fil) filee--rreaead-data /private/<*> /osts
+E660,"zip importer encountered an error (<*>) scanning ""<*>/storage/Logs/<*>""."
+E661,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""The network connection was lost."" UserInfo=<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=The network connection was lost.}}, NSErrorFailingURLStringKey=https://<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The network connection was lost.}"
+E662,"<*> [LogMessageLogging]: [aid-types_14000] - Request to send LogMessages of count (<*>) failed with Error: Error Domain=NSURLErrorDomain Code=-<*> ""The network connection was lost."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=The network connection was lost.}"
+E663,"PBRequester failed with Error Error Domain=NSURLErrorDomain Code=-<*> ""A server with the specified hostname could not be found."" UserInfo=<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorCodeKey=<*>, _kCFStreamErrorDomainKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}}, NSErrorFailingURLStringKey=https://<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}"
+E664,"<*> [LogMessageLogging]: [aid-types_12000] - Request to send LogMessages of count (<*>) failed with Error: Error Domain=NSURLErrorDomain Code=-<*> ""A server with the specified hostname could not be found."" UserInfo=<*>}, NSErrorFailingURLStringKey=https://<*>/a/v2/use, NSErrorFailingURLKey=https://<*>/a/v2/use, _kCFStreamErrorDomainKey=<*>, _kCFStreamErrorCodeKey=<*>, NSLocalizedDescription=A server with the specified hostname could not be found.}"
+E665,StopHardwareStream
+E666,[<*>] <<<< AVCaptureHALDevice >>>> -[AVCaptureHALDevice _removePropertyListeners]: Removing alive observer for device <AVCaptureHALDevice: <*> [VPAUAggregateAudioDevice-<*>][VPAUAggregateAudioDevice-<*>]> failed (<*>)
+E667,[<*>] <<<< AVCaptureHALDevice >>>> -[AVCaptureHALDevice _removePropertyListeners]: Removing data source observer for device <AVCaptureHALDevice: <*> [VPAUAggregateAudioDevice-<*>][VPAUAggregateAudioDevice-<*>]> failed (<*>)
+E668,CoreAnimation: context hosting changed while locked!
+E669,process <*> caught causing excessive wakeups. EXC_RESOURCE supressed due to audio playback
+E670,<MMSplitView: <*>: the delegate <MMMainViewController: <*> was sent -splitView:resizeSubviewsWithOldSize: and left the arranged view frames in an inconsistent state:
+E671,Split view bounds: <*>
+E672,Arranged view frame: <*>
+E673,"The outer edges of the arranged view frames are supposed to line up with the split view's bounds' edges. NSSplitView is working around the problem, perhaps at the cost of more redrawing. (This message is only logged once per NSSplitView.)"

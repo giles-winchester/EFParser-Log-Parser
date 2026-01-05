@@ -1,0 +1,101 @@
+EventId,EventTemplate
+E1,reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!
+E2,Invalid user webmaster from <*>
+E3,input_userauth_request: invalid user webmaster [preauth]
+E4,pam_unix(sshd:auth): check pass; user unknown
+E5,Failed password for invalid user webmaster from <*> port <*> ssh2
+E6,Connection closed by <*> [preauth]
+E7,Invalid user <*> from <*>
+E8,input_userauth_request: invalid user <*> [preauth]
+E9,Failed password for invalid user <*> from <*> port <*> ssh2
+E10,Received disconnect from <*>: <*> [preauth]
+E11,pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>
+E12,Failed password for root from <*> port <*> ssh2
+E13,message repeated <*> times: [ Failed password for root from <*> port <*> ssh2]
+E14,Disconnecting: Too many authentication failures for root [preauth]
+E15,PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>
+E16,PAM service(sshd) ignoring max retries; <*> > <*>
+E17,Did not receive identification string from <*>
+E18,error: Received disconnect from <*>: <*>: <*>: Auth fail [preauth]
+E19,Failed password for uucp from <*> port <*> ssh2
+E20,Received disconnect from <*>: <*>: Closed due to user request. [preauth]
+E21,Failed password for ftp from <*> port <*> ssh2
+E22,error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]
+E23,Failed password for sshd from <*> port <*> ssh2
+E24,Failed password for git from <*> port <*> ssh2
+E25,Failed password for mysql from <*> port <*> ssh2
+E26,Accepted password for fztu from <*> port <*> ssh2
+E27,pam_unix(sshd:session): session opened for user fztu by (uid=<*>)
+E28,Received disconnect from <*>: <*>: disconnected by user
+E29,pam_unix(sshd:session): session closed for user fztu
+E30,Disconnecting: Too many authentication failures for admin [preauth]
+E31,fatal: Write failed: Connection reset by peer <*>
+E32,fatal: Read from socket failed: Connection reset by peer <*>
+E33,Failed password for www-data from <*> port <*> ssh2
+E34,Failed password for nobody from <*> port <*> ssh2
+E35,Accepted password for jmzhu from <*> port <*> ssh2
+E36,pam_unix(sshd:session): session opened for user jmzhu by (uid=<*>)
+E37,pam_unix(sshd:session): session closed for user jmzhu
+E38,Accepted password for curi from <*> port <*> ssh2
+E39,pam_unix(sshd:session): session opened for user curi by (uid=<*>)
+E40,pam_unix(sshd:session): session closed for user curi
+E41,Disconnecting: Too many authentication failures for support [preauth]
+E42,Disconnecting: Too many authentication failures for pi [preauth]
+E43,Bad packet length <*> [preauth]
+E44,Disconnecting: Packet corrupt [preauth]
+E45,Failed password for sync from <*> port <*> ssh2
+E46,Failed password for syslog from <*> port <*> ssh2
+E47,Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!
+E48,Received disconnect from <*>: <*>
+E49,Failed password for bin from <*> port <*> ssh2
+E50,Accepted password for zachary from <*> port <*> ssh2
+E51,pam_unix(sshd:session): session opened for user zachary by (uid=<*>)
+E52,Disconnecting: Too many authentication failures for user <*>
+E53,fatal: no hostkey alg [preauth]
+E54,pam_unix(sshd:session): session closed for user zachary
+E55,Bad protocol version identification <*> from <*> port <*>
+E56,Failed password for mail from <*> port <*> ssh2
+E57,Failed password for server from <*> port <*> ssh2
+E58,Failed password for backup from <*> port <*> ssh2
+E59,Failed password for proxy from <*> port <*> ssh2
+E60,Bad protocol version identification 'GET / <*>' from <*> port <*>
+E61,Failed password for zachary from <*> port <*> ssh2
+E62,Accepted password for suyuxin from <*> port <*> ssh2
+E63,pam_unix(sshd:session): session opened for user suyuxin by (uid=<*>)
+E64,Disconnecting: Too many authentication failures for supervisor <*>
+E65,pam_unix(sshd:session): session closed for user suyuxin
+E66,Disconnecting: Too many authentication failures for <*>
+E67,Failed password for news from <*> port <*> ssh2
+E68,Received disconnect from <*>: <*>: Client disconnecting normally [preauth]
+E69,error: Received disconnect from <*>: <*>: <*>: timeout in waiting for rekeying process. [preauth]
+E70,error: connect_to <*> port <*>: failed.
+E71,Corrupted MAC on input. [preauth]
+E72,error: Received disconnect from <*>: <*>: <*>: User authentication canceled by user [preauth]
+E73,Failed password for daemon from <*> port <*> ssh2
+E74,Accepted password for yuewang from <*> port <*> ssh2
+E75,pam_unix(sshd:session): session opened for user yuewang by (uid=<*>)
+E76,pam_unix(sshd:session): session closed for user yuewang
+E77,Accepted password for xxchen from <*> port <*> ssh2
+E78,pam_unix(sshd:session): session opened for user xxchen by (uid=<*>)
+E79,pam_unix(sshd:session): session closed for user xxchen
+E80,Failed password for man from <*> port <*> ssh2
+E81,Failed password for suyuxin from <*> port <*> ssh2
+E82,Failed password for curi from <*> port <*> ssh2
+E83,message repeated <*> times: [ Failed password for curi from <*> port <*> ssh2]
+E84,PAM <*> more authentication failures; logname=<*> <*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>
+E85,Accepted password for hxu from <*> port <*> ssh2
+E86,pam_unix(sshd:session): session opened for user hxu by (uid=<*>)
+E87,Failed password for hxu from <*> port <*> ssh2
+E88,pam_unix(sshd:session): session closed for user hxu
+E89,error: Received disconnect from <*>: <*>: Authentication cancelled by user. [preauth]
+E90,Received disconnect from <*>: <*>: Disconnect requested by Windows SSH Client.
+E91,Failed password for games from <*> port <*> ssh2
+E92,Failed password for lp from <*> port <*> ssh2
+E93,Failed password for gnats from <*> port <*> ssh2
+E94,Failed password for irc from <*> port <*> ssh2
+E95,Failed password for list from <*> port <*> ssh2
+E96,Failed password for sys from <*> port <*> ssh2
+E97,Accepted password for tzhao from <*> port <*> ssh2
+E98,pam_unix(sshd:session): session opened for user tzhao by (uid=<*>)
+E99,Received disconnect from <*>: <*> Thank you for playing [preauth]
+E100,pam_unix(sshd:session): session closed for user tzhao

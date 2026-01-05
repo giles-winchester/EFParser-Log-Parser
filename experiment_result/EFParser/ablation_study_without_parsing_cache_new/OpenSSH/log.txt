@@ -1,0 +1,1991 @@
+Parsing file: ./dataset/OpenSSH
+./dataset/OpenSSH/OpenSSH_full.log_structured.csv
+===========================================
+Line-0/638947: No match. reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: reverse mapping checking getaddrinfo for . [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!
+Reference log 2: reverse mapping checking getaddrinfo for no-data [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!
+Primary Log: reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!
+Output Template:
+
+Total basic query times = 1
+Total basic tokens consumed = 579
+	============  Response  ====================
+reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!
+	============  Query time  ====================
+0.6114387512207031
+	Post Template: `reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+	Post Template: `reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+	Post Template: `reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!
+----------  start over-general check  ----------
+	Post Template: `reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+----------  finish over-general check  ----------
+template after check: reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!
+queried_new_template:  reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!
+===========================================
+===========================================
+Line-1/638947: No match. Invalid user webmaster from <*>
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Invalid user support from <*>
+Reference log 2: Invalid user admin from <*>
+Reference log 3: Invalid user matlab from <*>
+Primary Log: Invalid user webmaster from <*>
+Output Template:
+
+Total basic query times = 2
+Total basic tokens consumed = 1103
+	============  Response  ====================
+Invalid user <*> from <*>
+	============  Query time  ====================
+0.5422897338867188
+	Post Template: `Invalid user <*> from <*>`
+	Post Template: `Invalid user <*> from <*>`
+	Post Template: `Invalid user <*> from <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Invalid user <*> from <*>
+----------  start over-general check  ----------
+	Post Template: `Invalid user <*> from <*>`
+----------  finish over-general check  ----------
+template after check: Invalid user <*> from <*>
+queried_new_template:  Invalid user <*> from <*>
+===========================================
+===========================================
+Line-2/638947: No match. input_userauth_request: invalid user webmaster [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: input_userauth_request: invalid user support [preauth]
+Reference log 2: input_userauth_request: invalid user admin [preauth]
+Reference log 3: input_userauth_request: invalid user matlab [preauth]
+Primary Log: input_userauth_request: invalid user webmaster [preauth]
+Output Template:
+
+Total basic query times = 3
+Total basic tokens consumed = 1667
+	============  Response  ====================
+input_userauth_request: invalid user <*> [preauth]
+	============  Query time  ====================
+0.6473698616027832
+	Post Template: `input_userauth_request: invalid user <*> [preauth]`
+	Post Template: `input_userauth_request: invalid user <*> [preauth]`
+	Post Template: `input_userauth_request: invalid user <*> [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: input_userauth_request: invalid user <*> [preauth]
+----------  start over-general check  ----------
+	Post Template: `input_userauth_request: invalid user <*> [preauth]`
+----------  finish over-general check  ----------
+template after check: input_userauth_request: invalid user <*> [preauth]
+queried_new_template:  input_userauth_request: invalid user <*> [preauth]
+===========================================
+===========================================
+Line-3/638947: No match. pam_unix(sshd:auth): check pass; user unknown
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: pam_unix(sshd:auth): check pass; user unknown
+Output Template:
+
+Total basic query times = 4
+Total basic tokens consumed = 2171
+	============  Response  ====================
+pam_unix(sshd:auth): check pass; user <*>
+	============  Query time  ====================
+0.9025030136108398
+	Post Template: `pam_unix(sshd:auth): check pass; user <*>`
+	Post Template: `pam_unix(sshd:auth): check pass; user <*>`
+	Post Template: `pam_unix(sshd:auth): check pass; user <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: pam_unix(sshd:auth): check pass; user <*>
+----------  start over-general check  ----------
+	Post Template: `pam_unix(sshd:auth): check pass; user unknown`
+----------  finish over-general check  ----------
+template after check: pam_unix(sshd:auth): check pass; user unknown
+queried_new_template:  pam_unix(sshd:auth): check pass; user unknown
+===========================================
+===========================================
+Line-4/638947: No match. Failed password for invalid user webmaster from <*> port 38926 ssh2
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Failed password for invalid user support from <*> port 58158 ssh2
+Reference log 2: Failed password for invalid user admin from <*> port 60682 ssh2
+Reference log 3: Failed password for invalid user guest from <*> port 47337 ssh2
+Primary Log: Failed password for invalid user webmaster from <*> port 38926 ssh2
+Output Template:
+
+Total basic query times = 5
+Total basic tokens consumed = 2752
+	============  Response  ====================
+Failed password for invalid user <*> from <*> port {placeholder} ssh2
+	============  Query time  ====================
+0.8062961101531982
+	Post Template: `Failed password for invalid user <*> from <*> port <*> ssh2`
+	Post Template: `Failed password for invalid user <*> from <*> port <*> ssh2`
+	Post Template: `Failed password for invalid user <*> from <*> port <*> ssh2`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Failed password for invalid user <*> from <*> port <*> ssh2
+----------  start over-general check  ----------
+	Post Template: `Failed password for invalid user <*> from <*> port <*> ssh2`
+----------  finish over-general check  ----------
+template after check: Failed password for invalid user <*> from <*> port <*> ssh2
+queried_new_template:  Failed password for invalid user <*> from <*> port <*> ssh2
+===========================================
+===========================================
+Line-5/638947: No match. Connection closed by <*> [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Connection closed by <*> [preauth]
+Output Template:
+
+Total basic query times = 6
+Total basic tokens consumed = 3245
+	============  Response  ====================
+Connection closed by <*> [preauth]
+	============  Query time  ====================
+0.7321701049804688
+	Post Template: `Connection closed by <*> [preauth]`
+	Post Template: `Connection closed by <*> [preauth]`
+	Post Template: `Connection closed by <*> [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Connection closed by <*> [preauth]
+----------  start over-general check  ----------
+	Post Template: `Connection closed by <*> [preauth]`
+----------  finish over-general check  ----------
+template after check: Connection closed by <*> [preauth]
+queried_new_template:  Connection closed by <*> [preauth]
+===========================================
+===========================================
+Line-11/638947: No match. Received disconnect from <*>: 11: Bye Bye [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Received disconnect from <*>: 11: Bye Bye [preauth]
+Output Template:
+
+Total basic query times = 7
+Total basic tokens consumed = 3749
+	============  Response  ====================
+Received disconnect from <*>: {placeholder} [preauth]
+	============  Query time  ====================
+0.7395093441009521
+	Post Template: `Received disconnect from <*>: <*> [preauth]`
+	Post Template: `Received disconnect from <*>: <*> [preauth]`
+	Post Template: `Received disconnect from <*>: <*> [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Received disconnect from <*>: <*> [preauth]
+----------  start over-general check  ----------
+	Post Template: `Received disconnect from <*>: <*> [preauth]`
+----------  finish over-general check  ----------
+template after check: Received disconnect from <*>: <*> [preauth]
+queried_new_template:  Received disconnect from <*>: <*> [preauth]
+===========================================
+===========================================
+Line-23/638947: No match. pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=mail
+Reference log 2: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=mysql
+Reference log 3: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=uucp
+Primary Log: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root
+Output Template:
+
+Total basic query times = 8
+Total basic tokens consumed = 4421
+	============  Response  ====================
+pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost={<*>} user={<*>}
+	============  Query time  ====================
+0.6012270450592041
+	Post Template: `pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+	Post Template: `pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+	Post Template: `pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+----------  start over-specific check  ----------
+susceptible original segment: ssh
+susceptible template segment: ssh
+need assignment susceptible: ['ssh']
+	============ CorrectionModule Over-specific Prompt ====================
+[{'role': 'system', 'content': 'You are a log parsing assistant.\n'}, {'role': 'user', 'content': '# Basic Requirements:\n- I will give you a log.\n- Focus on the object after the = sign and determine whether it is a variable.\n- If it is a variable, replace the entire object with {variables}.\n- ⚠️ When encountering consecutive assignments (key1=val1 key2=val2 ...), you must replace **all objects after =** with {variables} to ensure structural consistency and coherence of the template.# Positive Examples\nInput:  user=alice id=123 status=ok\nOutput: user={variables} id={variables} status={variables}\n\nRespond ONLY with the final result in this exact format:\n\nOutput Log: <your result here>\n\n- Do not include explanations.\n- Do not repeat the task.\n- Do not include examples.\n- Do not add any other words or punctuation.\n\n[Example]\nInput Log: Received file from user Alice at path /home/alice/file.txt\nOutput Log: Received file from user Alice at path <*>\n\n--- Example Above / Task Below ---\n\n[Task]\nInput Log: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root\nOutput Log:\n'}]
+	Post Template: `pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+Total over-specific query times = 1
+Total over-specific tokens consumed = 317
+	============ CorrectionModule Over-specific Response ====================
+pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>
+	============ CorrectionModule Over-specific Time Cost ====================
+0.7101938724517822
+	Post Template: `pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+----------  finish over-specific check  ----------
+template after check: pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>
+----------  start over-general check  ----------
+	Post Template: `pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+----------  finish over-general check  ----------
+template after check: pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>
+queried_new_template:  pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>
+===========================================
+===========================================
+Line-24/638947: No match. Failed password for root from <*> port 42393 ssh2
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Accepted password for fztu from <*> port 50945 ssh2
+Reference log 2: Failed password for mysql from <*> port 41758 ssh2
+Reference log 3: Failed password for root from <*> port 52316 ssh2
+Primary Log: Failed password for root from <*> port 42393 ssh2
+Output Template:
+
+Total basic query times = 9
+Total basic tokens consumed = 4993
+	============  Response  ====================
+Failed password for <*> from <*> port {placeholder} ssh2
+	============  Query time  ====================
+0.6679797172546387
+	Post Template: `Failed password for <*> from <*> port <*> ssh2`
+	Post Template: `Failed password for <*> from <*> port <*> ssh2`
+	Post Template: `Failed password for <*> from <*> port <*> ssh2`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Failed password for <*> from <*> port <*> ssh2
+----------  start over-general check  ----------
+	Post Template: `Failed password for <*> from <*> port <*> ssh2`
+----------  finish over-general check  ----------
+template after check: Failed password for <*> from <*> port <*> ssh2
+queried_new_template:  Failed password for <*> from <*> port <*> ssh2
+===========================================
+===========================================
+Line-25/638947: No match. message repeated 5 times: [ Failed password for root from <*> port 42393 ssh2]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: message repeated 4 times: [ Failed password for root from <*> port 64087 ssh2]
+Reference log 2: message repeated 3 times: [ Failed password for root from <*> port 28850 ssh2]
+Reference log 3: message repeated 5 times: [ Failed password for root from <*> port 54864 ssh2]
+Primary Log: message repeated 5 times: [ Failed password for root from <*> port 42393 ssh2]
+Output Template:
+
+Total basic query times = 10
+Total basic tokens consumed = 5604
+	============  Response  ====================
+message repeated {placeholder} times: [ Failed password for root from <*> port {placeholder} ssh2]
+	============  Query time  ====================
+0.5891001224517822
+	Post Template: `message repeated <*> times: [ Failed password for root from <*> port <*> ssh2]`
+	Post Template: `message repeated <*> times: [ Failed password for root from <*> port <*> ssh2]`
+	Post Template: `message repeated <*> times: [ Failed password for root from <*> port <*> ssh2]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: message repeated <*> times: [ Failed password for root from <*> port <*> ssh2]
+----------  start over-general check  ----------
+	Post Template: `message repeated <*> times: [ Failed password for root from <*> port <*> ssh2]`
+----------  finish over-general check  ----------
+template after check: message repeated <*> times: [ Failed password for root from <*> port <*> ssh2]
+queried_new_template:  message repeated <*> times: [ Failed password for root from <*> port <*> ssh2]
+===========================================
+===========================================
+Line-26/638947: No match. Disconnecting: Too many authentication failures for root [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Disconnecting: Too many authentication failures for admin [preauth]
+Reference log 2: Disconnecting: Too many authentication failures for ubnt [preauth]
+Reference log 3: Disconnecting: Too many authentication failures for user [preauth]
+Primary Log: Disconnecting: Too many authentication failures for root [preauth]
+Output Template:
+
+Total basic query times = 11
+Total basic tokens consumed = 6164
+	============  Response  ====================
+Disconnecting: Too many authentication failures for <*> [preauth]
+	============  Query time  ====================
+0.8496429920196533
+	Post Template: `Disconnecting: Too many authentication failures for <*> [preauth]`
+	Post Template: `Disconnecting: Too many authentication failures for <*> [preauth]`
+	Post Template: `Disconnecting: Too many authentication failures for <*> [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Disconnecting: Too many authentication failures for <*> [preauth]
+----------  start over-general check  ----------
+	Post Template: `Disconnecting: Too many authentication failures for <*> [preauth]`
+----------  finish over-general check  ----------
+template after check: Disconnecting: Too many authentication failures for <*> [preauth]
+queried_new_template:  Disconnecting: Too many authentication failures for <*> [preauth]
+===========================================
+===========================================
+Line-27/638947: No match. PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root
+Reference log 2: PAM 3 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root
+Reference log 3: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root
+Primary Log: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root
+Output Template:
+
+Total basic query times = 12
+Total basic tokens consumed = 6808
+	============  Response  ====================
+PAM {placeholder} more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root
+	============  Query time  ====================
+0.6018071174621582
+	Post Template: `PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=root`
+	Post Template: `PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=root`
+	Post Template: `PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=root`
+----------  start over-specific check  ----------
+susceptible original segment: ssh
+susceptible template segment: ssh
+susceptible original segment: root
+susceptible template segment: root
+need assignment susceptible: ['ssh', 'root']
+	============ CorrectionModule Over-specific Prompt ====================
+[{'role': 'system', 'content': 'You are a log parsing assistant.\n'}, {'role': 'user', 'content': '# Basic Requirements:\n- I will give you a log.\n- Focus on the object after the = sign and determine whether it is a variable.\n- If it is a variable, replace the entire object with {variables}.\n- ⚠️ When encountering consecutive assignments (key1=val1 key2=val2 ...), you must replace **all objects after =** with {variables} to ensure structural consistency and coherence of the template.# Positive Examples\nInput:  user=alice id=123 status=ok\nOutput: user={variables} id={variables} status={variables}\n\nRespond ONLY with the final result in this exact format:\n\nOutput Log: <your result here>\n\n- Do not include explanations.\n- Do not repeat the task.\n- Do not include examples.\n- Do not add any other words or punctuation.\n\n[Example]\nInput Log: Received file from user Alice at path /home/alice/file.txt\nOutput Log: Received file from user Alice at path <*>\n\n--- Example Above / Task Below ---\n\n[Task]\nInput Log: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root\nOutput Log:\n'}]
+	Post Template: `PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*> user=<*>`
+Total over-specific query times = 2
+Total over-specific tokens consumed = 631
+	============ CorrectionModule Over-specific Response ====================
+PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*> user=<*>
+	============ CorrectionModule Over-specific Time Cost ====================
+0.7167160511016846
+curr template: PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=root
+token wait to be replaced: ssh
+curr template: PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*> user=root
+token wait to be replaced: root
+	Post Template: `PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*> user=<*>`
+----------  finish over-specific check  ----------
+template after check: PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*> user=<*>
+----------  start over-general check  ----------
+	Post Template: `PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*> user=<*>`
+----------  finish over-general check  ----------
+template after check: PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*> user=<*>
+queried_new_template:  PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*> user=<*>
+===========================================
+===========================================
+Line-28/638947: No match. PAM service(sshd) ignoring max retries; 6 > 3
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: PAM service(sshd) ignoring max retries; 5 > 3
+Reference log 2: PAM service(sshd) ignoring max retries; 4 > 3
+Primary Log: PAM service(sshd) ignoring max retries; 6 > 3
+Output Template:
+
+Total basic query times = 13
+Total basic tokens consumed = 7356
+	============  Response  ====================
+PAM service(sshd) ignoring max retries; {placeholder} > 3
+	============  Query time  ====================
+0.5278987884521484
+	Post Template: `PAM service(sshd) ignoring max retries; <*> > <*>`
+	Post Template: `PAM service(sshd) ignoring max retries; <*> > <*>`
+	Post Template: `PAM service(sshd) ignoring max retries; <*> > <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: PAM service(sshd) ignoring max retries; <*> > <*>
+----------  start over-general check  ----------
+	Post Template: `PAM service(sshd) ignoring max retries; <*> > <*>`
+----------  finish over-general check  ----------
+template after check: PAM service(sshd) ignoring max retries; <*> > <*>
+queried_new_template:  PAM service(sshd) ignoring max retries; <*> > <*>
+===========================================
+===========================================
+Line-132/638947: No match. Did not receive identification string from <*>
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Did not receive identification string from <*>
+Output Template:
+
+Total basic query times = 14
+Total basic tokens consumed = 7847
+	============  Response  ====================
+Did not receive identification string from <*>
+	============  Query time  ====================
+0.9210019111633301
+	Post Template: `Did not receive identification string from <*>`
+	Post Template: `Did not receive identification string from <*>`
+	Post Template: `Did not receive identification string from <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Did not receive identification string from <*>
+----------  start over-general check  ----------
+	Post Template: `Did not receive identification string from <*>`
+----------  finish over-general check  ----------
+template after check: Did not receive identification string from <*>
+queried_new_template:  Did not receive identification string from <*>
+===========================================
+===========================================
+Line-149/638947: No match. error: Received disconnect from <*>: 3: <*>: Auth fail [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: error: Received disconnect from <*>: 3: <*>: Auth fail [preauth]
+Output Template:
+
+Total basic query times = 15
+Total basic tokens consumed = 8362
+	============  Response  ====================
+error: Received disconnect from <*>: {placeholder}: <*>: Auth fail [preauth]
+	============  Query time  ====================
+0.5162620544433594
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: Auth fail [preauth]`
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: Auth fail [preauth]`
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: Auth fail [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: error: Received disconnect from <*>: <*>: <*>: Auth fail [preauth]
+----------  start over-general check  ----------
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: Auth fail [preauth]`
+----------  finish over-general check  ----------
+template after check: error: Received disconnect from <*>: <*>: <*>: Auth fail [preauth]
+queried_new_template:  error: Received disconnect from <*>: <*>: <*>: Auth fail [preauth]
+===========================================
+===========================================
+Line-311/638947: No match. error: Received disconnect from <*>: 14: No more user authentication methods available. [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: error: Received disconnect from <*>: 14: No more user authentication methods available. [preauth]
+Output Template:
+
+Total basic query times = 16
+Total basic tokens consumed = 8882
+	============  Response  ====================
+error: Received disconnect from <*>: {placeholder}: No more user authentication methods available. [preauth]
+	============  Query time  ====================
+0.890509843826294
+	Post Template: `error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]`
+	Post Template: `error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]`
+	Post Template: `error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]
+----------  start over-general check  ----------
+	Post Template: `error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]`
+----------  finish over-general check  ----------
+template after check: error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]
+queried_new_template:  error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]
+===========================================
+===========================================
+Line-862/638947: No match. Accepted password for fztu from <*> port 49116 ssh2
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Accepted password for fztu from <*> port 50945 ssh2
+Reference log 2: Failed password for mysql from <*> port 41758 ssh2
+Reference log 3: Failed password for root from <*> port 51502 ssh2
+Primary Log: Accepted password for fztu from <*> port 49116 ssh2
+Output Template:
+
+Total basic query times = 17
+Total basic tokens consumed = 9454
+	============  Response  ====================
+Accepted password for <*> from <*> port <*> ssh2
+	============  Query time  ====================
+0.5655701160430908
+	Post Template: `Accepted password for <*> from <*> port <*> ssh2`
+	Post Template: `Accepted password for <*> from <*> port <*> ssh2`
+	Post Template: `Accepted password for <*> from <*> port <*> ssh2`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Accepted password for <*> from <*> port <*> ssh2
+----------  start over-general check  ----------
+	Post Template: `Accepted password for <*> from <*> port <*> ssh2`
+----------  finish over-general check  ----------
+template after check: Accepted password for <*> from <*> port <*> ssh2
+queried_new_template:  Accepted password for <*> from <*> port <*> ssh2
+===========================================
+===========================================
+Line-863/638947: No match. pam_unix(sshd:session): session opened for user fztu by (uid=0)
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: pam_unix(sshd:session): session opened for user jmzhu by (uid=0)
+Reference log 2: pam_unix(sshd:session): session opened for user curi by (uid=0)
+Reference log 3: pam_unix(sshd:session): session opened for user zachary by (uid=0)
+Primary Log: pam_unix(sshd:session): session opened for user fztu by (uid=0)
+Output Template:
+
+Total basic query times = 18
+Total basic tokens consumed = 10052
+	============  Response  ====================
+pam_unix(sshd:session): session opened for user <*> by (uid=0)
+	============  Query time  ====================
+0.8592491149902344
+	Post Template: `pam_unix(sshd:session): session opened for user <*> by (uid=<*>)`
+	Post Template: `pam_unix(sshd:session): session opened for user <*> by (uid=<*>)`
+	Post Template: `pam_unix(sshd:session): session opened for user <*> by (uid=<*>)`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: pam_unix(sshd:session): session opened for user <*> by (uid=<*>)
+----------  start over-general check  ----------
+	Post Template: `pam_unix(sshd:session): session opened for user <*> by (uid=<*>)`
+----------  finish over-general check  ----------
+template after check: pam_unix(sshd:session): session opened for user <*> by (uid=<*>)
+queried_new_template:  pam_unix(sshd:session): session opened for user <*> by (uid=<*>)
+===========================================
+===========================================
+Line-869/638947: No match. Received disconnect from <*>: 11: disconnected by user
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Received disconnect from <*>: 11: disconnected by user
+Output Template:
+
+Total basic query times = 19
+Total basic tokens consumed = 10552
+	============  Response  ====================
+Received disconnect from <*>: {placeholder} disconnected by user
+	============  Query time  ====================
+0.6099567413330078
+	Post Template: `Received disconnect from <*>: <*> disconnected by user`
+	Post Template: `Received disconnect from <*>: <*> disconnected by user`
+	Post Template: `Received disconnect from <*>: <*> disconnected by user`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Received disconnect from <*>: <*>: disconnected by user
+----------  start over-general check  ----------
+	Post Template: `Received disconnect from <*>: <*>: disconnected by user`
+----------  finish over-general check  ----------
+template after check: Received disconnect from <*>: <*>: disconnected by user
+queried_new_template:  Received disconnect from <*>: <*>: disconnected by user
+===========================================
+===========================================
+Line-870/638947: No match. pam_unix(sshd:session): session closed for user fztu
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: pam_unix(sshd:session): session closed for user jmzhu
+Reference log 2: pam_unix(sshd:session): session closed for user curi
+Reference log 3: pam_unix(sshd:session): session closed for user zachary
+Primary Log: pam_unix(sshd:session): session closed for user fztu
+Output Template:
+
+Total basic query times = 20
+Total basic tokens consumed = 11120
+	============  Response  ====================
+pam_unix(sshd:session): session closed for user <*>
+	============  Query time  ====================
+0.8751931190490723
+	Post Template: `pam_unix(sshd:session): session closed for user <*>`
+	Post Template: `pam_unix(sshd:session): session closed for user <*>`
+	Post Template: `pam_unix(sshd:session): session closed for user <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: pam_unix(sshd:session): session closed for user <*>
+----------  start over-general check  ----------
+	Post Template: `pam_unix(sshd:session): session closed for user <*>`
+----------  finish over-general check  ----------
+template after check: pam_unix(sshd:session): session closed for user <*>
+queried_new_template:  pam_unix(sshd:session): session closed for user <*>
+===========================================
+===========================================
+Line-1755/638947: No match. fatal: Write failed: Connection reset by peer [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: fatal: Write failed: Connection reset by peer [preauth]
+Output Template:
+
+Total basic query times = 21
+Total basic tokens consumed = 11619
+	============  Response  ====================
+fatal: Write failed: Connection reset by peer <*>
+	============  Query time  ====================
+0.7505519390106201
+	Post Template: `fatal: Write failed: Connection reset by peer <*>`
+	Post Template: `fatal: Write failed: Connection reset by peer <*>`
+	Post Template: `fatal: Write failed: Connection reset by peer <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: fatal: Write failed: Connection reset by peer <*>
+----------  start over-general check  ----------
+	Post Template: `fatal: Write failed: Connection reset by peer <*>`
+----------  finish over-general check  ----------
+template after check: fatal: Write failed: Connection reset by peer <*>
+queried_new_template:  fatal: Write failed: Connection reset by peer <*>
+===========================================
+===========================================
+Line-3214/638947: No match. fatal: Read from socket failed: Connection reset by peer [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: fatal: Read from socket failed: Connection reset by peer [preauth]
+Output Template:
+
+Total basic query times = 22
+Total basic tokens consumed = 12122
+	============  Response  ====================
+fatal: Read from socket failed: Connection reset by peer <*>
+	============  Query time  ====================
+0.9901878833770752
+	Post Template: `fatal: Read from socket failed: Connection reset by peer <*>`
+	Post Template: `fatal: Read from socket failed: Connection reset by peer <*>`
+	Post Template: `fatal: Read from socket failed: Connection reset by peer <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: fatal: Read from socket failed: Connection reset by peer <*>
+----------  start over-general check  ----------
+	Post Template: `fatal: Read from socket failed: Connection reset by peer <*>`
+----------  finish over-general check  ----------
+template after check: fatal: Read from socket failed: Connection reset by peer <*>
+queried_new_template:  fatal: Read from socket failed: Connection reset by peer <*>
+===========================================
+===========================================
+Line-38862/638947: No match. Bad packet length 1819045217. [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Bad packet length 1819045217. [preauth]
+Output Template:
+
+Total basic query times = 23
+Total basic tokens consumed = 12626
+	============  Response  ====================
+Bad packet length {placeholder}. [preauth]
+	============  Query time  ====================
+0.49429917335510254
+	Post Template: `Bad packet length <*> [preauth]`
+	Post Template: `Bad packet length <*> [preauth]`
+	Post Template: `Bad packet length <*> [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Bad packet length <*> [preauth]
+----------  start over-general check  ----------
+	Post Template: `Bad packet length <*> [preauth]`
+----------  finish over-general check  ----------
+template after check: Bad packet length <*> [preauth]
+queried_new_template:  Bad packet length <*> [preauth]
+===========================================
+===========================================
+Line-38863/638947: No match. Disconnecting: Packet corrupt [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Disconnecting: Packet corrupt [preauth]
+Output Template:
+
+Total basic query times = 24
+Total basic tokens consumed = 13119
+	============  Response  ====================
+Disconnecting: Packet corrupt [preauth]
+	============  Query time  ====================
+1.015812873840332
+	Post Template: `Disconnecting: Packet corrupt [preauth]`
+	Post Template: `Disconnecting: Packet corrupt [preauth]`
+	Post Template: `Disconnecting: Packet corrupt [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Disconnecting: Packet corrupt [preauth]
+----------  start over-general check  ----------
+	Post Template: `Disconnecting: Packet corrupt [preauth]`
+----------  finish over-general check  ----------
+template after check: Disconnecting: Packet corrupt [preauth]
+queried_new_template:  Disconnecting: Packet corrupt [preauth]
+===========================================
+===========================================
+Line-41299/638947: No match. Address <*> maps to <*>, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Address <*> maps to scanning.com, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!
+Reference log 2: Address <*> maps to localhost, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!
+Primary Log: Address <*> maps to <*>, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!
+Output Template:
+
+Total basic query times = 25
+Total basic tokens consumed = 13710
+	============  Response  ====================
+Address <*> maps to <*>, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!
+	============  Query time  ====================
+0.6110267639160156
+	Post Template: `Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+	Post Template: `Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+	Post Template: `Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!
+----------  start over-general check  ----------
+	Post Template: `Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+----------  finish over-general check  ----------
+template after check: Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!
+queried_new_template:  Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!
+===========================================
+===========================================
+Line-51382/638947: No match. fatal: no hostkey alg [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: fatal: no hostkey alg [preauth]
+Output Template:
+
+Total basic query times = 26
+Total basic tokens consumed = 14205
+	============  Response  ====================
+fatal: no hostkey alg [preauth]
+	============  Query time  ====================
+0.5864360332489014
+	Post Template: `fatal: no hostkey alg [preauth]`
+	Post Template: `fatal: no hostkey alg [preauth]`
+	Post Template: `fatal: no hostkey alg [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: fatal: no hostkey alg [preauth]
+----------  start over-general check  ----------
+	Post Template: `fatal: no hostkey alg [preauth]`
+----------  finish over-general check  ----------
+template after check: fatal: no hostkey alg [preauth]
+queried_new_template:  fatal: no hostkey alg [preauth]
+===========================================
+===========================================
+Line-65081/638947: No match. Bad protocol version identification '<*>' from <*> port 8864
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: Bad protocol version identification '' from <*> port 35985
+Reference log 2: Bad protocol version identification '\026\003\001\001"\001' from <*> port 56667
+Reference log 3: Bad protocol version identification '\377\375\<*>' from <*> port 34170
+Primary Log: Bad protocol version identification '<*>' from <*> port 8864
+Output Template:
+
+Total basic query times = 27
+Total basic tokens consumed = 14803
+	============  Response  ====================
+Bad protocol version identification '<*>' from <*> port {placeholder}
+	============  Query time  ====================
+0.5528061389923096
+	Post Template: `Bad protocol version identification <*> from <*> port <*>`
+	Post Template: `Bad protocol version identification <*> from <*> port <*>`
+	Post Template: `Bad protocol version identification <*> from <*> port <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Bad protocol version identification <*> from <*> port <*>
+----------  start over-general check  ----------
+	Post Template: `Bad protocol version identification <*> from <*> port <*>`
+----------  finish over-general check  ----------
+template after check: Bad protocol version identification <*> from <*> port <*>
+queried_new_template:  Bad protocol version identification <*> from <*> port <*>
+===========================================
+===========================================
+Line-119623/638947: No match. error: Received disconnect from <*>: 3: <*>: timeout in waiting for rekeying process. [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: error: Received disconnect from <*>: 3: <*>: timeout in waiting for rekeying process. [preauth]
+Output Template:
+
+Total basic query times = 28
+Total basic tokens consumed = 15332
+	============  Response  ====================
+error: Received disconnect from <*>: {placeholder}: <*>: timeout in waiting for rekeying process. [preauth]
+	============  Query time  ====================
+0.586702823638916
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: timeout in waiting for rekeying process. [preauth]`
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: timeout in waiting for rekeying process. [preauth]`
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: timeout in waiting for rekeying process. [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: error: Received disconnect from <*>: <*>: <*>: timeout in waiting for rekeying process. [preauth]
+----------  start over-general check  ----------
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: timeout in waiting for rekeying process. [preauth]`
+----------  finish over-general check  ----------
+template after check: error: Received disconnect from <*>: <*>: <*>: timeout in waiting for rekeying process. [preauth]
+queried_new_template:  error: Received disconnect from <*>: <*>: <*>: timeout in waiting for rekeying process. [preauth]
+===========================================
+===========================================
+Line-145052/638947: No match. error: connect_to <*> port 22: failed.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: error: connect_to <*> port 22: failed.
+Output Template:
+
+Total basic query times = 29
+Total basic tokens consumed = 15834
+	============  Response  ====================
+error: connect_to <*> port {placeholder}: failed.
+	============  Query time  ====================
+0.6088027954101562
+	Post Template: `error: connect_to <*> port <*>: failed.`
+	Post Template: `error: connect_to <*> port <*>: failed.`
+	Post Template: `error: connect_to <*> port <*>: failed.`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: error: connect_to <*> port <*>: failed.
+----------  start over-general check  ----------
+	Post Template: `error: connect_to <*> port <*>: failed.`
+----------  finish over-general check  ----------
+template after check: error: connect_to <*> port <*>: failed.
+queried_new_template:  error: connect_to <*> port <*>: failed.
+===========================================
+===========================================
+Line-163565/638947: No match. Corrupted MAC on input. [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Corrupted MAC on input. [preauth]
+Output Template:
+
+Total basic query times = 30
+Total basic tokens consumed = 16329
+	============  Response  ====================
+Corrupted MAC on input. [preauth]
+	============  Query time  ====================
+0.5120649337768555
+	Post Template: `Corrupted MAC on input. [preauth]`
+	Post Template: `Corrupted MAC on input. [preauth]`
+	Post Template: `Corrupted MAC on input. [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Corrupted MAC on input. [preauth]
+----------  start over-general check  ----------
+	Post Template: `Corrupted MAC on input. [preauth]`
+----------  finish over-general check  ----------
+template after check: Corrupted MAC on input. [preauth]
+queried_new_template:  Corrupted MAC on input. [preauth]
+===========================================
+===========================================
+Line-195125/638947: No match. error: Received disconnect from <*>: 3: <*>: User authentication canceled by user [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: error: Received disconnect from <*>: 3: <*>: User authentication canceled by user [preauth]
+Output Template:
+
+Total basic query times = 31
+Total basic tokens consumed = 16850
+	============  Response  ====================
+error: Received disconnect from <*>: {placeholder}: <*>: User authentication canceled by user [preauth]
+	============  Query time  ====================
+0.6659672260284424
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: User authentication canceled by user [preauth]`
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: User authentication canceled by user [preauth]`
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: User authentication canceled by user [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: error: Received disconnect from <*>: <*>: <*>: User authentication canceled by user [preauth]
+----------  start over-general check  ----------
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: User authentication canceled by user [preauth]`
+----------  finish over-general check  ----------
+template after check: error: Received disconnect from <*>: <*>: <*>: User authentication canceled by user [preauth]
+queried_new_template:  error: Received disconnect from <*>: <*>: <*>: User authentication canceled by user [preauth]
+===========================================
+===========================================
+Line-221253/638947: No match. message repeated 2 times: [ Failed password for curi from <*> port 35777 ssh2]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+Reference log 1: message repeated 4 times: [ Failed password for root from <*> port 64087 ssh2]
+Reference log 2: message repeated 3 times: [ Failed password for root from <*> port 28850 ssh2]
+Reference log 3: message repeated 5 times: [ Failed password for root from <*> port 40433 ssh2]
+Primary Log: message repeated 2 times: [ Failed password for curi from <*> port 35777 ssh2]
+Output Template:
+
+Total basic query times = 32
+Total basic tokens consumed = 17461
+	============  Response  ====================
+message repeated {placeholder} times: [ Failed password for root from <*> port {placeholder} ssh2]
+	============  Query time  ====================
+0.5831730365753174
+	Post Template: `message repeated <*> times: [ Failed password for root from <*> port <*> ssh2]`
+	Post Template: `message repeated <*> times: [ Failed password for root from <*> port <*> ssh2]`
+	Post Template: `message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]`
+FormatCorrectionHelper log template arrange result = message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]
+	Post Template: `message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]
+----------  start over-general check  ----------
+	Post Template: `message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]`
+----------  finish over-general check  ----------
+template after check: message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]
+queried_new_template:  message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]
+===========================================
+===========================================
+Line-236362/638947: No match. error: Received disconnect from <*>: 13: Authentication cancelled by user. [preauth]
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: error: Received disconnect from <*>: 13: Authentication cancelled by user. [preauth]
+Output Template:
+
+Total basic query times = 33
+Total basic tokens consumed = 17977
+	============  Response  ====================
+error: Received disconnect from <*>: {placeholder}: Authentication cancelled by user. [preauth]
+	============  Query time  ====================
+0.5491399765014648
+	Post Template: `error: Received disconnect from <*>: <*>: Authentication cancelled by user. [preauth]`
+	Post Template: `error: Received disconnect from <*>: <*>: Authentication cancelled by user. [preauth]`
+	Post Template: `error: Received disconnect from <*>: <*>: Authentication cancelled by user. [preauth]`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: error: Received disconnect from <*>: <*>: Authentication cancelled by user. [preauth]
+----------  start over-general check  ----------
+	Post Template: `error: Received disconnect from <*>: <*>: Authentication cancelled by user. [preauth]`
+----------  finish over-general check  ----------
+template after check: error: Received disconnect from <*>: <*>: Authentication cancelled by user. [preauth]
+queried_new_template:  error: Received disconnect from <*>: <*>: Authentication cancelled by user. [preauth]
+===========================================
+===========================================
+Line-523139/638947: No match. Received disconnect from <*>: 11: Disconnect requested by Windows SSH Client.
+	============  Query  ====================
+# Basic Requirements:
+- You will be given one primary log and several other similar logs from the same dataset.
+- Your task is to infer the generalized template that captures the common structure of these logs.
+- Replace all dynamic values in this log with {placeholder} and output the static log template.
+- Do not modify values already marked with ` <*> ` or `{placeholder}` — leave them as is.
+# Guidelines on identifying variables:
+- Treat the following as dynamic variables: numbers, IP addresses, URLs, file paths, directory names, hexadecimal values, usernames or system names(e.g. user root -> user <*>), etc.
+- A full path (including filename), or a complex URL with domain/server address should be treated as a **single variable**, not split into parts.
+# Guidelines on non-variable content:
+- Do NOT mark static phrases that carry semantic meaning, such as error messages, exception types (e.g., `NullPointerException`), detailed commands, or partially logged messages.
+- Action words or status keywords (e.g., `started`, `succeeded`, `failed`, `loading`, `success`, `shutdown`, `startup`) are also considered static and should be kept in the template.
+
+Respond ONLY with the final result in this exact format:
+
+Output Template: <your result here>
+
+- Do not include explanations.
+- Do not repeat the task.
+- Do not include examples.
+- Do not add any other words or punctuation.
+
+[Example]
+Reference log 1: Received file from user Bob at path /home/bob/data.csv  
+Reference log 2: Received file from user Charlie at path /mnt/charlie/docs/report.pdf  
+Reference log 3: Received file from user David at path /data/david/archive.tar.gz
+Primary Log: Received file from user Alice at path /home/alice/file.txt
+Output Template: Received file from user <*> at path <*>
+
+--- Example Above / Task Below ---
+
+[Task]
+
+Primary Log: Received disconnect from <*>: 11: Disconnect requested by Windows SSH Client.
+Output Template:
+
+Total basic query times = 34
+Total basic tokens consumed = 18478
+	============  Response  ====================
+Received disconnect from <*>: {placeholder}
+	============  Query time  ====================
+0.5523040294647217
+	Post Template: `Received disconnect from <*>: <*>`
+	Post Template: `Received disconnect from <*>: <*>`
+	Post Template: `Received disconnect from <*>: <*>`
+----------  start over-specific check  ----------
+----------  finish over-specific check  ----------
+template after check: Received disconnect from <*>: <*>
+----------  start over-general check  ----------
+	Post Template: `Received disconnect from <*>: <*>: Disconnect requested by Windows SSH Client.`
+----------  finish over-general check  ----------
+template after check: Received disconnect from <*>: <*>: Disconnect requested by Windows SSH Client.
+queried_new_template:  Received disconnect from <*>: <*>: Disconnect requested by Windows SSH Client.
+===========================================
+start writing log structured csv.
+end writing log structured csv.
+Parsing done. [Time taken: 0:01:27.311295]
+Final total query times = 36
+Final total tokens consumed = 19109
+
+=== Evaluation on OpenSSH ===
+Evaluate parsing result: ./result/gemini-1.5-flash-8b/OpenSSH/OpenSSH_full.log_structured.csv
+Start compute grouping accuracy
+Grouping_Accuracy (GA): 0.6164, FGA: 0.8056,
+Grouping Accuracy calculation done. [Time taken: 0.824]
+Parsing_Accuracy (PA): 0.6461
+Parsing Accuracy calculation done. [Time taken: 0.037]
+1-num-19852, {'Failed password for invalid user <*> from <*> port <*> ssh2', 'Failed password for <*> from <*> port <*> ssh2'} | {'Failed password for invalid user <*> from <*> port <*> ssh2'}
+2-num-47526, {'Received disconnect from <*>: <*>: Bye Bye [preauth]', 'Received disconnect from <*>: <*>: Client disconnecting normally [preauth]', 'Received disconnect from <*>: <*>: Normal Shutdown, Thank you for playing [preauth]', 'Received disconnect from <*>: <*>: disconnect [preauth]', 'Received disconnect from <*>: <*>: Closed due to user request. [preauth]', 'Received disconnect from <*>: <*>: [preauth]'} | {'Received disconnect from <*>: <*> [preauth]'}
+3-num-952, {'fatal: Read from socket failed: Connection reset by peer [preauth]'} | {'fatal: Read from socket failed: Connection reset by peer <*>'}
+4-num-3, {'fatal: Write failed: Connection reset by peer [preauth]'} | {'fatal: Write failed: Connection reset by peer <*>'}
+5-num-36966, {'message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]'} | {'message repeated <*> times: [ Failed password for root from <*> port <*> ssh2]'}
+6-num-140701, {'pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*> user=<*>'} | {'pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>'}
+PTA: 0.8235, RTA: 0.7368 FTA: 0.7778
+Identify : 34, Groundtruth : 38
+Template-level accuracy calculation done. [Time taken: 0.223]

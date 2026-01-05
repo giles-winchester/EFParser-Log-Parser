@@ -1,0 +1,49 @@
+EventId,EventTemplate
+E1,Receiving block <*> src: <*> dest: <*>
+E2,BLOCK* NameSystem.allocateBlock: <*>
+E3,PacketResponder <*> for block <*> terminating
+E4,Received block <*> of size <*> from <*>
+E5,BLOCK* NameSystem.addStoredBlock: blockMap updated: <*> is added to <*> size <*>
+E6,BLOCK* NameSystem.allocateBlock: /mnt/hadoop/mapred/system/job_200811092030_0001/job.split. blk_7503483334202473044
+E7,Received block <*> src: <*> dest: <*> of size <*>
+E8,<*>:Transmitted block <*> to <*>
+E9,<*> Starting thread to transfer block <*> to <*>
+E10,BLOCK* ask <*> to replicate <*> to datanode(s) <*>
+E11,<*> Served block <*> to <*>
+E12,Verification succeeded for <*>
+E13,PacketResponder <*> Exception java.io.EOFException
+E14,writeBlock <*> received exception java.io.IOException: Could not read from stream
+E15,Deleting block <*> file <*>
+E16,Receiving empty packet for block <*>
+E17,Exception in receiveBlock for block <*> java.io.IOException: Connection reset by peer
+E18,writeBlock <*> received exception java.io.IOException: Connection reset by peer
+E19,PacketResponder <*> Exception java.net.SocketTimeoutException: <*> millis timeout while waiting for channel to be ready for read. ch : java.nio.channels.SocketChannel[connected local=<*> remote=<*>]
+E20,PacketResponder <*> Exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=<*> remote=<*>]. <*> millis timeout left.
+E21,Exception in receiveBlock for block <*> java.io.EOFException
+E22,writeBlock <*> received exception java.io.EOFException
+E23,Changing block file offset of block <*> from <*> to <*> meta file offset to <*>
+E24,<*>:Exception writing block <*> to mirror <*>
+E25,Exception in receiveBlock for block <*> java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=<*> remote=<*>]. <*> millis timeout left.
+E26,writeBlock <*> received exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=<*> remote=<*>]. <*> millis timeout left.
+E27,PacketResponder <*> Exception java.io.IOException: Broken pipe
+E28,"writeBlock <*> received exception java.io.IOException: Block <*> is valid, and cannot be written to."
+E29,<*>:Failed to transfer <*> to <*> got java.io.IOException: Connection reset by peer
+E30,BLOCK* NameSystem.delete: <*> is added to invalidSet of <*>
+E31,Unexpected error trying to delete block <*> BlockInfo not found in volumeMap.
+E32,BLOCK* NameSystem.addStoredBlock: addStoredBlock request received for <*> on <*> size <*> But it does not belong to any file.
+E33,<*>:Got exception while serving <*> to <*>:
+E34,PacketResponder <*> Exception java.io.IOException: Connection reset by peer
+E35,Exception in receiveBlock for block <*> java.net.SocketTimeoutException: <*> millis timeout while waiting for channel to be ready for write. ch : java.nio.channels.SocketChannel[connected local=<*> remote=<*>]
+E36,writeBlock <*> received exception java.net.SocketTimeoutException: <*> millis timeout while waiting for channel to be ready for write. ch : java.nio.channels.SocketChannel[connected local=<*> remote=<*>]
+E37,Reopen Block <*>
+E38,PacketResponder <*> Exception java.nio.channels.ClosedByInterruptException
+E39,BLOCK* Removing block <*> from neededReplications as it does not belong to any file.
+E40,PendingReplicationMonitor timed out block <*>
+E41,writeBlock <*> received exception java.net.SocketTimeoutException: <*> millis timeout while waiting for channel to be ready for read. ch : java.nio.channels.SocketChannel[connected local=<*> remote=<*>]
+E42,writeBlock <*> received exception java.io.IOException: Interrupted receiveBlock
+E43,PacketResponder <*> Exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[closed]. <*> millis timeout left.
+E44,writeBlock blk_1684134505299265593 received exception java.net.NoRouteToHostException: No route to host
+E45,writeBlock <*> received exception java.io.IOException: Broken pipe
+E46,Adding an already existing block <*>
+E47,Exception in receiveBlock for block <*> java.io.IOException: Broken pipe
+E48,PacketResponder <*> Exception java.io.IOException: The stream is closed

@@ -1,0 +1,1010 @@
+Start to parse logs
+[PARAM]: pad_query: False
+[PARAM]: add_skip_sim: False
+[PARAM]: cluster_method: TopKToken
+[PARAM]: cluster_topk: 3
+[PARAM]: sample_method: lcu_sampling
+[PARAM]: lcu_sample_size: 3
+[PARAM]: lcu_lamb: 0.6
+Save dir: ./saved_results/LUNAR-single
+Input dir: ././datasets/OpenSSH
+Output dir: ./saved_results/LUNAR-single/OpenSSH
+# Variable Examples: 
+- `/var/www/html/xxx` -> `{directory}`
+- `/var/lib/zookeeper/log.000000001` -> `{file}`
+- `blk_-1234567832142354978` -> `{blk_id}`
+- `com.huawei.health.manager.Service@32a6bf8` -> `{api}`
+- `2017-07-02 15:46:40.536` -> `{time}`
+- `192.168.0.1:8008` -> `{ip_or_url}`
+
+======================== Prompt ========================
+VarExam
+# Basic Requirements:
+- I will provide multiple log messages, each delimited by backticks.
+- You must identify and extract all dynamic variables in each log with {placeholder} and output static log templates.
+- Identify the semantics of variables and compare the differences between logs to identify potential dynamic variables if they belong to the same template.
+- Preserve any dynamic variables already marked by `<*>` or `{placeholder}`.
+- Pay attention to the slightly different strings among logs, which have high possibility to be dynamic variable.
+- Do not convert non-variables, especially when only one log is presented in the group.
+# Advices on variables:
+- Common variables: numbers, IP addresses, URLs, file paths, directories, hex values, usernames, etc.
+- Full directory with filename, complex url with server address or domain should be recognize as one variable.
+# Advices on non-variables:
+- Error messages/types, java exceptions, detailed commands or interrupted messages are NOT dynamic variables as they contain important information.
+- Specific actions or status words are NOT dynamic variables.
+# Variable Examples: 
+- `/var/www/html/xxx` -> `{directory}`
+- `/var/lib/zookeeper/log.000000001` -> `{file}`
+- `blk_-1234567832142354978` -> `{blk_id}`
+- `com.huawei.health.manager.Service@32a6bf8` -> `{api}`
+- `2017-07-02 15:46:40.536` -> `{time}`
+- `192.168.0.1:8008` -> `{ip_or_url}`
+# Output Constraints: 
+- For each log line, output corresponding log template starting with LogTemplate[idx], no other line break. 
+- Each input log's template is delimited by backticks. 
+
+======================== Prompt ========================
+Parsing file: ././datasets/OpenSSH/OpenSSH_full.log_structured.csv
+Clustering load data
+Clustering add regex before preprocess
+Clustering by log length: 12
+Clustering by log length: [1, 117980, 296, 898, 122073, 141045, 141833, 20455, 55967, 932, 36970, 497]
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 1/1/1 Logs. Last cluster logs: 1
+--- Finished 2nd Level Clustering by top-3 tokens: 5 clusters, Total/Min/Max: 117980/10/68958 Logs. Last cluster logs: 10
+--- Finished 2nd Level Clustering by top-3 tokens: 3 clusters, Total/Min/Max: 296/6/182 Logs. Last cluster logs: 6
+--- Finished 2nd Level Clustering by top-3 tokens: 2 clusters, Total/Min/Max: 898/60/838 Logs. Last cluster logs: 60
+--- Finished 2nd Level Clustering by top-3 tokens: 5 clusters, Total/Min/Max: 122073/37/46593 Logs. Last cluster logs: 37
+--- Finished 2nd Level Clustering by top-3 tokens: 2 clusters, Total/Min/Max: 141045/81/140964 Logs. Last cluster logs: 81
+--- Finished 2nd Level Clustering by top-3 tokens: 4 clusters, Total/Min/Max: 141833/4/140701 Logs. Last cluster logs: 4
+--- Finished 2nd Level Clustering by top-3 tokens: 3 clusters, Total/Min/Max: 20455/15/19848 Logs. Last cluster logs: 15
+--- Finished 2nd Level Clustering by top-3 tokens: 3 clusters, Total/Min/Max: 55967/92/36966 Logs. Last cluster logs: 92
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 932/932/932 Logs. Last cluster logs: 932
+--- Finished 2nd Level Clustering by top-3 tokens: 2 clusters, Total/Min/Max: 36970/3/36967 Logs. Last cluster logs: 3
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 497/497/497 Logs. Last cluster logs: 497
+Clustering (min_cluster_size=100) by length and 1st 3 tokens: 32 clusters
+Clustering results: [1, 14580, 14580, 19852, 68958, 10, 182, 108, 6, 838, 60, 46593, 37298, 37963, 182, 37, 140964, 81, 140701, 176, 952, 4, 19848, 592, 15, 18909, 36966, 92, 932, 36967, 3, 497]
+Iteration 0
+Sample 3 from current logs bucket: ID: 16, Len: 9, Bucket Size: 140964, Total Buckets: 32
+Sampling from 53828 logs, Sim Level: 4, MaxSim to anchor: 0.8000. Anchor: `Failed password for root from <*> port 42393 ssh2`, MaxSim Log: `Failed password for root from <*> port 45378 ssh2`.
+	============  Query  ====================
+	Log[1]: `Failed password for root from <*> port 42393 ssh2`
+	Log[2]: `Failed password for uucp from <*> port 59665 ssh2`
+	Log[3]: `Accepted password for suyuxin from <*> port 13537 ssh2`
+total_query_times = 1
+total_tokens_consumed = 619
+	============ Response ====================
+LogTemplate[1]: `Failed password for {user} from <*> port {port} ssh2`
+LogTemplate[2]: `Failed password for {user} from <*> port {port} ssh2`
+LogTemplate[3]: `Accepted password for {user} from <*> port {port} ssh2`
+
+	============ PostProcess ====================
+	Post Template: `Failed password for <*> from <*> port <*> ssh2`
+	Post Template: `Failed password for <*> from <*> port <*> ssh2`
+	Post Template: `Accepted password for <*> from <*> port <*> ssh2`
+	============ Aggregate ====================
+	Aggregated Template:  Failed password for <*> from <*> port <*> ssh2
+[UpdateBucket] Logs: This iter found: 140768, total: 140768/638947, remain: 498179. 
+[UpdateBucket] Buckets: Checked 2 ([16, 17]), Parent Bucket size: 141045 -> 277, remain buckets: 32
+Update Success: Time for one update logs: 2.35880708694458, template `Failed password for <*> from <*> port <*> ssh2`
+========================================================================================
+
+
+Iteration 1
+Sample 3 from current logs bucket: ID: 18, Len: 10, Bucket Size: 140701, Total Buckets: 32
+Sampling from 27 logs, Sim Level: 1, MaxSim to anchor: 0.8182. Anchor: `pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root`, MaxSim Log: `pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=uucp`.
+	============  Query  ====================
+	Log[1]: `pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root`
+	Log[2]: `pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=gnats`
+	Log[3]: `pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=www-data`
+total_query_times = 2
+total_tokens_consumed = 1271
+	============ Response ====================
+LogTemplate[1]: `pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost={remote_host} user={username}`
+
+	============ PostProcess ====================
+	Post Template: `pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+	Post Template: `pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+	Post Template: `pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+	============ Aggregate ====================
+	Aggregated Template:  pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>
+[UpdateBucket] Logs: This iter found: 140701, total: 281469/638947, remain: 357478. 
+[UpdateBucket] Buckets: Checked 4 ([18, 19, 20, 21]), Parent Bucket size: 141833 -> 1132, remain buckets: 31
+Update Success: Time for one update logs: 3.0790531635284424, template `pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+========================================================================================
+
+
+Iteration 2
+Sample 3 from current logs bucket: ID: 4, Len: 5, Bucket Size: 68958, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Connection closed by <*> [preauth]`
+total_query_times = 3
+total_tokens_consumed = 1776
+	============ Response ====================
+LogTemplate[1]: `Connection closed by {reason}`
+
+	============ PostProcess ====================
+	Post Template: `Connection closed by <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Connection closed by <*>
+[UpdateBucket] Logs: This iter found: 68958, total: 350427/638947, remain: 288520. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 117980 -> 49022, remain buckets: 30
+Update Success: Time for one update logs: 1.0415191650390625, template `Connection closed by <*>`
+========================================================================================
+
+
+Iteration 3
+Sample 3 from current logs bucket: ID: 11, Len: 8, Bucket Size: 46593, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Received disconnect from <*>: 11: Bye Bye [preauth]`
+total_query_times = 4
+total_tokens_consumed = 2299
+	============ Response ====================
+LogTemplate[1]: `Received disconnect from <*>: {ip_or_port} [preauth]`
+
+	============ PostProcess ====================
+	Post Template: `Received disconnect from <*>: <*> [preauth]`
+	============ Aggregate ====================
+	Aggregated Template:  Received disconnect from <*>: <*> [preauth]
+[UpdateBucket] Logs: This iter found: 46593, total: 397020/638947, remain: 241927. 
+[UpdateBucket] Buckets: Checked 5 ([11, 12, 13, 14, 15]), Parent Bucket size: 122073 -> 75480, remain buckets: 29
+Update Success: Time for one update logs: 0.8908562660217285, template `Received disconnect from <*>: <*> [preauth]`
+========================================================================================
+
+
+Iteration 4
+Sample 3 from current logs bucket: ID: 13, Len: 8, Bucket Size: 37963, Total Buckets: 32
+Sampling from 2 logs, Sim Level: 1, MaxSim to anchor: 0.7778. Anchor: `PAM service(sshd) ignoring max retries; 6 > 3`, MaxSim Log: `PAM service(sshd) ignoring max retries; 5 > 3`.
+	============  Query  ====================
+	Log[1]: `PAM service(sshd) ignoring max retries; 6 > 3`
+	Log[2]: `PAM service(sshd) ignoring max retries; 5 > 3`
+	Log[3]: `PAM service(sshd) ignoring max retries; 4 > 3`
+total_query_times = 5
+total_tokens_consumed = 2868
+	============ Response ====================
+LogTemplate[1]: `PAM service(sshd) ignoring max retries; {retry_count} > 3`
+
+	============ PostProcess ====================
+	Post Template: `PAM service(sshd) ignoring max retries; <*> > <*>`
+	Post Template: `PAM service(sshd) ignoring max retries; <*> > <*>`
+	Post Template: `PAM service(sshd) ignoring max retries; <*> > <*>`
+	============ Aggregate ====================
+	Aggregated Template:  PAM service(sshd) ignoring max retries; <*> > <*>
+[UpdateBucket] Logs: This iter found: 37963, total: 434983/638947, remain: 203964. 
+[UpdateBucket] Buckets: Checked 5 ([11, 12, 13, 14, 15]), Parent Bucket size: 75480 -> 37517, remain buckets: 28
+Update Success: Time for one update logs: 0.7014279365539551, template `PAM service(sshd) ignoring max retries; <*> > <*>`
+========================================================================================
+
+
+Iteration 5
+Sample 3 from current logs bucket: ID: 12, Len: 8, Bucket Size: 37298, Total Buckets: 32
+Sampling from 10 logs, Sim Level: 1, MaxSim to anchor: 0.7778. Anchor: `Disconnecting: Too many authentication failures for root [preauth]`, MaxSim Log: `Disconnecting: Too many authentication failures for admin [preauth]`.
+	============  Query  ====================
+	Log[1]: `Disconnecting: Too many authentication failures for root [preauth]`
+	Log[2]: `Disconnecting: Too many authentication failures for usuario [preauth]`
+	Log[3]: `Disconnecting: Too many authentication failures for service [preauth]`
+total_query_times = 6
+total_tokens_consumed = 3424
+	============ Response ====================
+LogTemplate[1]: `Disconnecting: Too many authentication failures for {username} [preauth]`
+
+	============ PostProcess ====================
+	Post Template: `Disconnecting: Too many authentication failures for <*> [preauth]`
+	Post Template: `Disconnecting: Too many authentication failures for <*> [preauth]`
+	Post Template: `Disconnecting: Too many authentication failures for <*> [preauth]`
+	============ Aggregate ====================
+	Aggregated Template:  Disconnecting: Too many authentication failures for <*> [preauth]
+[UpdateBucket] Logs: This iter found: 37298, total: 472281/638947, remain: 166666. 
+[UpdateBucket] Buckets: Checked 5 ([11, 12, 13, 14, 15]), Parent Bucket size: 37517 -> 219, remain buckets: 27
+Update Success: Time for one update logs: 0.5987920761108398, template `Disconnecting: Too many authentication failures for <*> [preauth]`
+========================================================================================
+
+
+Iteration 6
+Sample 3 from current logs bucket: ID: 29, Len: 14, Bucket Size: 36967, Total Buckets: 32
+Sampling from 27609 logs, Sim Level: 3, MaxSim to anchor: 0.8667. Anchor: `message repeated 5 times: [ Failed password for root from <*> port 42393 ssh2]`, MaxSim Log: `message repeated 5 times: [ Failed password for root from <*> port 50719 ssh2]`.
+	============  Query  ====================
+	Log[1]: `message repeated 5 times: [ Failed password for root from <*> port 42393 ssh2]`
+	Log[2]: `message repeated 4 times: [ Failed password for root from <*> port 53551 ssh2]`
+	Log[3]: `message repeated 2 times: [ Failed password for curi from <*> port 35777 ssh2]`
+total_query_times = 7
+total_tokens_consumed = 4022
+	============ Response ====================
+LogTemplate[1]: `message repeated {count} times: [ Failed password for {user} from <*> port {port} ssh2]`
+
+	============ PostProcess ====================
+	Post Template: `message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]`
+	Post Template: `message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]`
+	Post Template: `message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]`
+	============ Aggregate ====================
+	Aggregated Template:  message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]
+[UpdateBucket] Logs: This iter found: 36967, total: 509248/638947, remain: 129699. 
+[UpdateBucket] Buckets: Checked 2 ([29, 30]), Parent Bucket size: 36970 -> 3, remain buckets: 26
+Update Success: Time for one update logs: 0.7684981822967529, template `message repeated <*> times: [ Failed password for <*> from <*> port <*> ssh2]`
+========================================================================================
+
+
+Iteration 7
+Sample 3 from current logs bucket: ID: 26, Len: 12, Bucket Size: 36966, Total Buckets: 32
+Sampling from 4 logs, Sim Level: 2, MaxSim to anchor: 0.8462. Anchor: `PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root`, MaxSim Log: `PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root`.
+	============  Query  ====================
+	Log[1]: `PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root`
+	Log[2]: `PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=root`
+	Log[3]: `PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=<*> user=curi`
+total_query_times = 8
+total_tokens_consumed = 4651
+	============ Response ====================
+LogTemplate[1]: `PAM {number} more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost={rhost} user={user}`
+
+	============ PostProcess ====================
+	Post Template: `PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+	Post Template: `PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+	Post Template: `PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+	============ Aggregate ====================
+	Aggregated Template:  PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>
+[UpdateBucket] Logs: This iter found: 36966, total: 546214/638947, remain: 92733. 
+[UpdateBucket] Buckets: Checked 3 ([25, 26, 27]), Parent Bucket size: 55967 -> 19001, remain buckets: 25
+Update Success: Time for one update logs: 0.8750169277191162, template `PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>`
+========================================================================================
+
+
+Iteration 8
+Sample 3 from current logs bucket: ID: 3, Len: 5, Bucket Size: 19852, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `pam_unix(sshd:auth): check pass; user unknown`
+total_query_times = 9
+total_tokens_consumed = 5172
+	============ Response ====================
+LogTemplate[1]: `pam_unix(sshd:auth): check pass; user {user}`
+
+	============ PostProcess ====================
+	Post Template: `pam_unix(sshd:auth): check pass; user <*>`
+	============ Aggregate ====================
+	Aggregated Template:  pam_unix(sshd:auth): check pass; user <*>
+[UpdateBucket] Logs: This iter found: 19852, total: 566066/638947, remain: 72881. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 49022 -> 29170, remain buckets: 24
+Update Success: Time for one update logs: 0.3943970203399658, template `pam_unix(sshd:auth): check pass; user <*>`
+========================================================================================
+
+
+Iteration 9
+Sample 3 from current logs bucket: ID: 22, Len: 11, Bucket Size: 19848, Total Buckets: 32
+Sampling from 14177 logs, Sim Level: 3, MaxSim to anchor: 0.8333. Anchor: `Failed password for invalid user webmaster from <*> port 38926 ssh2`, MaxSim Log: `Failed password for invalid user webmaster from <*> port 39257 ssh2`.
+	============  Query  ====================
+	Log[1]: `Failed password for invalid user webmaster from <*> port 38926 ssh2`
+	Log[2]: `Failed password for invalid user ftpuser from <*> port 56428 ssh2`
+	Log[3]: `Failed password for invalid user admin from <*> port 50536 ssh2`
+total_query_times = 10
+total_tokens_consumed = 5750
+	============ Response ====================
+LogTemplate[1]: `Failed password for invalid user {username} from <*> port {port} ssh2`
+
+	============ PostProcess ====================
+	Post Template: `Failed password for invalid user <*> from <*> port <*> ssh2`
+	Post Template: `Failed password for invalid user <*> from <*> port <*> ssh2`
+	Post Template: `Failed password for invalid user <*> from <*> port <*> ssh2`
+	============ Aggregate ====================
+	Aggregated Template:  Failed password for invalid user <*> from <*> port <*> ssh2
+[UpdateBucket] Logs: This iter found: 19848, total: 585914/638947, remain: 53033. 
+[UpdateBucket] Buckets: Checked 3 ([22, 23, 24]), Parent Bucket size: 20455 -> 607, remain buckets: 23
+Update Success: Time for one update logs: 0.3683140277862549, template `Failed password for invalid user <*> from <*> port <*> ssh2`
+========================================================================================
+
+
+Iteration 10
+Sample 3 from current logs bucket: ID: 25, Len: 12, Bucket Size: 18909, Total Buckets: 32
+Sampling from 3 logs, Sim Level: 1, MaxSim to anchor: 0.8462. Anchor: `reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`, MaxSim Log: `reverse mapping checking getaddrinfo for . [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`.
+	============  Query  ====================
+	Log[1]: `reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+	Log[2]: `reverse mapping checking getaddrinfo for . [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+	Log[3]: `reverse mapping checking getaddrinfo for no-data [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+total_query_times = 11
+total_tokens_consumed = 6349
+	============ Response ====================
+LogTemplate[1]: `reverse mapping checking getaddrinfo for {hostname} [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+
+	============ PostProcess ====================
+	Post Template: `reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+	Post Template: `reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+	Post Template: `reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+	============ Aggregate ====================
+	Aggregated Template:  reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!
+[UpdateBucket] Logs: This iter found: 18909, total: 604823/638947, remain: 34124. 
+[UpdateBucket] Buckets: Checked 3 ([25, 26, 27]), Parent Bucket size: 19001 -> 92, remain buckets: 22
+Update Success: Time for one update logs: 0.3623628616333008, template `reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!`
+========================================================================================
+
+
+Iteration 11
+Sample 3 from current logs bucket: ID: 1, Len: 5, Bucket Size: 14580, Total Buckets: 32
+	============  Query  ====================
+	Log[1]: `Invalid user webmaster from <*>`
+total_query_times = 12
+total_tokens_consumed = 6855
+	============ Response ====================
+LogTemplate[1]: `Invalid user {user} from <*>`
+
+	============ PostProcess ====================
+	Post Template: `Invalid user <*> from <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Invalid user <*> from <*>
+[UpdateBucket] Logs: This iter found: 14581, total: 619404/638947, remain: 19543. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 29170 -> 14589, remain buckets: 21
+Update Success: Time for one update logs: 0.26909685134887695, template `Invalid user <*> from <*>`
+========================================================================================
+
+
+Iteration 12
+Sample 1 from current logs bucket: ID: 2, Len: 5, Bucket Size: 14580, Total Buckets: 32
+Sampling from 1717 logs, Sim Level: 2, MaxSim to anchor: 0.8000. Anchor: `input_userauth_request: invalid user webmaster [preauth]`, MaxSim Log: `input_userauth_request: invalid user user [preauth]`.
+	============  Query  ====================
+	Log[1]: `input_userauth_request: invalid user webmaster [preauth]`
+	Log[2]: `input_userauth_request: invalid user fengw [preauth]`
+	Log[3]: `input_userauth_request: invalid user zinm10 [preauth]`
+total_query_times = 13
+total_tokens_consumed = 7419
+	============ Response ====================
+LogTemplate[1]: `input_userauth_request: invalid user {username} [preauth]`
+
+	============ PostProcess ====================
+	Post Template: `input_userauth_request: invalid user <*> [preauth]`
+	Post Template: `input_userauth_request: invalid user <*> [preauth]`
+	Post Template: `input_userauth_request: invalid user <*> [preauth]`
+	============ Aggregate ====================
+	Aggregated Template:  input_userauth_request: invalid user <*> [preauth]
+[UpdateBucket] Logs: This iter found: 14581, total: 633985/638947, remain: 4962. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 14589 -> 8, remain buckets: 20
+Update Success: Time for one update logs: 0.23902297019958496, template `input_userauth_request: invalid user <*> [preauth]`
+========================================================================================
+
+
+Iteration 13
+Sample 3 from current logs bucket: ID: 20, Len: 10, Bucket Size: 952, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `fatal: Read from socket failed: Connection reset by peer [preauth]`
+total_query_times = 14
+total_tokens_consumed = 7940
+	============ Response ====================
+LogTemplate[1]: `fatal: Read from socket failed: Connection reset by peer {error_message}`
+
+	============ PostProcess ====================
+	Post Template: `fatal: Read from socket failed: Connection reset by peer <*>`
+	============ Aggregate ====================
+	Aggregated Template:  fatal: Read from socket failed: Connection reset by peer <*>
+[UpdateBucket] Logs: This iter found: 952, total: 634937/638947, remain: 4010. 
+[UpdateBucket] Buckets: Checked 4 ([18, 19, 20, 21]), Parent Bucket size: 1132 -> 180, remain buckets: 19
+Update Success: Time for one update logs: 0.03735923767089844, template `fatal: Read from socket failed: Connection reset by peer <*>`
+========================================================================================
+
+
+Iteration 14
+Sample 3 from current logs bucket: ID: 28, Len: 13, Bucket Size: 932, Total Buckets: 32
+Sampling from 1 logs, Sim Level: 1, MaxSim to anchor: 0.4706. Anchor: `error: Received disconnect from <*>: 14: No more user authentication methods available. [preauth]`, MaxSim Log: `error: Received disconnect from <*>: 3: <*>: User authentication canceled by user [preauth]`.
+	============  Query  ====================
+	Log[1]: `error: Received disconnect from <*>: 14: No more user authentication methods available. [preauth]`
+total_query_times = 15
+total_tokens_consumed = 8473
+	============ Response ====================
+LogTemplate[1]: `error: Received disconnect from {source}: {error_code}: {message} [preauth]`
+
+	============ PostProcess ====================
+	Post Template: `error: Received disconnect from <*>: <*>: <*> [preauth]`
+	============ Aggregate ====================
+	Aggregated Template:  error: Received disconnect from <*>: <*>: <*> [preauth]
+[UpdateBucket] Logs: This iter found: 932, total: 635869/638947, remain: 3078. 
+[UpdateBucket] Buckets: Checked 1 ([28]), Parent Bucket size: 932 -> 0, remain buckets: 18
+Update Success: Time for one update logs: 0.039778947830200195, template `error: Received disconnect from <*>: <*>: <*> [preauth]`
+========================================================================================
+
+
+Iteration 15
+Sample 3 from current logs bucket: ID: 9, Len: 7, Bucket Size: 838, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Did not receive identification string from <*>`
+total_query_times = 16
+total_tokens_consumed = 8983
+	============ Response ====================
+LogTemplate[1]: `Did not receive identification string from {identification_string}`
+
+	============ PostProcess ====================
+	Post Template: `Did not receive identification string from <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Did not receive identification string from <*>
+[UpdateBucket] Logs: This iter found: 838, total: 636707/638947, remain: 2240. 
+[UpdateBucket] Buckets: Checked 2 ([9, 10]), Parent Bucket size: 898 -> 60, remain buckets: 17
+Update Success: Time for one update logs: 0.03417396545410156, template `Did not receive identification string from <*>`
+========================================================================================
+
+
+Iteration 16
+Sample 3 from current logs bucket: ID: 23, Len: 11, Bucket Size: 592, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Received disconnect from <*>: 11: Closed due to user request. [preauth]`
+total_query_times = 17
+total_tokens_consumed = 9508
+	============ Response ====================
+LogTemplate[1]: `Received disconnect from {user_id}: {reason}. [{status}]`
+
+	============ PostProcess ====================
+	Post Template: `Received disconnect from <*>: <*> [<*>]`
+	============ Aggregate ====================
+	Aggregated Template:  Received disconnect from <*>: <*> [<*>]
+[UpdateBucket] Logs: This iter found: 592, total: 637299/638947, remain: 1648. 
+[UpdateBucket] Buckets: Checked 3 ([22, 23, 24]), Parent Bucket size: 607 -> 15, remain buckets: 16
+Update Success: Time for one update logs: 0.029694795608520508, template `Received disconnect from <*>: <*> [<*>]`
+========================================================================================
+
+
+Iteration 17
+Sample 3 from current logs bucket: ID: 31, Len: 18, Bucket Size: 497, Total Buckets: 32
+Sampling from 2 logs, Sim Level: 1, MaxSim to anchor: 0.8889. Anchor: `Address <*> maps to <*>, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`, MaxSim Log: `Address <*> maps to scanning.com, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`.
+	============  Query  ====================
+	Log[1]: `Address <*> maps to <*>, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+	Log[2]: `Address <*> maps to scanning.com, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+	Log[3]: `Address <*> maps to localhost, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+total_query_times = 18
+total_tokens_consumed = 10119
+	============ Response ====================
+LogTemplate[1]: `Address {address} maps to {target}, but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+
+	============ PostProcess ====================
+	Post Template: `Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+	Post Template: `Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+	Post Template: `Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+	============ Aggregate ====================
+	Aggregated Template:  Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!
+[UpdateBucket] Logs: This iter found: 497, total: 637796/638947, remain: 1151. 
+[UpdateBucket] Buckets: Checked 1 ([31]), Parent Bucket size: 497 -> 0, remain buckets: 15
+Update Success: Time for one update logs: 0.024142742156982422, template `Address <*> maps to <*> but this does not map back to the address - POSSIBLE BREAK-IN ATTEMPT!`
+========================================================================================
+
+
+Iteration 18
+Sample 3 from current logs bucket: ID: 16, Len: 9, Bucket Size: 196, Total Buckets: 32
+Sampling from 194 logs, Sim Level: 3, MaxSim to anchor: 0.8000. Anchor: `Accepted password for fztu from <*> port 49116 ssh2`, MaxSim Log: `Accepted password for fztu from <*> port 31938 ssh2`.
+	============  Query  ====================
+	Log[1]: `Accepted password for fztu from <*> port 49116 ssh2`
+	Log[2]: `Accepted password for zachary from <*> port 55046 ssh2`
+	Log[3]: `Accepted password for hxu from <*> port 46273 ssh2`
+total_query_times = 19
+total_tokens_consumed = 10691
+	============ Response ====================
+LogTemplate[1]: `Accepted password for {user} from <*> port {port} ssh2`
+
+	============ PostProcess ====================
+	Post Template: `Accepted password for <*> from <*> port <*> ssh2`
+	Post Template: `Accepted password for <*> from <*> port <*> ssh2`
+	Post Template: `Accepted password for <*> from <*> port <*> ssh2`
+	============ Aggregate ====================
+	Aggregated Template:  Accepted password for <*> from <*> port <*> ssh2
+[UpdateBucket] Logs: This iter found: 182, total: 637978/638947, remain: 969. 
+[UpdateBucket] Buckets: Checked 2 ([16, 17]), Parent Bucket size: 277 -> 95, remain buckets: 15
+[TemplateDB] Try Merge: `Accepted password for <*> from <*> port <*> ssh2` | `Failed password for <*> from <*> port <*> ssh2`
+[TemplateDB] Reject Merge, Remain Template: `Accepted password for <*> from <*> port <*> ssh2`
+Update Success: Time for one update logs: 0.01083683967590332, template `Accepted password for <*> from <*> port <*> ssh2`
+========================================================================================
+
+
+Iteration 19
+Sample 3 from current logs bucket: ID: 6, Len: 6, Bucket Size: 182, Total Buckets: 32
+Sampling from 8 logs, Sim Level: 1, MaxSim to anchor: 0.7143. Anchor: `pam_unix(sshd:session): session closed for user fztu`, MaxSim Log: `pam_unix(sshd:session): session closed for user jmzhu`.
+	============  Query  ====================
+	Log[1]: `pam_unix(sshd:session): session closed for user fztu`
+	Log[2]: `pam_unix(sshd:session): session closed for user yuewang`
+	Log[3]: `pam_unix(sshd:session): session closed for user tzhao`
+total_query_times = 20
+total_tokens_consumed = 11258
+	============ Response ====================
+LogTemplate[1]: `pam_unix(sshd:session): session closed for user {user}`
+
+	============ PostProcess ====================
+	Post Template: `pam_unix(sshd:session): session closed for user <*>`
+	Post Template: `pam_unix(sshd:session): session closed for user <*>`
+	Post Template: `pam_unix(sshd:session): session closed for user <*>`
+	============ Aggregate ====================
+	Aggregated Template:  pam_unix(sshd:session): session closed for user <*>
+[UpdateBucket] Logs: This iter found: 182, total: 638160/638947, remain: 787. 
+[UpdateBucket] Buckets: Checked 3 ([6, 7, 8]), Parent Bucket size: 296 -> 114, remain buckets: 14
+Update Success: Time for one update logs: 0.01763296127319336, template `pam_unix(sshd:session): session closed for user <*>`
+========================================================================================
+
+
+Iteration 20
+Sample 3 from current logs bucket: ID: 14, Len: 8, Bucket Size: 182, Total Buckets: 32
+Sampling from 8 logs, Sim Level: 1, MaxSim to anchor: 0.7778. Anchor: `pam_unix(sshd:session): session opened for user fztu by (uid=0)`, MaxSim Log: `pam_unix(sshd:session): session opened for user jmzhu by (uid=0)`.
+	============  Query  ====================
+	Log[1]: `pam_unix(sshd:session): session opened for user fztu by (uid=0)`
+	Log[2]: `pam_unix(sshd:session): session opened for user hxu by (uid=0)`
+	Log[3]: `pam_unix(sshd:session): session opened for user curi by (uid=0)`
+total_query_times = 21
+total_tokens_consumed = 11844
+	============ Response ====================
+LogTemplate[1]: `pam_unix(sshd:session): session opened for user {user} by (uid=0)`
+
+	============ PostProcess ====================
+	Post Template: `pam_unix(sshd:session): session opened for user <*> by (uid=<*>)`
+	Post Template: `pam_unix(sshd:session): session opened for user <*> by (uid=<*>)`
+	Post Template: `pam_unix(sshd:session): session opened for user <*> by (uid=<*>)`
+	============ Aggregate ====================
+	Aggregated Template:  pam_unix(sshd:session): session opened for user <*> by (uid=<*>)
+[UpdateBucket] Logs: This iter found: 182, total: 638342/638947, remain: 605. 
+[UpdateBucket] Buckets: Checked 5 ([11, 12, 13, 14, 15]), Parent Bucket size: 219 -> 37, remain buckets: 13
+Update Success: Time for one update logs: 0.01663994789123535, template `pam_unix(sshd:session): session opened for user <*> by (uid=<*>)`
+========================================================================================
+
+
+Iteration 21
+Sample 3 from current logs bucket: ID: 19, Len: 10, Bucket Size: 176, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `error: Received disconnect from <*>: 3: <*>: Auth fail [preauth]`
+total_query_times = 22
+total_tokens_consumed = 12373
+	============ Response ====================
+LogTemplate[1]: `error: Received disconnect from {source}: {code}: {reason}: {auth_type}`
+
+	============ PostProcess ====================
+	Post Template: `error: Received disconnect from <*>: <*>: <*>: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  error: Received disconnect from <*>: <*>: <*>: <*>
+[UpdateBucket] Logs: This iter found: 176, total: 638518/638947, remain: 429. 
+[UpdateBucket] Buckets: Checked 4 ([18, 19, 20, 21]), Parent Bucket size: 180 -> 4, remain buckets: 12
+Update Success: Time for one update logs: 0.012547969818115234, template `error: Received disconnect from <*>: <*>: <*>: <*>`
+========================================================================================
+
+
+Iteration 22
+Sample 3 from current logs bucket: ID: 7, Len: 6, Bucket Size: 108, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Received disconnect from <*>: 11: [preauth]`
+total_query_times = 23
+total_tokens_consumed = 12891
+	============ Response ====================
+LogTemplate[1]: `Received disconnect from {source}: {error_code}: {status}`
+
+	============ PostProcess ====================
+	Post Template: `Received disconnect from <*>: <*>: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Received disconnect from <*>: <*>: <*>
+[UpdateBucket] Logs: This iter found: 108, total: 638626/638947, remain: 321. 
+[UpdateBucket] Buckets: Checked 3 ([6, 7, 8]), Parent Bucket size: 114 -> 6, remain buckets: 11
+Update Success: Time for one update logs: 0.011248111724853516, template `Received disconnect from <*>: <*>: <*>`
+========================================================================================
+
+
+Iteration 23
+Sample 3 from current logs bucket: ID: 27, Len: 12, Bucket Size: 92, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Received disconnect from <*>: 11: Normal Shutdown, Thank you for playing [preauth]`
+total_query_times = 24
+total_tokens_consumed = 13418
+	============ Response ====================
+LogTemplate[1]: `Received disconnect from {source}: {reason}, {message} [preauth]`
+
+	============ PostProcess ====================
+	Post Template: `Received disconnect from <*>: <*> [preauth]`
+	============ Aggregate ====================
+	Aggregated Template:  Received disconnect from <*>: <*> [preauth]
+[UpdateBucket] Logs: This iter found: 92, total: 638718/638947, remain: 229. 
+[UpdateBucket] Buckets: Checked 3 ([25, 26, 27]), Parent Bucket size: 92 -> 0, remain buckets: 10
+Update Success: Time for one update logs: 0.009737968444824219, template `Received disconnect from <*>: <*> [preauth]`
+========================================================================================
+
+
+Iteration 24
+Sample 3 from current logs bucket: ID: 17, Len: 9, Bucket Size: 81, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Received disconnect from <*>: 11: Client disconnecting normally [preauth]`
+total_query_times = 25
+total_tokens_consumed = 13945
+	============ Response ====================
+LogTemplate[1]: `Received disconnect from {client_ip}: {client_status} [{preauth_status}]`
+
+	============ PostProcess ====================
+	Post Template: `Received disconnect from <*>: <*> [<*>]`
+	============ Aggregate ====================
+	Aggregated Template:  Received disconnect from <*>: <*> [<*>]
+[UpdateBucket] Logs: This iter found: 81, total: 638799/638947, remain: 148. 
+[UpdateBucket] Buckets: Checked 2 ([16, 17]), Parent Bucket size: 95 -> 14, remain buckets: 9
+Update Success: Time for one update logs: 0.007431983947753906, template `Received disconnect from <*>: <*> [<*>]`
+========================================================================================
+
+
+Iteration 25
+Sample 3 from current logs bucket: ID: 10, Len: 7, Bucket Size: 60, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Received disconnect from <*>: 11: disconnect [preauth]`
+total_query_times = 26
+total_tokens_consumed = 14465
+	============ Response ====================
+LogTemplate[1]: `Received disconnect from {source}: {error_code} [{status}]`
+
+	============ PostProcess ====================
+	Post Template: `Received disconnect from <*>: <*> [<*>]`
+	============ Aggregate ====================
+	Aggregated Template:  Received disconnect from <*>: <*> [<*>]
+[UpdateBucket] Logs: This iter found: 60, total: 638859/638947, remain: 88. 
+[UpdateBucket] Buckets: Checked 2 ([9, 10]), Parent Bucket size: 60 -> 0, remain buckets: 8
+Update Success: Time for one update logs: 0.006565093994140625, template `Received disconnect from <*>: <*> [<*>]`
+========================================================================================
+
+
+Iteration 26
+Sample 3 from current logs bucket: ID: 15, Len: 8, Bucket Size: 37, Total Buckets: 32
+Sampling from 1 logs, Sim Level: 1, MaxSim to anchor: 0.0667. Anchor: `Received disconnect from <*>: 11: disconnected by user`, MaxSim Log: `fatal: Write failed: Connection reset by peer [preauth]`.
+	============  Query  ====================
+	Log[1]: `Received disconnect from <*>: 11: disconnected by user`
+total_query_times = 27
+total_tokens_consumed = 14978
+	============ Response ====================
+LogTemplate[1]: `Received disconnect from {user}: {reason}`
+
+	============ PostProcess ====================
+	Post Template: `Received disconnect from <*>: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Received disconnect from <*>: <*>
+[UpdateBucket] Logs: This iter found: 34, total: 638893/638947, remain: 54. 
+[UpdateBucket] Buckets: Checked 5 ([11, 12, 13, 14, 15]), Parent Bucket size: 37 -> 3, remain buckets: 8
+Update Success: Time for one update logs: 0.008343219757080078, template `Received disconnect from <*>: <*>`
+========================================================================================
+
+
+Iteration 27
+Sample 3 from current logs bucket: ID: 24, Len: 11, Bucket Size: 15, Total Buckets: 32
+Sampling from 9 logs, Sim Level: 4, MaxSim to anchor: 0.8333. Anchor: `Bad protocol version identification 'GET / <*>' from <*> port 30762`, MaxSim Log: `Bad protocol version identification 'GET / <*>' from <*> port 47195`.
+	============  Query  ====================
+	Log[1]: `Bad protocol version identification 'GET / <*>' from <*> port 30762`
+	Log[2]: `Bad protocol version identification 'GET /manager/html <*>' from <*> port 59370`
+	Log[3]: `Bad protocol version identification 'CONNECT <*>:443 <*>' from <*> port 45014`
+total_query_times = 28
+total_tokens_consumed = 15569
+	============ Response ====================
+LogTemplate[1]: `Bad protocol version identification 'GET / {path}' from {ip} port {port}`
+
+	============ PostProcess ====================
+	Post Template: `Bad protocol version identification 'GET / <*>' from <*> port <*>`
+	Post Template: `Bad protocol version identification 'GET / <*>' from <*> port <*>`
+	Post Template: `Bad protocol version identification 'GET / <*>' from <*> port <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Bad protocol version identification 'GET / <*>' from <*> port <*>
+[UpdateBucket] Logs: This iter found: 4, total: 638897/638947, remain: 50. 
+[UpdateBucket] Buckets: Checked 3 ([22, 23, 24]), Parent Bucket size: 15 -> 11, remain buckets: 8
+Update Success: Time for one update logs: 0.005578041076660156, template `Bad protocol version identification 'GET / <*>' from <*> port <*>`
+========================================================================================
+
+
+Iteration 28
+Sample 3 from current logs bucket: ID: 16, Len: 9, Bucket Size: 14, Total Buckets: 32
+Sampling from 13 logs, Sim Level: 2, MaxSim to anchor: 0.8000. Anchor: `Bad protocol version identification '<*>' from <*> port 8864`, MaxSim Log: `Bad protocol version identification '<*>' from <*> port 58418`.
+	============  Query  ====================
+	Log[1]: `Bad protocol version identification '<*>' from <*> port 8864`
+	Log[2]: `Bad protocol version identification 'SSH-2.0' from <*> port 56716`
+	Log[3]: `Bad protocol version identification '\377\375\<*>' from <*> port 37540`
+total_query_times = 29
+total_tokens_consumed = 16150
+	============ Response ====================
+LogTemplate[1]: `Bad protocol version identification '<*>' from <*> port {port}`
+
+	============ PostProcess ====================
+	Post Template: `Bad protocol version identification <*> from <*> port <*>`
+	Post Template: `Bad protocol version identification <*> from <*> port <*>`
+	Post Template: `Bad protocol version identification <*> from <*> port <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Bad protocol version identification <*> from <*> port <*>
+[UpdateBucket] Logs: This iter found: 14, total: 638911/638947, remain: 36. 
+[UpdateBucket] Buckets: Checked 2 ([16, 17]), Parent Bucket size: 14 -> 0, remain buckets: 7
+Update Success: Time for one update logs: 0.008688688278198242, template `Bad protocol version identification <*> from <*> port <*>`
+========================================================================================
+
+
+Iteration 29
+Sample 3 from current logs bucket: ID: 24, Len: 11, Bucket Size: 11, Total Buckets: 32
+Sampling from 5 logs, Sim Level: 3, MaxSim to anchor: 0.8333. Anchor: `Bad protocol version identification 'GET /manager/html <*>' from <*> port 3282`, MaxSim Log: `Bad protocol version identification 'GET /manager/html <*>' from <*> port 59370`.
+	============  Query  ====================
+	Log[1]: `Bad protocol version identification 'GET /manager/html <*>' from <*> port 3282`
+	Log[2]: `Bad protocol version identification 'GET /manager/html <*>' from <*> port 59370`
+	Log[3]: `Bad protocol version identification 'CONNECT <*>:443 <*>' from <*> port 45014`
+total_query_times = 30
+total_tokens_consumed = 16746
+	============ Response ====================
+LogTemplate[1]: `Bad protocol version identification 'GET /manager/html {path}' from {ip} port {port}`
+
+	============ PostProcess ====================
+	Post Template: `Bad protocol version identification 'GET /manager/html <*>' from <*> port <*>`
+	Post Template: `Bad protocol version identification 'GET /manager/html <*>' from <*> port <*>`
+	Post Template: `Bad protocol version identification 'GET /manager/html <*>' from <*> port <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Bad protocol version identification 'GET /manager/html <*>' from <*> port <*>
+[UpdateBucket] Logs: This iter found: 3, total: 638914/638947, remain: 33. 
+[UpdateBucket] Buckets: Checked 3 ([22, 23, 24]), Parent Bucket size: 11 -> 8, remain buckets: 7
+[TemplateDB] Try Merge: `Bad protocol version identification 'GET /manager/html <*>' from <*> port <*>` | `Bad protocol version identification 'GET / <*>' from <*> port <*>`
+	Post Template: `Bad protocol version identification 'GET <*> <*>' from <*> port <*>`
+[TemplateDB] Merged: -> `Bad protocol version identification 'GET <*> <*>' from <*> port <*>`
+[TemplateBaseUpdate] Update previous logs with merged template, succeed/all: 7/7, in child Bucket [22, 23, 24]
+[UpdateBucket] Logs: This iter found: 0, total: 638914/638947, remain: 33. 
+[UpdateBucket] Buckets: Checked 3 ([22, 23, 24]), Parent Bucket size: 8 -> 8, remain buckets: 7
+[TemplateDB] Update Indexes: 7 -> 7 for `Bad protocol version identification 'GET <*> <*>' from <*> port <*>`
+[TemplateBaseUpdate] Match unparsed logs 0 with new template `Bad protocol version identification 'GET <*> <*>' from <*> port <*>`
+Update Success: Time for one update logs: 0.015633106231689453, template `Bad protocol version identification 'GET /manager/html <*>' from <*> port <*>`
+========================================================================================
+
+
+Iteration 30
+Sample 3 from current logs bucket: ID: 5, Len: 5, Bucket Size: 8, Total Buckets: 32
+Sampling from 2 logs, Sim Level: 1, MaxSim to anchor: 0.1111. Anchor: `Bad packet length 1819045217. [preauth]`, MaxSim Log: `fatal: no hostkey alg [preauth]`.
+	============  Query  ====================
+	Log[1]: `Bad packet length 1819045217. [preauth]`
+total_query_times = 31
+total_tokens_consumed = 17266
+	============ Response ====================
+LogTemplate[1]: `Bad packet length {packet_length}. {status}`
+
+	============ PostProcess ====================
+	Post Template: `Bad packet length <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Bad packet length <*>
+[UpdateBucket] Logs: This iter found: 1, total: 638915/638947, remain: 32. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 8 -> 7, remain buckets: 7
+Update Success: Time for one update logs: 0.007345914840698242, template `Bad packet length <*>`
+========================================================================================
+
+
+Iteration 31
+Sample 3 from current logs bucket: ID: 24, Len: 11, Bucket Size: 8, Total Buckets: 32
+Sampling from 2 logs, Sim Level: 1, MaxSim to anchor: 0.0476. Anchor: `Bad protocol version identification 'CONNECT <*>:443 <*>' from <*> port 45014`, MaxSim Log: `error: Received disconnect from <*>: 13: Authentication cancelled by user. [preauth]`.
+	============  Query  ====================
+	Log[1]: `Bad protocol version identification 'CONNECT <*>:443 <*>' from <*> port 45014`
+total_query_times = 32
+total_tokens_consumed = 17803
+	============ Response ====================
+LogTemplate[1]: `Bad protocol version identification 'CONNECT {protocol}:<*> <*>' from <*> port <*>`
+
+	============ PostProcess ====================
+	Post Template: `Bad protocol version identification 'CONNECT <*> <*>' from <*> port <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Bad protocol version identification 'CONNECT <*> <*>' from <*> port <*>
+[UpdateBucket] Logs: This iter found: 1, total: 638916/638947, remain: 31. 
+[UpdateBucket] Buckets: Checked 3 ([22, 23, 24]), Parent Bucket size: 8 -> 7, remain buckets: 7
+[TemplateDB] Try Merge: `Bad protocol version identification 'CONNECT <*> <*>' from <*> port <*>` | `Bad protocol version identification 'GET <*> <*>' from <*> port <*>`
+	Post Template: `Bad protocol version identification '<*> <*> <*>' from <*> port <*>`
+[TemplateDB] Merged: -> `Bad protocol version identification '<*> <*> <*>' from <*> port <*>`
+[TemplateBaseUpdate] Update previous logs with merged template, succeed/all: 8/8, in child Bucket [22, 23, 24]
+[UpdateBucket] Logs: This iter found: 0, total: 638916/638947, remain: 31. 
+[UpdateBucket] Buckets: Checked 3 ([22, 23, 24]), Parent Bucket size: 7 -> 7, remain buckets: 7
+[TemplateDB] Update Indexes: 8 -> 8 for `Bad protocol version identification '<*> <*> <*>' from <*> port <*>`
+[TemplateBaseUpdate] Match unparsed logs 0 with new template `Bad protocol version identification '<*> <*> <*>' from <*> port <*>`
+Update Success: Time for one update logs: 0.013068914413452148, template `Bad protocol version identification 'CONNECT <*> <*>' from <*> port <*>`
+========================================================================================
+
+
+Iteration 32
+Sample 3 from current logs bucket: ID: 5, Len: 5, Bucket Size: 7, Total Buckets: 32
+Sampling from 1 logs, Sim Level: 1, MaxSim to anchor: 0.1111. Anchor: `fatal: no hostkey alg [preauth]`, MaxSim Log: `Corrupted MAC on input. [preauth]`.
+	============  Query  ====================
+	Log[1]: `fatal: no hostkey alg [preauth]`
+total_query_times = 33
+total_tokens_consumed = 18313
+	============ Response ====================
+LogTemplate[1]: `fatal: no hostkey alg {preauth}`
+
+	============ PostProcess ====================
+	Post Template: `fatal: no hostkey alg <*>`
+	============ Aggregate ====================
+	Aggregated Template:  fatal: no hostkey alg <*>
+[UpdateBucket] Logs: This iter found: 6, total: 638922/638947, remain: 25. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 7 -> 1, remain buckets: 7
+Update Success: Time for one update logs: 0.005913257598876953, template `fatal: no hostkey alg <*>`
+========================================================================================
+
+
+Iteration 33
+Sample 3 from current logs bucket: ID: 24, Len: 11, Bucket Size: 7, Total Buckets: 32
+Sampling from 1 logs, Sim Level: 1, MaxSim to anchor: 0.2941. Anchor: `error: Received disconnect from <*>: 13: Authentication cancelled by user. [preauth]`, MaxSim Log: `Received disconnect from <*>: 11: Disconnect requested by Windows SSH Client.`.
+	============  Query  ====================
+	Log[1]: `error: Received disconnect from <*>: 13: Authentication cancelled by user. [preauth]`
+total_query_times = 34
+total_tokens_consumed = 18849
+	============ Response ====================
+LogTemplate[1]: `error: Received disconnect from {user_ip}: {error_code}: Authentication cancelled by user. {auth_type}`
+
+	============ PostProcess ====================
+	Post Template: `error: Received disconnect from <*>: <*>: Authentication cancelled by user. <*>`
+	============ Aggregate ====================
+	Aggregated Template:  error: Received disconnect from <*>: <*>: Authentication cancelled by user. <*>
+[UpdateBucket] Logs: This iter found: 4, total: 638926/638947, remain: 21. 
+[UpdateBucket] Buckets: Checked 3 ([22, 23, 24]), Parent Bucket size: 7 -> 3, remain buckets: 7
+Update Success: Time for one update logs: 0.006227016448974609, template `error: Received disconnect from <*>: <*>: Authentication cancelled by user. <*>`
+========================================================================================
+
+
+Iteration 34
+Sample 3 from current logs bucket: ID: 8, Len: 6, Bucket Size: 6, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `error: connect_to <*> port 22: failed.`
+total_query_times = 35
+total_tokens_consumed = 19370
+	============ Response ====================
+LogTemplate[1]: `error: connect_to {ip_address} port 22: failed.`
+
+	============ PostProcess ====================
+	Post Template: `error: connect_to <*> port <*>: failed.`
+	============ Aggregate ====================
+	Aggregated Template:  error: connect_to <*> port <*>: failed.
+[UpdateBucket] Logs: This iter found: 6, total: 638932/638947, remain: 15. 
+[UpdateBucket] Buckets: Checked 3 ([6, 7, 8]), Parent Bucket size: 6 -> 0, remain buckets: 6
+Update Success: Time for one update logs: 0.005756855010986328, template `error: connect_to <*> port <*>: failed.`
+========================================================================================
+
+
+Iteration 35
+Sample 3 from current logs bucket: ID: 21, Len: 10, Bucket Size: 4, Total Buckets: 32
+Sampling from 3 logs, Sim Level: 1, MaxSim to anchor: 0.8182. Anchor: `Failed password for invalid user from <*> port 2223 ssh2`, MaxSim Log: `Failed password for invalid user from <*> port 60796 ssh2`.
+	============  Query  ====================
+	Log[1]: `Failed password for invalid user from <*> port 2223 ssh2`
+	Log[2]: `Failed password for invalid user from <*> port 60796 ssh2`
+	Log[3]: `Failed password for invalid user from <*> port 36266 ssh2`
+total_query_times = 36
+total_tokens_consumed = 19943
+	============ Response ====================
+LogTemplate[1]: `Failed password for invalid user from {ip_address} port {port} ssh2`
+
+	============ PostProcess ====================
+	Post Template: `Failed password for invalid user from <*> port <*> ssh2`
+	Post Template: `Failed password for invalid user from <*> port <*> ssh2`
+	Post Template: `Failed password for invalid user from <*> port <*> ssh2`
+	============ Aggregate ====================
+	Aggregated Template:  Failed password for invalid user from <*> port <*> ssh2
+[UpdateBucket] Logs: This iter found: 4, total: 638936/638947, remain: 11. 
+[UpdateBucket] Buckets: Checked 4 ([18, 19, 20, 21]), Parent Bucket size: 4 -> 0, remain buckets: 5
+Update Success: Time for one update logs: 0.0063898563385009766, template `Failed password for invalid user from <*> port <*> ssh2`
+========================================================================================
+
+
+Iteration 36
+Sample 3 from current logs bucket: ID: 15, Len: 8, Bucket Size: 3, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `fatal: Write failed: Connection reset by peer [preauth]`
+total_query_times = 37
+total_tokens_consumed = 20460
+	============ Response ====================
+LogTemplate[1]: `fatal: Write failed: Connection reset by peer {error_message}`
+
+	============ PostProcess ====================
+	Post Template: `fatal: Write failed: Connection reset by peer <*>`
+	============ Aggregate ====================
+	Aggregated Template:  fatal: Write failed: Connection reset by peer <*>
+[UpdateBucket] Logs: This iter found: 3, total: 638939/638947, remain: 8. 
+[UpdateBucket] Buckets: Checked 5 ([11, 12, 13, 14, 15]), Parent Bucket size: 3 -> 0, remain buckets: 4
+Update Success: Time for one update logs: 0.007714033126831055, template `fatal: Write failed: Connection reset by peer <*>`
+========================================================================================
+
+
+Iteration 37
+Sample 3 from current logs bucket: ID: 24, Len: 11, Bucket Size: 3, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Received disconnect from <*>: 11: Disconnect requested by Windows SSH Client.`
+total_query_times = 38
+total_tokens_consumed = 20985
+	============ Response ====================
+LogTemplate[1]: `Received disconnect from {client_ip_or_hostname}: {disconnect_reason}.`
+
+	============ PostProcess ====================
+	Post Template: `Received disconnect from <*>: <*>.`
+	============ Aggregate ====================
+	Aggregated Template:  Received disconnect from <*>: <*>.
+[UpdateBucket] Logs: This iter found: 3, total: 638942/638947, remain: 5. 
+[UpdateBucket] Buckets: Checked 3 ([22, 23, 24]), Parent Bucket size: 3 -> 0, remain buckets: 3
+Update Success: Time for one update logs: 0.004907131195068359, template `Received disconnect from <*>: <*>.`
+========================================================================================
+
+
+Iteration 38
+Sample 3 from current logs bucket: ID: 30, Len: 14, Bucket Size: 3, Total Buckets: 32
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `error: Received disconnect from <*>: 3: <*>: timeout in waiting for rekeying process. [preauth]`
+total_query_times = 39
+total_tokens_consumed = 21528
+	============ Response ====================
+LogTemplate[1]: `error: Received disconnect from {source}: {code}: {message} in waiting for rekeying process. [preauth]`
+
+	============ PostProcess ====================
+	Post Template: `error: Received disconnect from <*>: <*>: <*> in waiting for rekeying process. [preauth]`
+	============ Aggregate ====================
+	Aggregated Template:  error: Received disconnect from <*>: <*>: <*> in waiting for rekeying process. [preauth]
+[UpdateBucket] Logs: This iter found: 3, total: 638945/638947, remain: 2. 
+[UpdateBucket] Buckets: Checked 2 ([29, 30]), Parent Bucket size: 3 -> 0, remain buckets: 2
+Update Success: Time for one update logs: 0.0040628910064697266, template `error: Received disconnect from <*>: <*>: <*> in waiting for rekeying process. [preauth]`
+========================================================================================
+
+
+Iteration 39
+Sample 3 from current logs bucket: ID: 0, Len: 4, Bucket Size: 1, Total Buckets: 32
+	============  Query  ====================
+	Log[1]: `Disconnecting: Packet corrupt [preauth]`
+total_query_times = 40
+total_tokens_consumed = 22036
+	============ Response ====================
+LogTemplate[1]: `Disconnecting: Packet corrupt {preauth}`
+
+	============ PostProcess ====================
+	Post Template: `Disconnecting: Packet corrupt <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Disconnecting: Packet corrupt <*>
+[UpdateBucket] Logs: This iter found: 1, total: 638946/638947, remain: 1. 
+[UpdateBucket] Buckets: Checked 1 ([0]), Parent Bucket size: 1 -> 0, remain buckets: 1
+Update Success: Time for one update logs: 0.0030150413513183594, template `Disconnecting: Packet corrupt <*>`
+========================================================================================
+
+
+Iteration 40
+Sample 3 from current logs bucket: ID: 5, Len: 5, Bucket Size: 1, Total Buckets: 32
+	============  Query  ====================
+	Log[1]: `Corrupted MAC on input. [preauth]`
+total_query_times = 41
+total_tokens_consumed = 22548
+	============ Response ====================
+LogTemplate[1]: `Corrupted MAC on input. {preauth_status}`
+
+	============ PostProcess ====================
+	Post Template: `Corrupted MAC on input. <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Corrupted MAC on input. <*>
+[UpdateBucket] Logs: This iter found: 1, total: 638947/638947, remain: 0. 
+[UpdateBucket] Buckets: Checked 5 ([1, 2, 3, 4, 5]), Parent Bucket size: 1 -> 0, remain buckets: 0
+Update Success: Time for one update logs: 0.007157087326049805, template `Corrupted MAC on input. <*>`
+========================================================================================
+
+
+Total parsingg time: 96.84572386741638 seconds
+Total query time: 30.03691792488098 seconds, 41 queries
+Avg. query time: 0.7326075755806152 seconds
+Total pure match time: 66.8088059425354 seconds
+
+=== Evaluation on OpenSSH ===
+Evaluate parsing result: ./saved_results/LUNAR-single/OpenSSH/OpenSSH_full.log_structured.csv
+Start compute grouping accuracy
+  0%|          | 0/38 [00:00<?, ?it/s] 21%|██        | 8/38 [00:00<00:00, 77.52it/s] 45%|████▍     | 17/38 [00:00<00:00, 80.57it/s] 68%|██████▊   | 26/38 [00:00<00:00, 81.21it/s] 92%|█████████▏| 35/38 [00:00<00:00, 78.92it/s]100%|██████████| 38/38 [00:00<00:00, 79.47it/s]
+Grouping_Accuracy (GA): 0.7040, FGA: 0.7838,
+Grouping Accuracy calculation done. [Time taken: 0.684]
+Parsing_Accuracy (PA): 0.5052
+Parsing Accuracy calculation done. [Time taken: 0.033]
+  0%|          | 0/36 [00:00<?, ?it/s]100%|██████████| 36/36 [00:00<00:00, 899.49it/s]
+1-num-1, {'Bad packet length <*> [preauth]'} | {'Bad packet length <*>'}
+2-num-8, {'Bad protocol version identification <*> from <*> port <*>'} | {"Bad protocol version identification '<*> <*> <*>' from <*> port <*>"}
+3-num-68958, {'Connection closed by <*> [preauth]'} | {'Connection closed by <*>'}
+4-num-1, {'Corrupted MAC on input. [preauth]'} | {'Corrupted MAC on input. <*>'}
+5-num-1, {'Disconnecting: Packet corrupt [preauth]'} | {'Disconnecting: Packet corrupt <*>'}
+6-num-4, {'Failed password for <*> from <*> port <*> ssh2'} | {'Failed password for invalid user from <*> port <*> ssh2'}
+7-num-36966, {'PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*> user=<*>'} | {'PAM <*> more authentication failures; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>'}
+8-num-34, {'Received disconnect from <*>: <*>: disconnected by user'} | {'Received disconnect from <*>: <*>'}
+9-num-733, {'Received disconnect from <*>: <*>: Closed due to user request. [preauth]', 'Received disconnect from <*>: <*>: Client disconnecting normally [preauth]', 'Received disconnect from <*>: <*>: disconnect [preauth]'} | {'Received disconnect from <*>: <*> [<*>]'}
+10-num-46685, {'Received disconnect from <*>: <*>: Bye Bye [preauth]', 'Received disconnect from <*>: <*>: Normal Shutdown, Thank you for playing [preauth]'} | {'Received disconnect from <*>: <*> [preauth]'}
+11-num-3, {'Received disconnect from <*>: <*>: Disconnect requested by Windows SSH Client.'} | {'Received disconnect from <*>: <*>.'}
+12-num-108, {'Received disconnect from <*>: <*>: [preauth]'} | {'Received disconnect from <*>: <*>: <*>'}
+13-num-932, {'error: Received disconnect from <*>: <*>: <*>: User authentication canceled by user [preauth]', 'error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]'} | {'error: Received disconnect from <*>: <*>: <*> [preauth]'}
+14-num-3, {'error: Received disconnect from <*>: <*>: <*>: timeout in waiting for rekeying process. [preauth]'} | {'error: Received disconnect from <*>: <*>: <*> in waiting for rekeying process. [preauth]'}
+15-num-176, {'error: Received disconnect from <*>: <*>: <*>: Auth fail [preauth]'} | {'error: Received disconnect from <*>: <*>: <*>: <*>'}
+16-num-4, {'error: Received disconnect from <*>: <*>: Authentication cancelled by user. [preauth]'} | {'error: Received disconnect from <*>: <*>: Authentication cancelled by user. <*>'}
+17-num-952, {'fatal: Read from socket failed: Connection reset by peer [preauth]'} | {'fatal: Read from socket failed: Connection reset by peer <*>'}
+18-num-3, {'fatal: Write failed: Connection reset by peer [preauth]'} | {'fatal: Write failed: Connection reset by peer <*>'}
+19-num-6, {'fatal: no hostkey alg [preauth]'} | {'fatal: no hostkey alg <*>'}
+20-num-140701, {'pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=<*> ruser=<*> rhost=<*> user=<*>'} | {'pam_unix(sshd:auth): authentication failure; logname=<*> uid=<*> euid=<*> tty=ssh ruser=<*> rhost=<*> user=<*>'}
+21-num-19852, {'pam_unix(sshd:auth): check pass; user unknown'} | {'pam_unix(sshd:auth): check pass; user <*>'}
+PTA: 0.4167, RTA: 0.3947 FTA: 0.4054
+Identify : 36, Groundtruth : 38
+Template-level accuracy calculation done. [Time taken: 0.186]
+Finish parsing logs: OpenSSH
+Output dir: ./saved_results/LUNAR-single

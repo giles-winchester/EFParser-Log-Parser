@@ -1,0 +1,1806 @@
+Start to parse logs
+[PARAM]: pad_query: False
+[PARAM]: add_skip_sim: False
+[PARAM]: cluster_method: TopKToken
+[PARAM]: cluster_topk: 3
+[PARAM]: sample_method: lcu_sampling
+[PARAM]: lcu_sample_size: 3
+[PARAM]: lcu_lamb: 0.6
+Save dir: ./saved_results/LUNAR-single
+Input dir: ././datasets/Zookeeper
+Output dir: ./saved_results/LUNAR-single/Zookeeper
+# Variable Examples: 
+- `/var/www/html/xxx` -> `{directory}`
+- `/var/lib/zookeeper/log.000000001` -> `{file}`
+- `blk_-1234567832142354978` -> `{blk_id}`
+- `com.huawei.health.manager.Service@32a6bf8` -> `{api}`
+- `2017-07-02 15:46:40.536` -> `{time}`
+- `192.168.0.1:8008` -> `{ip_or_url}`
+
+======================== Prompt ========================
+VarExam
+# Basic Requirements:
+- I will provide multiple log messages, each delimited by backticks.
+- You must identify and extract all dynamic variables in each log with {placeholder} and output static log templates.
+- Identify the semantics of variables and compare the differences between logs to identify potential dynamic variables if they belong to the same template.
+- Preserve any dynamic variables already marked by `<*>` or `{placeholder}`.
+- Pay attention to the slightly different strings among logs, which have high possibility to be dynamic variable.
+- Do not convert non-variables, especially when only one log is presented in the group.
+# Advices on variables:
+- Common variables: numbers, IP addresses, URLs, file paths, directories, hex values, usernames, etc.
+- Full directory with filename, complex url with server address or domain should be recognize as one variable.
+# Advices on non-variables:
+- Error messages/types, java exceptions, detailed commands or interrupted messages are NOT dynamic variables as they contain important information.
+- Specific actions or status words are NOT dynamic variables.
+# Variable Examples: 
+- `/var/www/html/xxx` -> `{directory}`
+- `/var/lib/zookeeper/log.000000001` -> `{file}`
+- `blk_-1234567832142354978` -> `{blk_id}`
+- `com.huawei.health.manager.Service@32a6bf8` -> `{api}`
+- `2017-07-02 15:46:40.536` -> `{time}`
+- `192.168.0.1:8008` -> `{ip_or_url}`
+# Output Constraints: 
+- For each log line, output corresponding log template starting with LogTemplate[idx], no other line break. 
+- Each input log's template is delimited by backticks. 
+
+======================== Prompt ========================
+Parsing file: ././datasets/Zookeeper/Zookeeper_full.log_structured.csv
+Clustering load data
+Clustering add regex before preprocess
+Clustering by log length: 17
+Clustering by log length: [98, 10980, 230, 23120, 3884, 1798, 12310, 2465, 2584, 3625, 10547, 174, 57, 1861, 509, 25, 6]
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 98/98/98 Logs. Last cluster logs: 98
+--- Finished 2nd Level Clustering by top-3 tokens: 3 clusters, Total/Min/Max: 10980/158/10390 Logs. Last cluster logs: 158
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 230/230/230 Logs. Last cluster logs: 230
+--- Finished 2nd Level Clustering by top-3 tokens: 6 clusters, Total/Min/Max: 23120/173/10429 Logs. Last cluster logs: 173
+--- Finished 2nd Level Clustering by top-3 tokens: 3 clusters, Total/Min/Max: 3884/194/2020 Logs. Last cluster logs: 194
+--- Finished 2nd Level Clustering by top-3 tokens: 2 clusters, Total/Min/Max: 1798/8/1790 Logs. Last cluster logs: 8
+--- Finished 2nd Level Clustering by top-3 tokens: 3 clusters, Total/Min/Max: 12310/162/10386 Logs. Last cluster logs: 162
+--- Finished 2nd Level Clustering by top-3 tokens: 3 clusters, Total/Min/Max: 2465/85/1790 Logs. Last cluster logs: 85
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 2584/2584/2584 Logs. Last cluster logs: 2584
+--- Finished 2nd Level Clustering by top-3 tokens: 2 clusters, Total/Min/Max: 3625/20/3605 Logs. Last cluster logs: 20
+--- Finished 2nd Level Clustering by top-3 tokens: 2 clusters, Total/Min/Max: 10547/159/10388 Logs. Last cluster logs: 159
+--- Finished 2nd Level Clustering by top-3 tokens: 2 clusters, Total/Min/Max: 174/15/159 Logs. Last cluster logs: 15
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 57/57/57 Logs. Last cluster logs: 57
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 1861/1861/1861 Logs. Last cluster logs: 1861
+--- Finished 2nd Level Clustering by top-3 tokens: 2 clusters, Total/Min/Max: 509/52/457 Logs. Last cluster logs: 52
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 25/25/25 Logs. Last cluster logs: 25
+--- Finished 2nd Level Clustering by top-3 tokens: 1 clusters, Total/Min/Max: 6/6/6 Logs. Last cluster logs: 6
+Clustering (min_cluster_size=100) by length and 1st 3 tokens: 35 clusters
+Clustering results: [98, 10390, 432, 158, 230, 1322, 10429, 10390, 590, 216, 173, 2020, 1670, 194, 1790, 8, 10386, 1762, 162, 1790, 590, 85, 2584, 3605, 20, 10388, 159, 159, 15, 57, 1861, 457, 52, 25, 6]
+Iteration 0
+Sample 3 from current logs bucket: ID: 6, Len: 4, Bucket Size: 10429, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Received connection request <*>`
+total_query_times = 1
+total_tokens_consumed = 512
+	============ Response ====================
+LogTemplate[1]: `Received connection request {connection_request}`
+	============ PostProcess ====================
+	Post Template: `Received connection request <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Received connection request <*>
+[UpdateBucket] Logs: This iter found: 10429, total: 10429/74273, remain: 63844. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 23120 -> 12691, remain buckets: 34
+Update Success: Time for one update logs: 0.21886301040649414, template `Received connection request <*>`
+========================================================================================
+
+
+Iteration 1
+Sample 1 from current logs bucket: ID: 1, Len: 2, Bucket Size: 10390, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Interrupting SendWorker`
+total_query_times = 2
+total_tokens_consumed = 1053
+	============ Response ====================
+LogTemplate[1]: `Interrupting SendWorker`
+
+Note: Since there's only one log message and it appears to be a specific action/status description, I won't convert it to a variable.
+	============ PostProcess ====================
+	Post Template: `Interrupting SendWorker`
+	============ Aggregate ====================
+	Aggregated Template:  Interrupting SendWorker
+[UpdateBucket] Logs: This iter found: 10390, total: 20819/74273, remain: 53454. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 10980 -> 590, remain buckets: 33
+Update Success: Time for one update logs: 0.03562307357788086, template `Interrupting SendWorker`
+========================================================================================
+
+
+Iteration 2
+Sample 1 from current logs bucket: ID: 7, Len: 4, Bucket Size: 10390, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Send worker leaving thread`
+total_query_times = 3
+total_tokens_consumed = 1584
+	============ Response ====================
+LogTemplate[1]: `Send worker leaving thread`
+
+Note: Since there are no dynamic variables in this single log message, the template remains the same as the original log.
+	============ PostProcess ====================
+	Post Template: `Send worker leaving thread`
+	============ Aggregate ====================
+	Aggregated Template:  Send worker leaving thread
+[UpdateBucket] Logs: This iter found: 10390, total: 31209/74273, remain: 43064. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 12691 -> 2301, remain buckets: 32
+Update Success: Time for one update logs: 0.05435323715209961, template `Send worker leaving thread`
+========================================================================================
+
+
+Iteration 3
+Sample 1 from current logs bucket: ID: 25, Len: 11, Bucket Size: 10388, Total Buckets: 35
+Sampling from 8 logs, Sim Level: 2, MaxSim to anchor: 0.8000. Anchor: `Connection broken for id 188978561024, my id = 1, error =`, MaxSim Log: `Connection broken for id 3, my id = 1, error =`.
+	============  Query  ====================
+	Log[1]: `Connection broken for id 188978561024, my id = 1, error =`
+	Log[2]: `Connection broken for id 188978561024, my id = 2, error =`
+	Log[3]: `Connection broken for id 1, my id = 3, error =`
+total_query_times = 4
+total_tokens_consumed = 2166
+	============ Response ====================
+LogTemplate[1]: `Connection broken for id {connection_id}, my id = {my_id}, error =`
+	============ PostProcess ====================
+	Post Template: `Connection broken for id <*> my id = <*> error =`
+	Post Template: `Connection broken for id <*> my id = <*> error =`
+	Post Template: `Connection broken for id <*> my id = <*> error =`
+	============ Aggregate ====================
+	Aggregated Template:  Connection broken for id <*> my id = <*> error =
+[UpdateBucket] Logs: This iter found: 10388, total: 41597/74273, remain: 32676. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 10547 -> 159, remain buckets: 31
+Update Success: Time for one update logs: 0.19467806816101074, template `Connection broken for id <*> my id = <*> error =`
+========================================================================================
+
+
+Iteration 4
+Sample 3 from current logs bucket: ID: 16, Len: 7, Bucket Size: 10386, Total Buckets: 35
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Interrupted while waiting for message on queue`
+total_query_times = 5
+total_tokens_consumed = 2729
+	============ Response ====================
+LogTemplate[1]: `Interrupted while waiting for message on queue`
+
+Note: Since this is a single log message with no clear dynamic variables, I've kept it as-is. The message appears to be a specific error/status description, which according to the guidelines should not be converted to a variable.
+	============ PostProcess ====================
+	Post Template: `Interrupted while waiting for message on queue`
+	============ Aggregate ====================
+	Aggregated Template:  Interrupted while waiting for message on queue
+[UpdateBucket] Logs: This iter found: 10386, total: 51983/74273, remain: 22290. 
+[UpdateBucket] Buckets: Checked 3 ([16, 17, 18]), Parent Bucket size: 12310 -> 1924, remain buckets: 30
+Update Success: Time for one update logs: 0.045684814453125, template `Interrupted while waiting for message on queue`
+========================================================================================
+
+
+Iteration 5
+Sample 3 from current logs bucket: ID: 23, Len: 10, Bucket Size: 3605, Total Buckets: 35
+Sampling from 3521 logs, Sim Level: 4, MaxSim to anchor: 0.8182. Anchor: `Established session 0x14ed93111f20000 with negotiated timeout 10000 for client <*>`, MaxSim Log: `Established session 0x14ed93111f20001 with negotiated timeout 10000 for client <*>`.
+	============  Query  ====================
+	Log[1]: `Established session 0x14ed93111f20000 with negotiated timeout 10000 for client <*>`
+	Log[2]: `Established session 0x34ed9ac1c1e00aa with negotiated timeout 10000 for client <*>`
+	Log[3]: `Established session 0x14edfaa86f60030 with negotiated timeout 20000 for client <*>`
+total_query_times = 6
+total_tokens_consumed = 3437
+	============ Response ====================
+LogTemplate[1]: `Established session {session_id} with negotiated timeout {timeout} for client <*>`
+
+Explanation:
+- `0x14ed93111f20000`, `0x34ed9ac1c1e00aa`, `0x14edfaa86f60030` are recognized as dynamic `{session_id}`
+- `10000` and `20000` are recognized as dynamic `{timeout}`
+- `<*>` for client is preserved as is
+- The core log structure remains consistent across all logs
+	============ PostProcess ====================
+	Post Template: `Established session <*> with negotiated timeout <*> for client <*>`
+	Post Template: `Established session <*> with negotiated timeout <*> for client <*>`
+	Post Template: `Established session <*> with negotiated timeout <*> for client <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Established session <*> with negotiated timeout <*> for client <*>
+[UpdateBucket] Logs: This iter found: 1856, total: 53839/74273, remain: 20434. 
+[UpdateBucket] Buckets: Checked 2 ([23, 24]), Parent Bucket size: 3625 -> 1769, remain buckets: 30
+Update Success: Time for one update logs: 0.052548885345458984, template `Established session <*> with negotiated timeout <*> for client <*>`
+========================================================================================
+
+
+Iteration 6
+Sample 3 from current logs bucket: ID: 22, Len: 9, Bucket Size: 2584, Total Buckets: 35
+Sampling from 2 logs, Sim Level: 1, MaxSim to anchor: 0.8000. Anchor: `Cannot open channel to 2 at election address <*>`, MaxSim Log: `Cannot open channel to 3 at election address <*>`.
+	============  Query  ====================
+	Log[1]: `Cannot open channel to 2 at election address <*>`
+	Log[2]: `Cannot open channel to 3 at election address <*>`
+	Log[3]: `Cannot open channel to 1 at election address <*>`
+total_query_times = 7
+total_tokens_consumed = 3999
+	============ Response ====================
+LogTemplate[1]: `Cannot open channel to {node_id} at election address <*>`
+	============ PostProcess ====================
+	Post Template: `Cannot open channel to <*> at election address <*>`
+	Post Template: `Cannot open channel to <*> at election address <*>`
+	Post Template: `Cannot open channel to <*> at election address <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Cannot open channel to <*> at election address <*>
+[UpdateBucket] Logs: This iter found: 2584, total: 56423/74273, remain: 17850. 
+[UpdateBucket] Buckets: Checked 1 ([22]), Parent Bucket size: 2584 -> 0, remain buckets: 29
+Update Success: Time for one update logs: 0.042315006256103516, template `Cannot open channel to <*> at election address <*>`
+========================================================================================
+
+
+Iteration 7
+Sample 3 from current logs bucket: ID: 11, Len: 5, Bucket Size: 2020, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Accepted socket connection from <*>`
+total_query_times = 8
+total_tokens_consumed = 4515
+	============ Response ====================
+LogTemplate[1]: `Accepted socket connection from {ip_or_url}`
+	============ PostProcess ====================
+	Post Template: `Accepted socket connection from <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Accepted socket connection from <*>
+[UpdateBucket] Logs: This iter found: 2020, total: 58443/74273, remain: 15830. 
+[UpdateBucket] Buckets: Checked 3 ([11, 12, 13]), Parent Bucket size: 3884 -> 1864, remain buckets: 28
+Update Success: Time for one update logs: 0.04336905479431152, template `Accepted socket connection from <*>`
+========================================================================================
+
+
+Iteration 8
+Sample 1 from current logs bucket: ID: 30, Len: 15, Bucket Size: 1861, Total Buckets: 35
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Connection request from old client <*>; will be dropped if server is in r-o mode`
+total_query_times = 9
+total_tokens_consumed = 5053
+	============ Response ====================
+LogTemplate[1]: `Connection request from old client {client}; will be dropped if server is in r-o mode`
+	============ PostProcess ====================
+	Post Template: `Connection request from old client <*>; will be dropped if server is in r-o mode`
+	============ Aggregate ====================
+	Aggregated Template:  Connection request from old client <*>; will be dropped if server is in r-o mode
+[UpdateBucket] Logs: This iter found: 1861, total: 60304/74273, remain: 13969. 
+[UpdateBucket] Buckets: Checked 1 ([30]), Parent Bucket size: 1861 -> 0, remain buckets: 27
+Update Success: Time for one update logs: 0.03938603401184082, template `Connection request from old client <*>; will be dropped if server is in r-o mode`
+========================================================================================
+
+
+Iteration 9
+Sample 3 from current logs bucket: ID: 14, Len: 6, Bucket Size: 1790, Total Buckets: 35
+Sampling from 1789 logs, Sim Level: 1, MaxSim to anchor: 0.7143. Anchor: `Processed session termination for sessionid: 0x34ede65503f0003`, MaxSim Log: `Processed session termination for sessionid: 0x14ede63a5a70006`.
+	============  Query  ====================
+	Log[1]: `Processed session termination for sessionid: 0x34ede65503f0003`
+	Log[2]: `Processed session termination for sessionid: 0x24ed93119420090`
+	Log[3]: `Processed session termination for sessionid: 0x24ed931194200d9`
+total_query_times = 10
+total_tokens_consumed = 5635
+	============ Response ====================
+LogTemplate[1]: `Processed session termination for sessionid: {session_id}`
+	============ PostProcess ====================
+	Post Template: `Processed session termination for sessionid: <*>`
+	Post Template: `Processed session termination for sessionid: <*>`
+	Post Template: `Processed session termination for sessionid: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Processed session termination for sessionid: <*>
+[UpdateBucket] Logs: This iter found: 1790, total: 62094/74273, remain: 12179. 
+[UpdateBucket] Buckets: Checked 2 ([14, 15]), Parent Bucket size: 1798 -> 8, remain buckets: 26
+Update Success: Time for one update logs: 0.05279684066772461, template `Processed session termination for sessionid: <*>`
+========================================================================================
+
+
+Iteration 10
+Sample 3 from current logs bucket: ID: 19, Len: 8, Bucket Size: 1790, Total Buckets: 35
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Client attempting to establish new session at <*>`
+total_query_times = 11
+total_tokens_consumed = 6151
+	============ Response ====================
+LogTemplate[1]: `Client attempting to establish new session at {timestamp}`
+	============ PostProcess ====================
+	Post Template: `Client attempting to establish new session at <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Client attempting to establish new session at <*>
+[UpdateBucket] Logs: This iter found: 1790, total: 63884/74273, remain: 10389. 
+[UpdateBucket] Buckets: Checked 3 ([19, 20, 21]), Parent Bucket size: 2465 -> 675, remain buckets: 25
+Update Success: Time for one update logs: 0.04680490493774414, template `Client attempting to establish new session at <*>`
+========================================================================================
+
+
+Iteration 11
+Sample 3 from current logs bucket: ID: 17, Len: 7, Bucket Size: 1762, Total Buckets: 35
+Sampling from 1761 logs, Sim Level: 2, MaxSim to anchor: 0.7500. Anchor: `Expiring session 0x34ede65503f0003, timeout of 10000ms exceeded`, MaxSim Log: `Expiring session 0x24ede63a01b0005, timeout of 10000ms exceeded`.
+	============  Query  ====================
+	Log[1]: `Expiring session 0x34ede65503f0003, timeout of 10000ms exceeded`
+	Log[2]: `Expiring session 0x24ed931194200c8, timeout of 20000ms exceeded`
+	Log[3]: `Expiring session 0x34ede65503f0004, timeout of 20000ms exceeded`
+total_query_times = 12
+total_tokens_consumed = 6839
+	============ Response ====================
+LogTemplate[1]: `Expiring session {session_id}, timeout of {timeout_ms}ms exceeded`
+
+Explanation:
+- `0x34ede65503f0003`, `0x24ed931194200c8`, `0x34ede65503f0004` are recognized as dynamic `{session_id}` variables
+- `10000`, `20000` are recognized as dynamic `{timeout_ms}` variables
+- The log structure remains consistent across all logs, indicating a clear template
+	============ PostProcess ====================
+	Post Template: `Expiring session <*> timeout of <*> exceeded`
+	Post Template: `Expiring session <*> timeout of <*> exceeded`
+	Post Template: `Expiring session <*> timeout of <*> exceeded`
+	============ Aggregate ====================
+	Aggregated Template:  Expiring session <*> timeout of <*> exceeded
+[UpdateBucket] Logs: This iter found: 1762, total: 65646/74273, remain: 8627. 
+[UpdateBucket] Buckets: Checked 3 ([16, 17, 18]), Parent Bucket size: 1924 -> 162, remain buckets: 24
+Update Success: Time for one update logs: 0.05644512176513672, template `Expiring session <*> timeout of <*> exceeded`
+========================================================================================
+
+
+Iteration 12
+Sample 3 from current logs bucket: ID: 23, Len: 10, Bucket Size: 1749, Total Buckets: 35
+Sampling from 1731 logs, Sim Level: 1, MaxSim to anchor: 0.8182. Anchor: `Closed socket connection for client <*> which had sessionid 0x14ed93111f20004`, MaxSim Log: `Closed socket connection for client <*> which had sessionid 0x14ed93111f20005`.
+	============  Query  ====================
+	Log[1]: `Closed socket connection for client <*> which had sessionid 0x14ed93111f20004`
+	Log[2]: `Closed socket connection for client <*> which had sessionid 0x24f4a631df9000a`
+	Log[3]: `Closed socket connection for client <*> which had sessionid 0x34ede65503f0004`
+total_query_times = 13
+total_tokens_consumed = 7439
+	============ Response ====================
+LogTemplate[1]: `Closed socket connection for client <*> which had sessionid {sessionid}`
+	============ PostProcess ====================
+	Post Template: `Closed socket connection for client <*> which had sessionid <*>`
+	Post Template: `Closed socket connection for client <*> which had sessionid <*>`
+	Post Template: `Closed socket connection for client <*> which had sessionid <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Closed socket connection for client <*> which had sessionid <*>
+[UpdateBucket] Logs: This iter found: 1749, total: 67395/74273, remain: 6878. 
+[UpdateBucket] Buckets: Checked 2 ([23, 24]), Parent Bucket size: 1769 -> 20, remain buckets: 23
+Update Success: Time for one update logs: 0.05782294273376465, template `Closed socket connection for client <*> which had sessionid <*>`
+========================================================================================
+
+
+Iteration 13
+Sample 3 from current logs bucket: ID: 12, Len: 5, Bucket Size: 1670, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `caught end of stream exception`
+total_query_times = 14
+total_tokens_consumed = 7981
+	============ Response ====================
+LogTemplate[1]: `caught end of stream exception`
+
+Note: Since only one log is provided and it appears to be a specific error message, I've kept it as-is without converting any part to a variable.
+	============ PostProcess ====================
+	Post Template: `caught end of stream exception`
+	============ Aggregate ====================
+	Aggregated Template:  caught end of stream exception
+[UpdateBucket] Logs: This iter found: 1670, total: 69065/74273, remain: 5208. 
+[UpdateBucket] Buckets: Checked 3 ([11, 12, 13]), Parent Bucket size: 1864 -> 194, remain buckets: 22
+Update Success: Time for one update logs: 0.010065793991088867, template `caught end of stream exception`
+========================================================================================
+
+
+Iteration 14
+Sample 1 from current logs bucket: ID: 5, Len: 4, Bucket Size: 1322, Total Buckets: 35
+Sampling from 8 logs, Sim Level: 1, MaxSim to anchor: 0.6000. Anchor: `Notification time out: 400`, MaxSim Log: `Notification time out: 800`.
+	============  Query  ====================
+	Log[1]: `Notification time out: 400`
+	Log[2]: `Notification time out: 3200`
+	Log[3]: `Notification time out: 12800`
+total_query_times = 15
+total_tokens_consumed = 8553
+	============ Response ====================
+LogTemplate[1]: `Notification time out: {timeout}`
+LogTemplate[2]: `Notification time out: {timeout}`
+LogTemplate[3]: `Notification time out: {timeout}`
+	============ PostProcess ====================
+	Post Template: `Notification time out: <*>`
+	Post Template: `Notification time out: <*>`
+	Post Template: `Notification time out: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Notification time out: <*>
+[UpdateBucket] Logs: This iter found: 1322, total: 70387/74273, remain: 3886. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 2301 -> 979, remain buckets: 21
+Update Success: Time for one update logs: 0.0457761287689209, template `Notification time out: <*>`
+========================================================================================
+
+
+Iteration 15
+Sample 3 from current logs bucket: ID: 8, Len: 4, Bucket Size: 590, Total Buckets: 35
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `******* GOODBYE <*> ********`
+total_query_times = 16
+total_tokens_consumed = 9069
+	============ Response ====================
+LogTemplate[1]: `******* GOODBYE {message} ********`
+	============ PostProcess ====================
+	Post Template: `******* GOODBYE <*> ********`
+	============ Aggregate ====================
+	Aggregated Template:  ******* GOODBYE <*> ********
+[UpdateBucket] Logs: This iter found: 590, total: 70977/74273, remain: 3296. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 979 -> 389, remain buckets: 20
+Update Success: Time for one update logs: 0.028948068618774414, template `******* GOODBYE <*> ********`
+========================================================================================
+
+
+Iteration 16
+Sample 3 from current logs bucket: ID: 20, Len: 8, Bucket Size: 590, Total Buckets: 35
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Unexpected exception causing shutdown while sock still open`
+total_query_times = 17
+total_tokens_consumed = 9621
+	============ Response ====================
+LogTemplate[1]: `Unexpected exception causing shutdown while sock still open`
+
+Note: Since only one log is provided and it appears to be a specific error message with no clear dynamic variables, I've kept the log template identical to the original log.
+	============ PostProcess ====================
+	Post Template: `Unexpected exception causing shutdown while sock still open`
+	============ Aggregate ====================
+	Aggregated Template:  Unexpected exception causing shutdown while sock still open
+[UpdateBucket] Logs: This iter found: 590, total: 71567/74273, remain: 2706. 
+[UpdateBucket] Buckets: Checked 3 ([19, 20, 21]), Parent Bucket size: 675 -> 85, remain buckets: 19
+Update Success: Time for one update logs: 0.0069620609283447266, template `Unexpected exception causing shutdown while sock still open`
+========================================================================================
+
+
+Iteration 17
+Sample 3 from current logs bucket: ID: 31, Len: 16, Bucket Size: 457, Total Buckets: 35
+Sampling from 154 logs, Sim Level: 13, MaxSim to anchor: 0.9286. Anchor: `Notification: 1 (n.leader), 0x0 (n.zxid), 0x1 (n.round), LOOKING (n.state), 1 (n.sid), 0x0 (n.peerEPoch), LOOKING (my state)`, MaxSim Log: `Notification: 2 (n.leader), 0x0 (n.zxid), 0x1 (n.round), LOOKING (n.state), 1 (n.sid), 0x0 (n.peerEPoch), LOOKING (my state)`.
+	============  Query  ====================
+	Log[1]: `Notification: 1 (n.leader), 0x0 (n.zxid), 0x1 (n.round), LOOKING (n.state), 1 (n.sid), 0x0 (n.peerEPoch), LOOKING (my state)`
+	Log[2]: `Notification: 3 (n.leader), 0x100001564 (n.zxid), 0x3 (n.round), LOOKING (n.state), 3 (n.sid), 0x2 (n.peerEPoch), FOLLOWING (my state)`
+	Log[3]: `Notification: 2 (n.leader), 0x300000dcd (n.zxid), 0x5 (n.round), LOOKING (n.state), 2 (n.sid), 0x4 (n.peerEPoch), FOLLOWING (my state)`
+total_query_times = 18
+total_tokens_consumed = 10594
+	============ Response ====================
+LogTemplate[1]: `Notification: {n.leader} (n.leader), {n.zxid} (n.zxid), {n.round} (n.round), LOOKING (n.state), {n.sid} (n.sid), {n.peerEPoch} (n.peerEPoch), {my_state} (my state)`
+LogTemplate[2]: `Notification: {n.leader} (n.leader), {n.zxid} (n.zxid), {n.round} (n.round), LOOKING (n.state), {n.sid} (n.sid), {n.peerEPoch} (n.peerEPoch), {my_state} (my state)`
+LogTemplate[3]: `Notification: {n.leader} (n.leader), {n.zxid} (n.zxid), {n.round} (n.round), LOOKING (n.state), {n.sid} (n.sid), {n.peerEPoch} (n.peerEPoch), {my_state} (my state)`
+	============ PostProcess ====================
+	Post Template: `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)`
+	Post Template: `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)`
+	Post Template: `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)`
+	============ Aggregate ====================
+	Aggregated Template:  Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)
+[UpdateBucket] Logs: This iter found: 396, total: 71963/74273, remain: 2310. 
+[UpdateBucket] Buckets: Checked 2 ([31, 32]), Parent Bucket size: 509 -> 113, remain buckets: 19
+Update Success: Time for one update logs: 0.033315181732177734, template `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)`
+========================================================================================
+
+
+Iteration 18
+Sample 3 from current logs bucket: ID: 2, Len: 2, Bucket Size: 432, Total Buckets: 35
+Sampling from 16 logs, Sim Level: 1, MaxSim to anchor: 0.3333. Anchor: `Server environment:host.name=node1`, MaxSim Log: `Server environment:java.version=1.7.0_79`.
+	============  Query  ====================
+	Log[1]: `Server environment:host.name=node1`
+total_query_times = 19
+total_tokens_consumed = 11109
+	============ Response ====================
+LogTemplate[1]: `Server environment:host.name={hostname}`
+	============ PostProcess ====================
+	Post Template: `Server environment:host.name=<*>`
+	============ Aggregate ====================
+	Aggregated Template:  Server environment:host.name=<*>
+[UpdateBucket] Logs: This iter found: 36, total: 71999/74273, remain: 2274. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 590 -> 554, remain buckets: 19
+Update Success: Time for one update logs: 0.024280786514282227, template `Server environment:host.name=<*>`
+========================================================================================
+
+
+Iteration 19
+Sample 3 from current logs bucket: ID: 2, Len: 2, Bucket Size: 396, Total Buckets: 35
+Sampling from 10 logs, Sim Level: 1, MaxSim to anchor: 0.3333. Anchor: `Server environment:java.version=1.7.0_79`, MaxSim Log: `Server environment:java.home=/usr/lib/jvm/java-7-openjdk-amd64/jre`.
+	============  Query  ====================
+	Log[1]: `Server environment:java.version=1.7.0_79`
+total_query_times = 20
+total_tokens_consumed = 11629
+	============ Response ====================
+LogTemplate[1]: `Server environment:java.version={version}`
+	============ PostProcess ====================
+	Post Template: `Server environment:java.version=<*>`
+	============ Aggregate ====================
+	Aggregated Template:  Server environment:java.version=<*>
+[UpdateBucket] Logs: This iter found: 36, total: 72035/74273, remain: 2238. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 554 -> 518, remain buckets: 19
+[TemplateDB] Try Merge: `Server environment:java.version=<*>` | `Server environment:host.name=<*>`
+	Post Template: `Server environment:<*>=<*>`
+[TemplateDB] Merged: -> `Server environment:<*>=<*>`
+[TemplateBaseUpdate] Update previous logs with merged template, succeed/all: 72/72, in child Bucket [1, 2, 3]
+[UpdateBucket] Logs: This iter found: 360, total: 72395/74273, remain: 1878. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 518 -> 158, remain buckets: 18
+[TemplateDB] Update Indexes: 72 -> 432 for `Server environment:<*>=<*>`
+[TemplateBaseUpdate] Match unparsed logs 360 with new template `Server environment:<*>=<*>`
+Update Success: Time for one update logs: 0.03386998176574707, template `Server environment:java.version=<*>`
+========================================================================================
+
+
+Iteration 20
+Sample 3 from current logs bucket: ID: 4, Len: 3, Bucket Size: 230, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Starting quorum peer`
+total_query_times = 21
+total_tokens_consumed = 12157
+	============ Response ====================
+LogTemplate[1]: `Starting quorum peer`
+
+Note: Since there's only one log message and no dynamic variables are apparent, the template remains unchanged.
+	============ PostProcess ====================
+	Post Template: `Starting quorum peer`
+	============ Aggregate ====================
+	Aggregated Template:  Starting quorum peer
+[UpdateBucket] Logs: This iter found: 36, total: 72431/74273, remain: 1842. 
+[UpdateBucket] Buckets: Checked 1 ([4]), Parent Bucket size: 230 -> 194, remain buckets: 18
+Update Success: Time for one update logs: 0.004254341125488281, template `Starting quorum peer`
+========================================================================================
+
+
+Iteration 21
+Sample 1 from current logs bucket: ID: 9, Len: 4, Bucket Size: 216, Total Buckets: 35
+Sampling from 5 logs, Sim Level: 1, MaxSim to anchor: 0.3333. Anchor: `autopurge.snapRetainCount set to 3`, MaxSim Log: `autopurge.purgeInterval set to 0`.
+	============  Query  ====================
+	Log[1]: `autopurge.snapRetainCount set to 3`
+total_query_times = 22
+total_tokens_consumed = 12679
+	============ Response ====================
+LogTemplate[1]: `autopurge.snapRetainCount set to {number}`
+	============ PostProcess ====================
+	Post Template: `autopurge.snapRetainCount set to <*>`
+	============ Aggregate ====================
+	Aggregated Template:  autopurge.snapRetainCount set to <*>
+[UpdateBucket] Logs: This iter found: 36, total: 72467/74273, remain: 1806. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 389 -> 353, remain buckets: 18
+Update Success: Time for one update logs: 0.00915980339050293, template `autopurge.snapRetainCount set to <*>`
+========================================================================================
+
+
+Iteration 22
+Sample 3 from current logs bucket: ID: 4, Len: 3, Bucket Size: 194, Total Buckets: 35
+Sampling from 56 logs failed
+	============  Query  ====================
+	Log[1]: `Server environment:java.vendor=Oracle Corporation`
+total_query_times = 23
+total_tokens_consumed = 13194
+	============ Response ====================
+LogTemplate[1]: `Server environment:java.vendor={vendor}`
+	============ PostProcess ====================
+	Post Template: `Server environment:java.vendor=<*>`
+	============ Aggregate ====================
+	Aggregated Template:  Server environment:java.vendor=<*>
+[UpdateBucket] Logs: This iter found: 36, total: 72503/74273, remain: 1770. 
+[UpdateBucket] Buckets: Checked 1 ([4]), Parent Bucket size: 194 -> 158, remain buckets: 18
+Update Success: Time for one update logs: 0.009930610656738281, template `Server environment:java.vendor=<*>`
+========================================================================================
+
+
+Iteration 23
+Sample 3 from current logs bucket: ID: 13, Len: 5, Bucket Size: 194, Total Buckets: 35
+Sampling from 33 logs failed
+	============  Query  ====================
+	Log[1]: `Purge task is not scheduled.`
+total_query_times = 24
+total_tokens_consumed = 13730
+	============ Response ====================
+LogTemplate[1]: `Purge task is not scheduled.`
+
+Note: Since there's only one log message and no dynamic variables are evident, the template remains unchanged.
+	============ PostProcess ====================
+	Post Template: `Purge task is not scheduled.`
+	============ Aggregate ====================
+	Aggregated Template:  Purge task is not scheduled.
+[UpdateBucket] Logs: This iter found: 36, total: 72539/74273, remain: 1734. 
+[UpdateBucket] Buckets: Checked 3 ([11, 12, 13]), Parent Bucket size: 194 -> 158, remain buckets: 18
+Update Success: Time for one update logs: 0.0033631324768066406, template `Purge task is not scheduled.`
+========================================================================================
+
+
+Iteration 24
+Sample 3 from current logs bucket: ID: 9, Len: 4, Bucket Size: 180, Total Buckets: 35
+Sampling from 4 logs, Sim Level: 1, MaxSim to anchor: 0.3333. Anchor: `autopurge.purgeInterval set to 0`, MaxSim Log: `tickTime set to 2000`.
+	============  Query  ====================
+	Log[1]: `autopurge.purgeInterval set to 0`
+total_query_times = 25
+total_tokens_consumed = 14250
+	============ Response ====================
+LogTemplate[1]: `autopurge.purgeInterval set to {value}`
+	============ PostProcess ====================
+	Post Template: `autopurge.purgeInterval set to <*>`
+	============ Aggregate ====================
+	Aggregated Template:  autopurge.purgeInterval set to <*>
+[UpdateBucket] Logs: This iter found: 36, total: 72575/74273, remain: 1698. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 353 -> 317, remain buckets: 18
+[TemplateDB] Try Merge: `autopurge.purgeInterval set to <*>` | `autopurge.snapRetainCount set to <*>`
+[TemplateDB] Reject Merge, Remain Template: `autopurge.purgeInterval set to <*>`
+Update Success: Time for one update logs: 0.011900186538696289, template `autopurge.purgeInterval set to <*>`
+========================================================================================
+
+
+Iteration 25
+Sample 3 from current logs bucket: ID: 10, Len: 4, Bucket Size: 173, Total Buckets: 35
+Sampling from 22 logs failed
+	============  Query  ====================
+	Log[1]: `Reading configuration from: /etc/zookeeper/conf/zoo.cfg`
+total_query_times = 26
+total_tokens_consumed = 14770
+	============ Response ====================
+LogTemplate[1]: `Reading configuration from: {file}`
+	============ PostProcess ====================
+	Post Template: `Reading configuration from: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Reading configuration from: <*>
+[UpdateBucket] Logs: This iter found: 36, total: 72611/74273, remain: 1662. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 317 -> 281, remain buckets: 18
+Update Success: Time for one update logs: 0.012034177780151367, template `Reading configuration from: <*>`
+========================================================================================
+
+
+Iteration 26
+Sample 3 from current logs bucket: ID: 18, Len: 7, Bucket Size: 162, Total Buckets: 35
+Sampling from 103 logs failed
+	============  Query  ====================
+	Log[1]: `Server environment:zookeeper.version=3.4.5--1, built on 06/10/2013 17:26 GMT`
+total_query_times = 27
+total_tokens_consumed = 15379
+	============ Response ====================
+LogTemplate[1]: `Server environment:zookeeper.version={version}, built on {date} {time} {timezone}`
+
+Explanation:
+- `3.4.5--1` is recognized as a version variable
+- `06/10/2013` is recognized as a date
+- `17:26` is recognized as a time
+- `GMT` is recognized as a timezone
+	============ PostProcess ====================
+	Post Template: `Server environment:zookeeper.version=<*>, built on <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Server environment:zookeeper.version=<*>, built on <*>
+[UpdateBucket] Logs: This iter found: 36, total: 72647/74273, remain: 1626. 
+[UpdateBucket] Buckets: Checked 3 ([16, 17, 18]), Parent Bucket size: 162 -> 126, remain buckets: 18
+Update Success: Time for one update logs: 0.007413148880004883, template `Server environment:zookeeper.version=<*>, built on <*>`
+========================================================================================
+
+
+Iteration 27
+Sample 3 from current logs bucket: ID: 26, Len: 11, Bucket Size: 159, Total Buckets: 35
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Closed socket connection for client <*> (no session established for client)`
+total_query_times = 28
+total_tokens_consumed = 15907
+	============ Response ====================
+LogTemplate[1]: `Closed socket connection for client {client} (no session established for client)`
+	============ PostProcess ====================
+	Post Template: `Closed socket connection for client <*> (no session established for client)`
+	============ Aggregate ====================
+	Aggregated Template:  Closed socket connection for client <*> (no session established for client)
+[UpdateBucket] Logs: This iter found: 159, total: 72806/74273, remain: 1467. 
+[UpdateBucket] Buckets: Checked 2 ([25, 26]), Parent Bucket size: 159 -> 0, remain buckets: 17
+Update Success: Time for one update logs: 0.011922121047973633, template `Closed socket connection for client <*> (no session established for client)`
+========================================================================================
+
+
+Iteration 28
+Sample 3 from current logs bucket: ID: 27, Len: 12, Bucket Size: 159, Total Buckets: 35
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Exception causing close of session 0x0 due to java.io.IOException: ZooKeeperServer not running`
+total_query_times = 29
+total_tokens_consumed = 16457
+	============ Response ====================
+LogTemplate[1]: `Exception causing close of session {session_id} due to java.io.IOException: ZooKeeperServer not running`
+	============ PostProcess ====================
+	Post Template: `Exception causing close of session <*> due to java.io.IOException: ZooKeeperServer not running`
+	============ Aggregate ====================
+	Aggregated Template:  Exception causing close of session <*> due to java.io.IOException: ZooKeeperServer not running
+[UpdateBucket] Logs: This iter found: 159, total: 72965/74273, remain: 1308. 
+[UpdateBucket] Buckets: Checked 2 ([27, 28]), Parent Bucket size: 174 -> 15, remain buckets: 16
+Update Success: Time for one update logs: 0.01081705093383789, template `Exception causing close of session <*> due to java.io.IOException: ZooKeeperServer not running`
+========================================================================================
+
+
+Iteration 29
+Sample 3 from current logs bucket: ID: 3, Len: 2, Bucket Size: 158, Total Buckets: 35
+Sampling from 8 logs failed
+	============  Query  ====================
+	Log[1]: `Unexpected Exception:`
+total_query_times = 30
+total_tokens_consumed = 17006
+	============ Response ====================
+LogTemplate[1]: `Unexpected Exception:`
+
+Note: Since only one log is provided and it appears to be a specific error message, I will not convert it to a template. Error messages and specific status statements are typically preserved as-is according to the guidelines.
+	============ PostProcess ====================
+	Post Template: `Unexpected Exception:`
+	============ Aggregate ====================
+	Aggregated Template:  Unexpected Exception:
+[UpdateBucket] Logs: This iter found: 27, total: 72992/74273, remain: 1281. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 158 -> 131, remain buckets: 16
+Update Success: Time for one update logs: 0.006621837615966797, template `Unexpected Exception:`
+========================================================================================
+
+
+Iteration 30
+Sample 3 from current logs bucket: ID: 4, Len: 3, Bucket Size: 158, Total Buckets: 35
+Sampling from 31 logs, Sim Level: 1, MaxSim to anchor: 0.5000. Anchor: `Revalidating client: 0x34ed9348509000b`, MaxSim Log: `Revalidating client: 0x34ed93485090007`.
+	============  Query  ====================
+	Log[1]: `Revalidating client: 0x34ed9348509000b`
+	Log[2]: `Revalidating client: 0x14f05578bd8001d`
+	Log[3]: `Revalidating client: 0x24f0557806a0022`
+total_query_times = 31
+total_tokens_consumed = 17578
+	============ Response ====================
+LogTemplate[1]: `Revalidating client: {client_hex}`
+	============ PostProcess ====================
+	Post Template: `Revalidating client: <*>`
+	Post Template: `Revalidating client: <*>`
+	Post Template: `Revalidating client: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Revalidating client: <*>
+[UpdateBucket] Logs: This iter found: 55, total: 73047/74273, remain: 1226. 
+[UpdateBucket] Buckets: Checked 1 ([4]), Parent Bucket size: 158 -> 103, remain buckets: 16
+Update Success: Time for one update logs: 0.004703998565673828, template `Revalidating client: <*>`
+========================================================================================
+
+
+Iteration 31
+Sample 3 from current logs bucket: ID: 13, Len: 5, Bucket Size: 158, Total Buckets: 35
+Sampling from 32 logs failed
+	============  Query  ====================
+	Log[1]: `My election bind port: <*><*>`
+total_query_times = 32
+total_tokens_consumed = 18092
+	============ Response ====================
+LogTemplate[1]: `My election bind port: {port}`
+	============ PostProcess ====================
+	Post Template: `My election bind port: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  My election bind port: <*>
+[UpdateBucket] Logs: This iter found: 36, total: 73083/74273, remain: 1190. 
+[UpdateBucket] Buckets: Checked 3 ([11, 12, 13]), Parent Bucket size: 158 -> 122, remain buckets: 16
+Update Success: Time for one update logs: 0.007842063903808594, template `My election bind port: <*>`
+========================================================================================
+
+
+Iteration 32
+Sample 3 from current logs bucket: ID: 9, Len: 4, Bucket Size: 144, Total Buckets: 35
+Sampling from 3 logs, Sim Level: 1, MaxSim to anchor: 0.3333. Anchor: `tickTime set to 2000`, MaxSim Log: `minSessionTimeout set to -1`.
+	============  Query  ====================
+	Log[1]: `tickTime set to 2000`
+total_query_times = 33
+total_tokens_consumed = 18603
+	============ Response ====================
+LogTemplate[1]: `tickTime set to {value}`
+	============ PostProcess ====================
+	Post Template: `tickTime set to <*>`
+	============ Aggregate ====================
+	Aggregated Template:  tickTime set to <*>
+[UpdateBucket] Logs: This iter found: 36, total: 73119/74273, remain: 1154. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 281 -> 245, remain buckets: 16
+[TemplateDB] Try Merge: `tickTime set to <*>` | `autopurge.snapRetainCount set to <*>`
+[TemplateDB] Reject Merge, Remain Template: `tickTime set to <*>`
+Update Success: Time for one update logs: 0.012830018997192383, template `tickTime set to <*>`
+========================================================================================
+
+
+Iteration 33
+Sample 3 from current logs bucket: ID: 10, Len: 4, Bucket Size: 137, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Defaulting to majority quorums`
+total_query_times = 34
+total_tokens_consumed = 19150
+	============ Response ====================
+LogTemplate[1]: `Defaulting to majority quorums`
+
+Note: Since there's only one log message and it appears to be a static message without any dynamic variables, the template remains the same as the original log.
+	============ PostProcess ====================
+	Post Template: `Defaulting to majority quorums`
+	============ Aggregate ====================
+	Aggregated Template:  Defaulting to majority quorums
+[UpdateBucket] Logs: This iter found: 36, total: 73155/74273, remain: 1118. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 245 -> 209, remain buckets: 16
+Update Success: Time for one update logs: 0.008585929870605469, template `Defaulting to majority quorums`
+========================================================================================
+
+
+Iteration 34
+Sample 1 from current logs bucket: ID: 3, Len: 2, Bucket Size: 131, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `shutdown called`
+total_query_times = 35
+total_tokens_consumed = 19677
+	============ Response ====================
+LogTemplate[1]: `shutdown called`
+
+Note: Since there are no dynamic variables in this single log message, the template remains the same as the original log.
+	============ PostProcess ====================
+	Post Template: `shutdown called`
+	============ Aggregate ====================
+	Aggregated Template:  shutdown called
+[UpdateBucket] Logs: This iter found: 11, total: 73166/74273, remain: 1107. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 131 -> 120, remain buckets: 16
+Update Success: Time for one update logs: 0.005585193634033203, template `shutdown called`
+========================================================================================
+
+
+Iteration 35
+Sample 1 from current logs bucket: ID: 18, Len: 7, Bucket Size: 126, Total Buckets: 35
+Sampling from 45 logs, Sim Level: 2, MaxSim to anchor: 0.7143. Anchor: `FOLLOWING - LEADER ELECTION TOOK - 46837`, MaxSim Log: `FOLLOWING - LEADER ELECTION TOOK - 51`.
+	============  Query  ====================
+	Log[1]: `FOLLOWING - LEADER ELECTION TOOK - 46837`
+	Log[2]: `FOLLOWING - LEADER ELECTION TOOK - 56`
+	Log[3]: `LEADING - LEADER ELECTION TOOK - 267`
+total_query_times = 36
+total_tokens_consumed = 20239
+	============ Response ====================
+LogTemplate[1]: `{status} - LEADER ELECTION TOOK - {duration}`
+	============ PostProcess ====================
+	Post Template: `<*> - LEADER ELECTION TOOK - <*>`
+	Post Template: `<*> - LEADER ELECTION TOOK - <*>`
+	Post Template: `<*> - LEADER ELECTION TOOK - <*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> - LEADER ELECTION TOOK - <*>
+[UpdateBucket] Logs: This iter found: 49, total: 73215/74273, remain: 1058. 
+[UpdateBucket] Buckets: Checked 3 ([16, 17, 18]), Parent Bucket size: 126 -> 77, remain buckets: 16
+Update Success: Time for one update logs: 0.006554126739501953, template `<*> - LEADER ELECTION TOOK - <*>`
+========================================================================================
+
+
+Iteration 36
+Sample 3 from current logs bucket: ID: 13, Len: 5, Bucket Size: 122, Total Buckets: 35
+Sampling from 31 logs failed
+	============  Query  ====================
+	Log[1]: `TCP NoDelay set to: true`
+total_query_times = 37
+total_tokens_consumed = 20754
+	============ Response ====================
+LogTemplate[1]: `TCP NoDelay set to: {value}`
+	============ PostProcess ====================
+	Post Template: `TCP NoDelay set to: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  TCP NoDelay set to: <*>
+[UpdateBucket] Logs: This iter found: 39, total: 73254/74273, remain: 1019. 
+[UpdateBucket] Buckets: Checked 3 ([11, 12, 13]), Parent Bucket size: 122 -> 83, remain buckets: 16
+Update Success: Time for one update logs: 0.0034630298614501953, template `TCP NoDelay set to: <*>`
+========================================================================================
+
+
+Iteration 37
+Sample 3 from current logs bucket: ID: 3, Len: 2, Bucket Size: 120, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Shutting down`
+total_query_times = 38
+total_tokens_consumed = 21295
+	============ Response ====================
+LogTemplate[1]: `Shutting down`
+
+Note: Since there's only one log message and it appears to be a static, complete message without any dynamic variables, I've returned the exact log as its template.
+	============ PostProcess ====================
+	Post Template: `Shutting down`
+	============ Aggregate ====================
+	Aggregated Template:  Shutting down
+[UpdateBucket] Logs: This iter found: 58, total: 73312/74273, remain: 961. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 120 -> 62, remain buckets: 16
+Update Success: Time for one update logs: 0.007194995880126953, template `Shutting down`
+========================================================================================
+
+
+Iteration 38
+Sample 1 from current logs bucket: ID: 9, Len: 4, Bucket Size: 108, Total Buckets: 35
+Sampling from 2 logs, Sim Level: 2, MaxSim to anchor: 0.6000. Anchor: `minSessionTimeout set to -1`, MaxSim Log: `maxSessionTimeout set to -1`.
+	============  Query  ====================
+	Log[1]: `minSessionTimeout set to -1`
+	Log[2]: `maxSessionTimeout set to -1`
+total_query_times = 39
+total_tokens_consumed = 21821
+	============ Response ====================
+LogTemplate[1]: `{parameter} set to -1`
+	============ PostProcess ====================
+	Post Template: `<*> set to -<*>`
+	Post Template: `<*> set to -<*>`
+	============ Aggregate ====================
+	Aggregated Template:  <*> set to -<*>
+[UpdateBucket] Logs: This iter found: 72, total: 73384/74273, remain: 889. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 209 -> 137, remain buckets: 16
+Update Success: Time for one update logs: 0.013863086700439453, template `<*> set to -<*>`
+========================================================================================
+
+
+Iteration 39
+Sample 3 from current logs bucket: ID: 4, Len: 3, Bucket Size: 103, Total Buckets: 35
+Sampling from 17 logs, Sim Level: 1, MaxSim to anchor: 0.5000. Anchor: `Reading snapshot /var/lib/zookeeper/version-2/snapshot.0`, MaxSim Log: `Reading snapshot /var/lib/zookeeper/version-2/snapshot.100001546`.
+	============  Query  ====================
+	Log[1]: `Reading snapshot /var/lib/zookeeper/version-2/snapshot.0`
+	Log[2]: `Reading snapshot /var/lib/zookeeper/version-2/snapshot.c00000001`
+	Log[3]: `Reading snapshot /var/lib/zookeeper/version-2/snapshot.300000dcd`
+total_query_times = 40
+total_tokens_consumed = 22399
+	============ Response ====================
+LogTemplate[1]: `Reading snapshot {snapshot_file}`
+	============ PostProcess ====================
+	Post Template: `Reading snapshot <*>`
+	Post Template: `Reading snapshot <*>`
+	Post Template: `Reading snapshot <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Reading snapshot <*>
+[UpdateBucket] Logs: This iter found: 60, total: 73444/74273, remain: 829. 
+[UpdateBucket] Buckets: Checked 1 ([4]), Parent Bucket size: 103 -> 43, remain buckets: 16
+Update Success: Time for one update logs: 0.0035247802734375, template `Reading snapshot <*>`
+========================================================================================
+
+
+Iteration 40
+Sample 3 from current logs bucket: ID: 10, Len: 4, Bucket Size: 101, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `binding to port <*><*>`
+total_query_times = 41
+total_tokens_consumed = 22909
+	============ Response ====================
+LogTemplate[1]: `binding to port {port}`
+	============ PostProcess ====================
+	Post Template: `binding to port <*>`
+	============ Aggregate ====================
+	Aggregated Template:  binding to port <*>
+[UpdateBucket] Logs: This iter found: 36, total: 73480/74273, remain: 793. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 137 -> 101, remain buckets: 16
+Update Success: Time for one update logs: 0.009414911270141602, template `binding to port <*>`
+========================================================================================
+
+
+Iteration 41
+Sample 1 from current logs bucket: ID: 0, Len: 1, Bucket Size: 98, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `LOOKING`
+total_query_times = 42
+total_tokens_consumed = 23440
+	============ Response ====================
+LogTemplate[1]: `LOOKING`
+
+Note: Since only one log is provided and it appears to be a specific status or state, I will not convert it to a variable.
+	============ PostProcess ====================
+	Post Template: `LOOKING`
+	============ Aggregate ====================
+	Aggregated Template:  LOOKING
+[UpdateBucket] Logs: This iter found: 49, total: 73529/74273, remain: 744. 
+[UpdateBucket] Buckets: Checked 1 ([0]), Parent Bucket size: 98 -> 49, remain buckets: 16
+Update Success: Time for one update logs: 0.005213022232055664, template `LOOKING`
+========================================================================================
+
+
+Iteration 42
+Sample 1 from current logs bucket: ID: 21, Len: 8, Bucket Size: 85, Total Buckets: 35
+Sampling from 35 logs, Sim Level: 2, MaxSim to anchor: 0.7778. Anchor: `New election. My id = 1, proposed zxid=0x0`, MaxSim Log: `New election. My id = 1, proposed zxid=0x100001546`.
+	============  Query  ====================
+	Log[1]: `New election. My id = 1, proposed zxid=0x0`
+	Log[2]: `New election. My id = 2, proposed zxid=0x900000007`
+	Log[3]: `New election. My id = 3, proposed zxid=0x50000062e`
+total_query_times = 43
+total_tokens_consumed = 24027
+	============ Response ====================
+LogTemplate[1]: `New election. My id = {node_id}, proposed zxid={zxid}`
+	============ PostProcess ====================
+	Post Template: `New election. My id = <*> proposed zxid=<*>`
+	Post Template: `New election. My id = <*> proposed zxid=<*>`
+	Post Template: `New election. My id = <*> proposed zxid=<*>`
+	============ Aggregate ====================
+	Aggregated Template:  New election. My id = <*> proposed zxid=<*>
+[UpdateBucket] Logs: This iter found: 49, total: 73578/74273, remain: 695. 
+[UpdateBucket] Buckets: Checked 3 ([19, 20, 21]), Parent Bucket size: 85 -> 36, remain buckets: 16
+Update Success: Time for one update logs: 0.003014802932739258, template `New election. My id = <*> proposed zxid=<*>`
+========================================================================================
+
+
+Iteration 43
+Sample 3 from current logs bucket: ID: 13, Len: 5, Bucket Size: 83, Total Buckets: 35
+Sampling from 16 logs, Sim Level: 2, MaxSim to anchor: 0.6667. Anchor: `Got zxid 0x100000001 expected 0x1`, MaxSim Log: `Got zxid 0x100001547 expected 0x1`.
+	============  Query  ====================
+	Log[1]: `Got zxid 0x100000001 expected 0x1`
+	Log[2]: `Got zxid 0x500000001 expected 0x1`
+	Log[3]: `Got zxid 0xb00000001 expected 0x1`
+total_query_times = 44
+total_tokens_consumed = 24602
+	============ Response ====================
+LogTemplate[1]: `Got zxid {zxid} expected 0x1`
+	============ PostProcess ====================
+	Post Template: `Got zxid <*> expected <*>`
+	Post Template: `Got zxid <*> expected <*>`
+	Post Template: `Got zxid <*> expected <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Got zxid <*> expected <*>
+[UpdateBucket] Logs: This iter found: 28, total: 73606/74273, remain: 667. 
+[UpdateBucket] Buckets: Checked 3 ([11, 12, 13]), Parent Bucket size: 83 -> 55, remain buckets: 16
+Update Success: Time for one update logs: 0.006383180618286133, template `Got zxid <*> expected <*>`
+========================================================================================
+
+
+Iteration 44
+Sample 3 from current logs bucket: ID: 18, Len: 7, Bucket Size: 77, Total Buckets: 35
+Sampling from 29 logs, Sim Level: 2, MaxSim to anchor: 0.7500. Anchor: `Getting a diff from the leader 0x0`, MaxSim Log: `Getting a diff from the leader 0x100001546`.
+	============  Query  ====================
+	Log[1]: `Getting a diff from the leader 0x0`
+	Log[2]: `Getting a diff from the leader 0x900000007`
+	Log[3]: `Getting a diff from the leader 0xc00000001`
+total_query_times = 45
+total_tokens_consumed = 25159
+	============ Response ====================
+LogTemplate[1]: `Getting a diff from the leader {leader_hex}`
+	============ PostProcess ====================
+	Post Template: `Getting a diff from the leader <*>`
+	Post Template: `Getting a diff from the leader <*>`
+	Post Template: `Getting a diff from the leader <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Getting a diff from the leader <*>
+[UpdateBucket] Logs: This iter found: 28, total: 73634/74273, remain: 639. 
+[UpdateBucket] Buckets: Checked 3 ([16, 17, 18]), Parent Bucket size: 77 -> 49, remain buckets: 16
+Update Success: Time for one update logs: 0.007969141006469727, template `Getting a diff from the leader <*>`
+========================================================================================
+
+
+Iteration 45
+Sample 3 from current logs bucket: ID: 10, Len: 4, Bucket Size: 65, Total Buckets: 35
+Sampling from 18 logs, Sim Level: 1, MaxSim to anchor: 0.3333. Anchor: `Snapshotting: 0x0 to /var/lib/zookeeper/version-2/snapshot.0`, MaxSim Log: `Snapshotting: 0x100001546 to /var/lib/zookeeper/version-2/snapshot.100001546`.
+	============  Query  ====================
+	Log[1]: `Snapshotting: 0x0 to /var/lib/zookeeper/version-2/snapshot.0`
+total_query_times = 46
+total_tokens_consumed = 25699
+	============ Response ====================
+LogTemplate[1]: `Snapshotting: {hex_value} to {file}`
+	============ PostProcess ====================
+	Post Template: `Snapshotting: <*> to <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Snapshotting: <*> to <*>
+[UpdateBucket] Logs: This iter found: 65, total: 73699/74273, remain: 574. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 101 -> 36, remain buckets: 15
+Update Success: Time for one update logs: 0.011394023895263672, template `Snapshotting: <*> to <*>`
+========================================================================================
+
+
+Iteration 46
+Sample 3 from current logs bucket: ID: 3, Len: 2, Bucket Size: 62, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `shutting down`
+total_query_times = 47
+total_tokens_consumed = 26236
+	============ Response ====================
+LogTemplate[1]: `shutting down`
+
+Note: Since only one log is provided and it appears to be a complete, static message without any dynamic variables, I've returned the log as-is.
+	============ PostProcess ====================
+	Post Template: `shutting down`
+	============ Aggregate ====================
+	Aggregated Template:  shutting down
+[UpdateBucket] Logs: This iter found: 13, total: 73712/74273, remain: 561. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 62 -> 49, remain buckets: 15
+[TemplateDB] Try Merge: `shutting down` | `Shutting down`
+[TemplateDB] Reject Merge, Remain Template: `shutting down`
+Update Success: Time for one update logs: 0.0017240047454833984, template `shutting down`
+========================================================================================
+
+
+Iteration 47
+Sample 1 from current logs bucket: ID: 31, Len: 16, Bucket Size: 61, Total Buckets: 35
+Sampling from 21 logs, Sim Level: 6, MaxSim to anchor: 0.8125. Anchor: `Notification: 2 (n.leader), 0x0 (n.zxid), 0x1 (n.round), LEADING (n.state), 2 (n.sid), 0x0 (n.peerEPoch), LOOKING (my state)`, MaxSim Log: `Notification: 2 (n.leader), 0x0 (n.zxid), 0x1 (n.round), FOLLOWING (n.state), 3 (n.sid), 0x0 (n.peerEPoch), LOOKING (my state)`.
+	============  Query  ====================
+	Log[1]: `Notification: 2 (n.leader), 0x0 (n.zxid), 0x1 (n.round), LEADING (n.state), 2 (n.sid), 0x0 (n.peerEPoch), LOOKING (my state)`
+	Log[2]: `Notification: 2 (n.leader), 0x50000062e (n.zxid), 0x2 (n.round), FOLLOWING (n.state), 1 (n.sid), 0x6 (n.peerEPoch), LOOKING (my state)`
+	Log[3]: `Notification: 3 (n.leader), 0xd0000001b (n.zxid), 0x3 (n.round), FOLLOWING (n.state), 1 (n.sid), 0xe (n.peerEPoch), LOOKING (my state)`
+total_query_times = 48
+total_tokens_consumed = 27208
+	============ Response ====================
+LogTemplate[1]: `Notification: {n.leader} (n.leader), {n.zxid} (n.zxid), {n.round} (n.round), {n.state} (n.state), {n.sid} (n.sid), {n.peerEPoch} (n.peerEPoch), LOOKING (my state)`
+LogTemplate[2]: `Notification: {n.leader} (n.leader), {n.zxid} (n.zxid), {n.round} (n.round), {n.state} (n.state), {n.sid} (n.sid), {n.peerEPoch} (n.peerEPoch), LOOKING (my state)`
+LogTemplate[3]: `Notification: {n.leader} (n.leader), {n.zxid} (n.zxid), {n.round} (n.round), {n.state} (n.state), {n.sid} (n.sid), {n.peerEPoch} (n.peerEPoch), LOOKING (my state)`
+	============ PostProcess ====================
+	Post Template: `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), LOOKING (my state)`
+	Post Template: `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), LOOKING (my state)`
+	Post Template: `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), LOOKING (my state)`
+	============ Aggregate ====================
+	Aggregated Template:  Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), LOOKING (my state)
+[UpdateBucket] Logs: This iter found: 61, total: 73773/74273, remain: 500. 
+[UpdateBucket] Buckets: Checked 2 ([31, 32]), Parent Bucket size: 113 -> 52, remain buckets: 14
+[TemplateDB] Try Merge: `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), LOOKING (my state)` | `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), LOOKING (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)`
+	Post Template: `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)`
+[TemplateDB] Merged: -> `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)`
+[TemplateBaseUpdate] Update previous logs with merged template, succeed/all: 457/457, in child Bucket [31, 32]
+[UpdateBucket] Logs: This iter found: 48, total: 73821/74273, remain: 452. 
+[UpdateBucket] Buckets: Checked 2 ([31, 32]), Parent Bucket size: 52 -> 4, remain buckets: 14
+[TemplateDB] Update Indexes: 457 -> 505 for `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)`
+[TemplateBaseUpdate] Match unparsed logs 48 with new template `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)`
+Update Success: Time for one update logs: 0.026447772979736328, template `Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), LOOKING (my state)`
+========================================================================================
+
+
+Iteration 48
+Sample 3 from current logs bucket: ID: 29, Len: 13, Bucket Size: 57, Total Buckets: 35
+Sampling from 7 logs failed
+	============  Query  ====================
+	Log[1]: `Created server with tickTime 2000 minSessionTimeout 4000 maxSessionTimeout 40000 datadir /var/lib/zookeeper/version-2 snapdir /var/lib/zookeeper/version-2`
+total_query_times = 49
+total_tokens_consumed = 27840
+	============ Response ====================
+LogTemplate[1]: `Created server with tickTime {number} minSessionTimeout {number} maxSessionTimeout {number} datadir {directory} snapdir {directory}`
+
+Explanation:
+- `2000`, `4000`, `40000` are recognized as {number} variables
+- `/var/lib/zookeeper/version-2` is recognized as {directory} for both datadir and snapdir
+	============ PostProcess ====================
+	Post Template: `Created server with tickTime <*> minSessionTimeout <*> maxSessionTimeout <*> datadir <*> snapdir <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Created server with tickTime <*> minSessionTimeout <*> maxSessionTimeout <*> datadir <*> snapdir <*>
+[UpdateBucket] Logs: This iter found: 49, total: 73870/74273, remain: 403. 
+[UpdateBucket] Buckets: Checked 1 ([29]), Parent Bucket size: 57 -> 8, remain buckets: 14
+Update Success: Time for one update logs: 0.004080057144165039, template `Created server with tickTime <*> minSessionTimeout <*> maxSessionTimeout <*> datadir <*> snapdir <*>`
+========================================================================================
+
+
+Iteration 49
+Sample 3 from current logs bucket: ID: 13, Len: 5, Bucket Size: 55, Total Buckets: 35
+Sampling from 9 logs, Sim Level: 1, MaxSim to anchor: 0.6667. Anchor: `Creating new log file: log.100000001`, MaxSim Log: `Creating new log file: log.100001547`.
+	============  Query  ====================
+	Log[1]: `Creating new log file: log.100000001`
+	Log[2]: `Creating new log file: log.d00000001`
+	Log[3]: `Creating new log file: log.300000001`
+total_query_times = 50
+total_tokens_consumed = 28394
+	============ Response ====================
+LogTemplate[1]: `Creating new log file: log.{file_id}`
+	============ PostProcess ====================
+	Post Template: `Creating new log file: log.<*>`
+	Post Template: `Creating new log file: log.<*>`
+	Post Template: `Creating new log file: log.<*>`
+	============ Aggregate ====================
+	Aggregated Template:  Creating new log file: log.<*>
+[UpdateBucket] Logs: This iter found: 25, total: 73895/74273, remain: 378. 
+[UpdateBucket] Buckets: Checked 3 ([11, 12, 13]), Parent Bucket size: 55 -> 30, remain buckets: 14
+Update Success: Time for one update logs: 0.004427909851074219, template `Creating new log file: log.<*>`
+========================================================================================
+
+
+Iteration 50
+Sample 3 from current logs bucket: ID: 0, Len: 1, Bucket Size: 49, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `FOLLOWING`
+total_query_times = 51
+total_tokens_consumed = 28923
+	============ Response ====================
+LogTemplate[1]: `FOLLOWING`
+
+Note: Since only one log is provided and it doesn't contain any obvious dynamic variables, I'll keep it as-is.
+	============ PostProcess ====================
+	Post Template: `FOLLOWING`
+	============ Aggregate ====================
+	Aggregated Template:  FOLLOWING
+[UpdateBucket] Logs: This iter found: 34, total: 73929/74273, remain: 344. 
+[UpdateBucket] Buckets: Checked 1 ([0]), Parent Bucket size: 49 -> 15, remain buckets: 14
+Update Success: Time for one update logs: 0.0017118453979492188, template `FOLLOWING`
+========================================================================================
+
+
+Iteration 51
+Sample 1 from current logs bucket: ID: 3, Len: 2, Bucket Size: 49, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `SyncRequestProcessor exited!`
+total_query_times = 52
+total_tokens_consumed = 29455
+	============ Response ====================
+LogTemplate[1]: `SyncRequestProcessor exited!`
+
+Note: Since there are no dynamic variables in this single log message, the template remains unchanged.
+	============ PostProcess ====================
+	Post Template: `SyncRequestProcessor exited!`
+	============ Aggregate ====================
+	Aggregated Template:  SyncRequestProcessor exited!
+[UpdateBucket] Logs: This iter found: 13, total: 73942/74273, remain: 331. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 49 -> 36, remain buckets: 14
+Update Success: Time for one update logs: 0.007737159729003906, template `SyncRequestProcessor exited!`
+========================================================================================
+
+
+Iteration 52
+Sample 1 from current logs bucket: ID: 18, Len: 7, Bucket Size: 49, Total Buckets: 35
+Sampling from 25 logs, Sim Level: 2, MaxSim to anchor: 0.7143. Anchor: `Follower sid: 2 : info : org.apache.zookeeper.server.quorum.QuorumPeer$QuorumServer@9317ccb`, MaxSim Log: `Follower sid: 2 : info : org.apache.zookeeper.server.quorum.QuorumPeer$QuorumServer@4e6dd138`.
+	============  Query  ====================
+	Log[1]: `Follower sid: 2 : info : org.apache.zookeeper.server.quorum.QuorumPeer$QuorumServer@9317ccb`
+	Log[2]: `Follower sid: 3 : info : org.apache.zookeeper.server.quorum.QuorumPeer$QuorumServer@4916f944`
+	Log[3]: `Follower sid: 3 : info : org.apache.zookeeper.server.quorum.QuorumPeer$QuorumServer@1fdb5fac`
+total_query_times = 53
+total_tokens_consumed = 30141
+	============ Response ====================
+LogTemplate[1]: `Follower sid: {sid} : info : {api}`
+LogTemplate[2]: `Follower sid: {sid} : info : {api}`
+LogTemplate[3]: `Follower sid: {sid} : info : {api}`
+	============ PostProcess ====================
+	Post Template: `Follower sid: <*> : info : <*>`
+	Post Template: `Follower sid: <*> : info : <*>`
+	Post Template: `Follower sid: <*> : info : <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Follower sid: <*> : info : <*>
+[UpdateBucket] Logs: This iter found: 34, total: 73976/74273, remain: 297. 
+[UpdateBucket] Buckets: Checked 3 ([16, 17, 18]), Parent Bucket size: 49 -> 15, remain buckets: 14
+Update Success: Time for one update logs: 0.008717060089111328, template `Follower sid: <*> : info : <*>`
+========================================================================================
+
+
+Iteration 53
+Sample 3 from current logs bucket: ID: 4, Len: 3, Bucket Size: 43, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `FollowerRequestProcessor exited loop!`
+total_query_times = 54
+total_tokens_consumed = 30679
+	============ Response ====================
+LogTemplate[1]: `FollowerRequestProcessor exited loop!`
+
+Note: Since there's only one log message and no dynamic variables are apparent, the template remains unchanged.
+	============ PostProcess ====================
+	Post Template: `FollowerRequestProcessor exited loop!`
+	============ Aggregate ====================
+	Aggregated Template:  FollowerRequestProcessor exited loop!
+[UpdateBucket] Logs: This iter found: 11, total: 73987/74273, remain: 286. 
+[UpdateBucket] Buckets: Checked 1 ([4]), Parent Bucket size: 43 -> 32, remain buckets: 14
+Update Success: Time for one update logs: 0.003726959228515625, template `FollowerRequestProcessor exited loop!`
+========================================================================================
+
+
+Iteration 54
+Sample 1 from current logs bucket: ID: 3, Len: 2, Bucket Size: 36, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Sending DIFF`
+total_query_times = 55
+total_tokens_consumed = 31212
+	============ Response ====================
+LogTemplate[1]: `Sending DIFF`
+
+Note: Since there's only one log message and no dynamic variables are apparent, the template remains the same as the original log.
+	============ PostProcess ====================
+	Post Template: `Sending DIFF`
+	============ Aggregate ====================
+	Aggregated Template:  Sending DIFF
+[UpdateBucket] Logs: This iter found: 28, total: 74015/74273, remain: 258. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 36 -> 8, remain buckets: 14
+Update Success: Time for one update logs: 0.0033922195434570312, template `Sending DIFF`
+========================================================================================
+
+
+Iteration 55
+Sample 1 from current logs bucket: ID: 9, Len: 4, Bucket Size: 36, Total Buckets: 35
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `initLimit set to 10`
+total_query_times = 56
+total_tokens_consumed = 31722
+	============ Response ====================
+LogTemplate[1]: `initLimit set to {limit}`
+	============ PostProcess ====================
+	Post Template: `initLimit set to <*>`
+	============ Aggregate ====================
+	Aggregated Template:  initLimit set to <*>
+[UpdateBucket] Logs: This iter found: 36, total: 74051/74273, remain: 222. 
+[UpdateBucket] Buckets: Checked 6 ([5, 6, 7, 8, 9, 10]), Parent Bucket size: 36 -> 0, remain buckets: 13
+[TemplateDB] Try Merge: `initLimit set to <*>` | `autopurge.snapRetainCount set to <*>`
+[TemplateDB] Reject Merge, Remain Template: `initLimit set to <*>`
+Update Success: Time for one update logs: 0.006342887878417969, template `initLimit set to <*>`
+========================================================================================
+
+
+Iteration 56
+Sample 3 from current logs bucket: ID: 21, Len: 8, Bucket Size: 36, Total Buckets: 35
+Sampling from 29 logs, Sim Level: 4, MaxSim to anchor: 0.7778. Anchor: `Synchronizing with Follower sid: 2 maxCommittedLog=0x0 minCommittedLog=0x0 peerLastZxid=0x100001564`, MaxSim Log: `Synchronizing with Follower sid: 3 maxCommittedLog=0x0 minCommittedLog=0x0 peerLastZxid=0x100001564`.
+	============  Query  ====================
+	Log[1]: `Synchronizing with Follower sid: 2 maxCommittedLog=0x0 minCommittedLog=0x0 peerLastZxid=0x100001564`
+	Log[2]: `Synchronizing with Follower sid: 1 maxCommittedLog=0x0 minCommittedLog=0x0 peerLastZxid=0x50000062e`
+	Log[3]: `Synchronizing with Follower sid: 3 maxCommittedLog=0x0 minCommittedLog=0x0 peerLastZxid=0x0`
+total_query_times = 57
+total_tokens_consumed = 32407
+	============ Response ====================
+LogTemplate[1]: `Synchronizing with Follower sid: {sid} maxCommittedLog=0x0 minCommittedLog=0x0 peerLastZxid={zxid}`
+	============ PostProcess ====================
+	Post Template: `Synchronizing with Follower sid: <*> maxCommittedLog=<*> minCommittedLog=<*> peerLastZxid=<*>`
+	Post Template: `Synchronizing with Follower sid: <*> maxCommittedLog=<*> minCommittedLog=<*> peerLastZxid=<*>`
+	Post Template: `Synchronizing with Follower sid: <*> maxCommittedLog=<*> minCommittedLog=<*> peerLastZxid=<*>`
+	============ Aggregate ====================
+	Aggregated Template:  Synchronizing with Follower sid: <*> maxCommittedLog=<*> minCommittedLog=<*> peerLastZxid=<*>
+[UpdateBucket] Logs: This iter found: 34, total: 74085/74273, remain: 188. 
+[UpdateBucket] Buckets: Checked 3 ([19, 20, 21]), Parent Bucket size: 36 -> 2, remain buckets: 13
+Update Success: Time for one update logs: 0.002245187759399414, template `Synchronizing with Follower sid: <*> maxCommittedLog=<*> minCommittedLog=<*> peerLastZxid=<*>`
+========================================================================================
+
+
+Iteration 57
+Sample 3 from current logs bucket: ID: 4, Len: 3, Bucket Size: 32, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `CommitProcessor exited loop!`
+total_query_times = 58
+total_tokens_consumed = 32944
+	============ Response ====================
+LogTemplate[1]: `CommitProcessor exited loop!`
+
+Note: Since there are no dynamic variables in this single log message, the template remains the same as the original log.
+	============ PostProcess ====================
+	Post Template: `CommitProcessor exited loop!`
+	============ Aggregate ====================
+	Aggregated Template:  CommitProcessor exited loop!
+[UpdateBucket] Logs: This iter found: 13, total: 74098/74273, remain: 175. 
+[UpdateBucket] Buckets: Checked 1 ([4]), Parent Bucket size: 32 -> 19, remain buckets: 13
+[TemplateDB] Try Merge: `CommitProcessor exited loop!` | `FollowerRequestProcessor exited loop!`
+[TemplateDB] Reject Merge, Remain Template: `CommitProcessor exited loop!`
+Update Success: Time for one update logs: 0.004224061965942383, template `CommitProcessor exited loop!`
+========================================================================================
+
+
+Iteration 58
+Sample 1 from current logs bucket: ID: 13, Len: 5, Bucket Size: 30, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Exception when following the leader`
+total_query_times = 59
+total_tokens_consumed = 33481
+	============ Response ====================
+LogTemplate[1]: `Exception when following the leader`
+
+Note: Since there's only one log message and no dynamic variables are apparent, I've kept the log template identical to the original log.
+	============ PostProcess ====================
+	Post Template: `Exception when following the leader`
+	============ Aggregate ====================
+	Aggregated Template:  Exception when following the leader
+[UpdateBucket] Logs: This iter found: 11, total: 74109/74273, remain: 164. 
+[UpdateBucket] Buckets: Checked 3 ([11, 12, 13]), Parent Bucket size: 30 -> 19, remain buckets: 13
+Update Success: Time for one update logs: 0.008463144302368164, template `Exception when following the leader`
+========================================================================================
+
+
+Iteration 59
+Sample 1 from current logs bucket: ID: 33, Len: 18, Bucket Size: 25, Total Buckets: 35
+Sampling from 4 logs, Sim Level: 1, MaxSim to anchor: 0.6250. Anchor: `Sending snapshot last zxid of peer is 0x100001564 zxid of leader is 0x300000000sent zxid of db as 0x300000000`, MaxSim Log: `Sending snapshot last zxid of peer is 0x0 zxid of leader is 0x100000000sent zxid of db as 0x100000000`.
+	============  Query  ====================
+	Log[1]: `Sending snapshot last zxid of peer is 0x100001564 zxid of leader is 0x300000000sent zxid of db as 0x300000000`
+	Log[2]: `Sending snapshot last zxid of peer is 0x50000062e zxid of leader is 0x700000000sent zxid of db as 0x700000000`
+	Log[3]: `Sending snapshot last zxid of peer is 0x0 zxid of leader is 0x100000000sent zxid of db as 0x100000000`
+total_query_times = 60
+total_tokens_consumed = 34262
+	============ Response ====================
+LogTemplate[1]: `Sending snapshot last zxid of peer is {zxid_peer} zxid of leader is {zxid_leader}sent zxid of db as {zxid_db}`
+LogTemplate[2]: `Sending snapshot last zxid of peer is {zxid_peer} zxid of leader is {zxid_leader}sent zxid of db as {zxid_db}`
+LogTemplate[3]: `Sending snapshot last zxid of peer is {zxid_peer} zxid of leader is {zxid_leader}sent zxid of db as {zxid_db}`
+	============ PostProcess ====================
+	Post Template: `Sending snapshot last zxid of peer is <*> zxid of leader is <*> zxid of db as <*>`
+	Post Template: `Sending snapshot last zxid of peer is <*> zxid of leader is <*> zxid of db as <*>`
+	Post Template: `Sending snapshot last zxid of peer is <*> zxid of leader is <*> zxid of db as <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Sending snapshot last zxid of peer is <*> zxid of leader is <*> zxid of db as <*>
+[UpdateBucket] Logs: This iter found: 6, total: 74115/74273, remain: 158. 
+[UpdateBucket] Buckets: Checked 1 ([33]), Parent Bucket size: 25 -> 19, remain buckets: 13
+Update Success: Time for one update logs: 0.0032949447631835938, template `Sending snapshot last zxid of peer is <*> zxid of leader is <*> zxid of db as <*>`
+========================================================================================
+
+
+Iteration 60
+Sample 3 from current logs bucket: ID: 24, Len: 10, Bucket Size: 20, Total Buckets: 35
+Sampling from 2 logs, Sim Level: 2, MaxSim to anchor: 0.8182. Anchor: `Have smaller server identifier, so dropping the connection: (2, 1)`, MaxSim Log: `Have smaller server identifier, so dropping the connection: (3, 1)`.
+	============  Query  ====================
+	Log[1]: `Have smaller server identifier, so dropping the connection: (2, 1)`
+	Log[2]: `Have smaller server identifier, so dropping the connection: (3, 1)`
+	Log[3]: `Have smaller server identifier, so dropping the connection: (3, 2)`
+total_query_times = 61
+total_tokens_consumed = 34841
+	============ Response ====================
+LogTemplate[1]: `Have smaller server identifier, so dropping the connection: ({server_id1}, {server_id2})`
+	============ PostProcess ====================
+	Post Template: `Have smaller server identifier, so dropping the connection: (<*>, <*>)`
+	Post Template: `Have smaller server identifier, so dropping the connection: (<*>, <*>)`
+	Post Template: `Have smaller server identifier, so dropping the connection: (<*>, <*>)`
+	============ Aggregate ====================
+	Aggregated Template:  Have smaller server identifier, so dropping the connection: (<*>, <*>)
+[UpdateBucket] Logs: This iter found: 20, total: 74135/74273, remain: 138. 
+[UpdateBucket] Buckets: Checked 2 ([23, 24]), Parent Bucket size: 20 -> 0, remain buckets: 12
+Update Success: Time for one update logs: 0.0020008087158203125, template `Have smaller server identifier, so dropping the connection: (<*>, <*>)`
+========================================================================================
+
+
+Iteration 61
+Sample 3 from current logs bucket: ID: 4, Len: 3, Bucket Size: 19, Total Buckets: 35
+Sampling from 3 logs failed
+	============  Query  ====================
+	Log[1]: `First is 0x0`
+total_query_times = 62
+total_tokens_consumed = 35351
+	============ Response ====================
+LogTemplate[1]: `First is {hex_value}`
+	============ PostProcess ====================
+	Post Template: `First is <*>`
+	============ Aggregate ====================
+	Aggregated Template:  First is <*>
+[UpdateBucket] Logs: This iter found: 15, total: 74150/74273, remain: 123. 
+[UpdateBucket] Buckets: Checked 1 ([4]), Parent Bucket size: 19 -> 4, remain buckets: 12
+Update Success: Time for one update logs: 0.001068115234375, template `First is <*>`
+========================================================================================
+
+
+Iteration 62
+Sample 3 from current logs bucket: ID: 13, Len: 5, Bucket Size: 19, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `shutdown of request processor complete`
+total_query_times = 63
+total_tokens_consumed = 35884
+	============ Response ====================
+LogTemplate[1]: `shutdown of request processor complete`
+
+Note: Since there are no dynamic variables in this single log message, the template remains the same as the original log.
+	============ PostProcess ====================
+	Post Template: `shutdown of request processor complete`
+	============ Aggregate ====================
+	Aggregated Template:  shutdown of request processor complete
+[UpdateBucket] Logs: This iter found: 13, total: 74163/74273, remain: 110. 
+[UpdateBucket] Buckets: Checked 3 ([11, 12, 13]), Parent Bucket size: 19 -> 6, remain buckets: 12
+Update Success: Time for one update logs: 0.005244016647338867, template `shutdown of request processor complete`
+========================================================================================
+
+
+Iteration 63
+Sample 1 from current logs bucket: ID: 33, Len: 18, Bucket Size: 19, Total Buckets: 35
+Sampling from 18 logs, Sim Level: 3, MaxSim to anchor: 0.7143. Anchor: `Got user-level KeeperException when processing sessionid:0x24ed93119420001 type:create cxid:0x55b8baff zxid:0x100000006 txntype:-1 reqpath:n/a Error Path:/home Error:KeeperErrorCode = NodeExists for /home`, MaxSim Log: `Got user-level KeeperException when processing sessionid:0x34ed93485090000 type:create cxid:0x55b8bb06 zxid:0x100000007 txntype:-1 reqpath:n/a Error Path:/home Error:KeeperErrorCode = NodeExists for /home`.
+	============  Query  ====================
+	Log[1]: `Got user-level KeeperException when processing sessionid:0x24ed93119420001 type:create cxid:0x55b8baff zxid:0x100000006 txntype:-1 reqpath:n/a Error Path:/home Error:KeeperErrorCode = NodeExists for /home`
+	Log[2]: `Got user-level KeeperException when processing sessionid:0x34ed93485090000 type:create cxid:0x55b8bb0a zxid:0x10000000b txntype:-1 reqpath:n/a Error Path:/home/curi Error:KeeperErrorCode = NodeExists for /home/curi`
+	Log[3]: `Got user-level KeeperException when processing sessionid:0x34ed93485090001 type:create cxid:0x55b8bb0f zxid:0x100000010 txntype:-1 reqpath:n/a Error Path:/home/curi/.zookeeper Error:KeeperErrorCode = NodeExists for /home/curi/.zookeeper`
+total_query_times = 64
+total_tokens_consumed = 36869
+	============ Response ====================
+LogTemplate[1]: `Got user-level KeeperException when processing sessionid:{session_id} type:create cxid:{cxid} zxid:{zxid} txntype:-1 reqpath:n/a Error Path:{error_path} Error:KeeperErrorCode = NodeExists for {node_path}`
+LogTemplate[2]: `Got user-level KeeperException when processing sessionid:{session_id} type:create cxid:{cxid} zxid:{zxid} txntype:-1 reqpath:n/a Error Path:{error_path} Error:KeeperErrorCode = NodeExists for {node_path}`
+LogTemplate[3]: `Got user-level KeeperException when processing sessionid:{session_id} type:create cxid:{cxid} zxid:{zxid} txntype:-1 reqpath:n/a Error Path:{error_path} Error:KeeperErrorCode = NodeExists for {node_path}`
+	============ PostProcess ====================
+	Post Template: `Got user-level KeeperException when processing sessionid:<*> type:create cxid:<*> zxid:<*> txntype:-<*> reqpath:n/a Error Path:<*> Error:KeeperErrorCode = NodeExists for <*>`
+	Post Template: `Got user-level KeeperException when processing sessionid:<*> type:create cxid:<*> zxid:<*> txntype:-<*> reqpath:n/a Error Path:<*> Error:KeeperErrorCode = NodeExists for <*>`
+	Post Template: `Got user-level KeeperException when processing sessionid:<*> type:create cxid:<*> zxid:<*> txntype:-<*> reqpath:n/a Error Path:<*> Error:KeeperErrorCode = NodeExists for <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Got user-level KeeperException when processing sessionid:<*> type:create cxid:<*> zxid:<*> txntype:-<*> reqpath:n/a Error Path:<*> Error:KeeperErrorCode = NodeExists for <*>
+[UpdateBucket] Logs: This iter found: 19, total: 74182/74273, remain: 91. 
+[UpdateBucket] Buckets: Checked 1 ([33]), Parent Bucket size: 19 -> 0, remain buckets: 11
+Update Success: Time for one update logs: 0.0016739368438720703, template `Got user-level KeeperException when processing sessionid:<*> type:create cxid:<*> zxid:<*> txntype:-<*> reqpath:n/a Error Path:<*> Error:KeeperErrorCode = NodeExists for <*>`
+========================================================================================
+
+
+Iteration 64
+Sample 3 from current logs bucket: ID: 0, Len: 1, Bucket Size: 15, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `LEADING`
+total_query_times = 65
+total_tokens_consumed = 37420
+	============ Response ====================
+LogTemplate[1]: `{status}`
+
+Note: Since only one log is provided and "LEADING" appears to be a specific status, I've marked it as a {status} variable. However, if more context or similar logs are provided, I might adjust the interpretation.
+	============ PostProcess ====================
+Get a too general template. Error.
+	============ Aggregate ====================
+	Aggregated Template:  
+Update failed: Validate template `` failed. Retry query
+Update failed. Retry 0 times when updating is not successful
+Sample 1 from current logs bucket: ID: 0, Len: 1, Bucket Size: 15, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `LEADING`
+total_query_times = 66
+total_tokens_consumed = 37965
+	============ Response ====================
+LogTemplate[1]: `{status}`
+
+Note: With only one log message, I've converted the entire log to a variable since there's no clear static context. If more logs are provided, I can refine the template based on comparative analysis.
+	============ PostProcess ====================
+Get a too general template. Error.
+	============ Aggregate ====================
+	Aggregated Template:  
+Update failed: Validate template `` failed. Retry query
+Update failed. Retry 1 times when updating is not successful
+Sample 1 from current logs bucket: ID: 0, Len: 1, Bucket Size: 15, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `LEADING`
+total_query_times = 67
+total_tokens_consumed = 38527
+	============ Response ====================
+LogTemplate[1]: `{status}`
+
+Explanation:
+- Since only one log is provided, and it appears to be a single word status/state indicator, I've marked it as a {status} variable.
+- Per the requirements, without multiple logs to compare or context, I treat it as a potential dynamic variable.
+	============ PostProcess ====================
+Get a too general template. Error.
+	============ Aggregate ====================
+	Aggregated Template:  
+Update failed: Validate template `` failed. Retry query
+Update failed. Retry 2 times failed. Try to get a compromise response
+	Post Template: `LEADING`
+[UpdateBucket] Logs: This iter found: 15, total: 74197/74273, remain: 76. 
+[UpdateBucket] Buckets: Checked 1 ([0]), Parent Bucket size: 15 -> 0, remain buckets: 10
+Update Success: Time for one update logs: 0.0030379295349121094, template `LEADING`
+========================================================================================
+
+
+Iteration 65
+Sample 1 from current logs bucket: ID: 18, Len: 7, Bucket Size: 15, Total Buckets: 35
+Sampling from 14 logs, Sim Level: 1, MaxSim to anchor: 0.7500. Anchor: `Commiting zxid 0x300000000 from <*> not first!`, MaxSim Log: `Commiting zxid 0x100000000 from <*> not first!`.
+	============  Query  ====================
+	Log[1]: `Commiting zxid 0x300000000 from <*> not first!`
+	Log[2]: `Commiting zxid 0x100000000 from <*> not first!`
+	Log[3]: `Commiting zxid 0x400000000 from <*> not first!`
+total_query_times = 68
+total_tokens_consumed = 39117
+	============ Response ====================
+LogTemplate[1]: `Commiting zxid {zxid} from <*> not first!`
+	============ PostProcess ====================
+	Post Template: `Commiting zxid <*> from <*> not first!`
+	Post Template: `Commiting zxid <*> from <*> not first!`
+	Post Template: `Commiting zxid <*> from <*> not first!`
+	============ Aggregate ====================
+	Aggregated Template:  Commiting zxid <*> from <*> not first!
+[UpdateBucket] Logs: This iter found: 15, total: 74212/74273, remain: 61. 
+[UpdateBucket] Buckets: Checked 3 ([16, 17, 18]), Parent Bucket size: 15 -> 0, remain buckets: 9
+Update Success: Time for one update logs: 0.006028890609741211, template `Commiting zxid <*> from <*> not first!`
+========================================================================================
+
+
+Iteration 66
+Sample 3 from current logs bucket: ID: 28, Len: 12, Bucket Size: 15, Total Buckets: 35
+Sampling from 14 logs, Sim Level: 1, MaxSim to anchor: 0.8462. Anchor: `Have quorum of supporters; starting up and setting last processed zxid: 0x300000000`, MaxSim Log: `Have quorum of supporters; starting up and setting last processed zxid: 0x100000000`.
+	============  Query  ====================
+	Log[1]: `Have quorum of supporters; starting up and setting last processed zxid: 0x300000000`
+	Log[2]: `Have quorum of supporters; starting up and setting last processed zxid: 0x700000000`
+	Log[3]: `Have quorum of supporters; starting up and setting last processed zxid: 0x400000000`
+total_query_times = 69
+total_tokens_consumed = 39771
+	============ Response ====================
+LogTemplate[1]: `Have quorum of supporters; starting up and setting last processed zxid: {zxid}`
+LogTemplate[2]: `Have quorum of supporters; starting up and setting last processed zxid: {zxid}`
+LogTemplate[3]: `Have quorum of supporters; starting up and setting last processed zxid: {zxid}`
+	============ PostProcess ====================
+	Post Template: `Have quorum of supporters; starting up and setting last processed zxid: <*>`
+	Post Template: `Have quorum of supporters; starting up and setting last processed zxid: <*>`
+	Post Template: `Have quorum of supporters; starting up and setting last processed zxid: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Have quorum of supporters; starting up and setting last processed zxid: <*>
+[UpdateBucket] Logs: This iter found: 15, total: 74227/74273, remain: 46. 
+[UpdateBucket] Buckets: Checked 2 ([27, 28]), Parent Bucket size: 15 -> 0, remain buckets: 8
+Update Success: Time for one update logs: 0.0060312747955322266, template `Have quorum of supporters; starting up and setting last processed zxid: <*>`
+========================================================================================
+
+
+Iteration 67
+Sample 3 from current logs bucket: ID: 3, Len: 2, Bucket Size: 8, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Sending SNAP`
+total_query_times = 70
+total_tokens_consumed = 40303
+	============ Response ====================
+LogTemplate[1]: `Sending SNAP`
+
+Note: Since there's only one log message and no dynamic variables are apparent, I've returned the log as-is.
+	============ PostProcess ====================
+	Post Template: `Sending SNAP`
+	============ Aggregate ====================
+	Aggregated Template:  Sending SNAP
+[UpdateBucket] Logs: This iter found: 6, total: 74233/74273, remain: 40. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 8 -> 2, remain buckets: 8
+[TemplateDB] Try Merge: `Sending SNAP` | `Sending DIFF`
+	Post Template: `Sending <*>`
+[TemplateDB] Merged: -> `Sending <*>`
+[TemplateBaseUpdate] Update previous logs with merged template, succeed/all: 34/34, in child Bucket [1, 2, 3]
+[UpdateBucket] Logs: This iter found: 0, total: 74233/74273, remain: 40. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 2 -> 2, remain buckets: 8
+[TemplateDB] Update Indexes: 34 -> 34 for `Sending <*>`
+[TemplateBaseUpdate] Match unparsed logs 0 with new template `Sending <*>`
+Update Success: Time for one update logs: 0.011562824249267578, template `Sending SNAP`
+========================================================================================
+
+
+Iteration 68
+Sample 1 from current logs bucket: ID: 15, Len: 6, Bucket Size: 8, Total Buckets: 35
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `Unexpected exception, tries=0, connecting to <*>`
+total_query_times = 71
+total_tokens_consumed = 40825
+	============ Response ====================
+LogTemplate[1]: `Unexpected exception, tries={tries}, connecting to <*>`
+	============ PostProcess ====================
+	Post Template: `Unexpected exception, tries=<*>, connecting to <*>`
+	============ Aggregate ====================
+	Aggregated Template:  Unexpected exception, tries=<*>, connecting to <*>
+[UpdateBucket] Logs: This iter found: 8, total: 74241/74273, remain: 32. 
+[UpdateBucket] Buckets: Checked 2 ([14, 15]), Parent Bucket size: 8 -> 0, remain buckets: 7
+Update Success: Time for one update logs: 0.007529020309448242, template `Unexpected exception, tries=<*>, connecting to <*>`
+========================================================================================
+
+
+Iteration 69
+Sample 3 from current logs bucket: ID: 29, Len: 13, Bucket Size: 8, Total Buckets: 35
+Sampling from 5 logs, Sim Level: 1, MaxSim to anchor: 0.8571. Anchor: `Exception causing close of session 0x24ed93119420016 due to java.io.IOException: Connection reset by peer`, MaxSim Log: `Exception causing close of session 0x14ed93111f20010 due to java.io.IOException: Connection reset by peer`.
+	============  Query  ====================
+	Log[1]: `Exception causing close of session 0x24ed93119420016 due to java.io.IOException: Connection reset by peer`
+	Log[2]: `Exception causing close of session 0x24ed9311942000e due to java.io.IOException: Connection reset by peer`
+	Log[3]: `Exception causing close of session 0x14ed93111f20010 due to java.io.IOException: Connection reset by peer`
+total_query_times = 72
+total_tokens_consumed = 41501
+	============ Response ====================
+LogTemplate[1]: `Exception causing close of session {session_id} due to java.io.IOException: Connection reset by peer`
+LogTemplate[2]: `Exception causing close of session {session_id} due to java.io.IOException: Connection reset by peer`
+LogTemplate[3]: `Exception causing close of session {session_id} due to java.io.IOException: Connection reset by peer`
+	============ PostProcess ====================
+	Post Template: `Exception causing close of session <*> due to java.io.IOException: Connection reset by peer`
+	Post Template: `Exception causing close of session <*> due to java.io.IOException: Connection reset by peer`
+	Post Template: `Exception causing close of session <*> due to java.io.IOException: Connection reset by peer`
+	============ Aggregate ====================
+	Aggregated Template:  Exception causing close of session <*> due to java.io.IOException: Connection reset by peer
+[UpdateBucket] Logs: This iter found: 8, total: 74249/74273, remain: 24. 
+[UpdateBucket] Buckets: Checked 1 ([29]), Parent Bucket size: 8 -> 0, remain buckets: 6
+Update Success: Time for one update logs: 0.0034401416778564453, template `Exception causing close of session <*> due to java.io.IOException: Connection reset by peer`
+========================================================================================
+
+
+Iteration 70
+Sample 3 from current logs bucket: ID: 13, Len: 5, Bucket Size: 6, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Getting a snapshot from leader`
+total_query_times = 73
+total_tokens_consumed = 42041
+	============ Response ====================
+LogTemplate[1]: `Getting a snapshot from leader`
+
+Note: Since only one log is provided and it appears to be a specific action/status message, I will not convert it to a template with variables.
+	============ PostProcess ====================
+	Post Template: `Getting a snapshot from leader`
+	============ Aggregate ====================
+	Aggregated Template:  Getting a snapshot from leader
+[UpdateBucket] Logs: This iter found: 6, total: 74255/74273, remain: 18. 
+[UpdateBucket] Buckets: Checked 3 ([11, 12, 13]), Parent Bucket size: 6 -> 0, remain buckets: 5
+Update Success: Time for one update logs: 0.004321098327636719, template `Getting a snapshot from leader`
+========================================================================================
+
+
+Iteration 71
+Sample 1 from current logs bucket: ID: 34, Len: 20, Bucket Size: 6, Total Buckets: 35
+Sampling from 1 logs, Sim Level: 1, MaxSim to anchor: 0.9048. Anchor: `currentEpoch not found! Creating with a reasonable default of 0. This should only happen when you are upgrading your installation`, MaxSim Log: `acceptedEpoch not found! Creating with a reasonable default of 0. This should only happen when you are upgrading your installation`.
+	============  Query  ====================
+	Log[1]: `currentEpoch not found! Creating with a reasonable default of 0. This should only happen when you are upgrading your installation`
+	Log[2]: `acceptedEpoch not found! Creating with a reasonable default of 0. This should only happen when you are upgrading your installation`
+total_query_times = 74
+total_tokens_consumed = 42627
+	============ Response ====================
+LogTemplate[1]: `{variable} not found! Creating with a reasonable default of 0. This should only happen when you are upgrading your installation`
+	============ PostProcess ====================
+	Post Template: `<*> not found! Creating with a reasonable default of <*> This should only happen when you are upgrading your installation`
+	Post Template: `<*> not found! Creating with a reasonable default of <*> This should only happen when you are upgrading your installation`
+	============ Aggregate ====================
+	Aggregated Template:  <*> not found! Creating with a reasonable default of <*> This should only happen when you are upgrading your installation
+[UpdateBucket] Logs: This iter found: 6, total: 74261/74273, remain: 12. 
+[UpdateBucket] Buckets: Checked 1 ([34]), Parent Bucket size: 6 -> 0, remain buckets: 4
+Update Success: Time for one update logs: 0.0044171810150146484, template `<*> not found! Creating with a reasonable default of <*> This should only happen when you are upgrading your installation`
+========================================================================================
+
+
+Iteration 72
+Sample 3 from current logs bucket: ID: 4, Len: 3, Bucket Size: 4, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `PrepRequestProcessor exited loop!`
+total_query_times = 75
+total_tokens_consumed = 43164
+	============ Response ====================
+LogTemplate[1]: `PrepRequestProcessor exited loop!`
+
+Note: Since there are no dynamic variables in this single log message, the template remains the same as the original log.
+	============ PostProcess ====================
+	Post Template: `PrepRequestProcessor exited loop!`
+	============ Aggregate ====================
+	Aggregated Template:  PrepRequestProcessor exited loop!
+[UpdateBucket] Logs: This iter found: 2, total: 74263/74273, remain: 10. 
+[UpdateBucket] Buckets: Checked 1 ([4]), Parent Bucket size: 4 -> 2, remain buckets: 4
+[TemplateDB] Try Merge: `PrepRequestProcessor exited loop!` | `FollowerRequestProcessor exited loop!`
+[TemplateDB] Reject Merge, Remain Template: `PrepRequestProcessor exited loop!`
+Update Success: Time for one update logs: 0.0009741783142089844, template `PrepRequestProcessor exited loop!`
+========================================================================================
+
+
+Iteration 73
+Sample 1 from current logs bucket: ID: 32, Len: 16, Bucket Size: 4, Total Buckets: 35
+Sampling from 1 logs, Sim Level: 1, MaxSim to anchor: 0.8667. Anchor: `Exception when using channel: for id 3 my id = 1 error = java.net.SocketException: Broken pipe`, MaxSim Log: `Exception when using channel: for id 3 my id = 2 error = java.net.SocketException: Broken pipe`.
+	============  Query  ====================
+	Log[1]: `Exception when using channel: for id 3 my id = 1 error = java.net.SocketException: Broken pipe`
+	Log[2]: `Exception when using channel: for id 3 my id = 2 error = java.net.SocketException: Broken pipe`
+total_query_times = 76
+total_tokens_consumed = 43760
+	============ Response ====================
+LogTemplate[1]: `Exception when using channel: for id {channel_id} my id = {my_id} error = java.net.SocketException: Broken pipe`
+	============ PostProcess ====================
+	Post Template: `Exception when using channel: for id <*> my id = <*> error = java.net.SocketException: Broken pipe`
+	Post Template: `Exception when using channel: for id <*> my id = <*> error = java.net.SocketException: Broken pipe`
+	============ Aggregate ====================
+	Aggregated Template:  Exception when using channel: for id <*> my id = <*> error = java.net.SocketException: Broken pipe
+[UpdateBucket] Logs: This iter found: 4, total: 74267/74273, remain: 6. 
+[UpdateBucket] Buckets: Checked 2 ([31, 32]), Parent Bucket size: 4 -> 0, remain buckets: 3
+Update Success: Time for one update logs: 0.005127906799316406, template `Exception when using channel: for id <*> my id = <*> error = java.net.SocketException: Broken pipe`
+========================================================================================
+
+
+Iteration 74
+Sample 3 from current logs bucket: ID: 3, Len: 2, Bucket Size: 2, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `Shutdown called`
+total_query_times = 77
+total_tokens_consumed = 44295
+	============ Response ====================
+LogTemplate[1]: `Shutdown called`
+
+Note: Since there's only one log message and it appears to be a static message without any dynamic variables, I've kept it exactly the same.
+	============ PostProcess ====================
+	Post Template: `Shutdown called`
+	============ Aggregate ====================
+	Aggregated Template:  Shutdown called
+[UpdateBucket] Logs: This iter found: 2, total: 74269/74273, remain: 4. 
+[UpdateBucket] Buckets: Checked 3 ([1, 2, 3]), Parent Bucket size: 2 -> 0, remain buckets: 2
+[TemplateDB] Try Merge: `Shutdown called` | `shutdown called`
+[TemplateDB] Reject Merge, Remain Template: `Shutdown called`
+Update Success: Time for one update logs: 0.005979776382446289, template `Shutdown called`
+========================================================================================
+
+
+Iteration 75
+Sample 1 from current logs bucket: ID: 4, Len: 3, Bucket Size: 2, Total Buckets: 35
+	============  Query  ====================
+	Log[1]: `SessionTrackerImpl exited loop!`
+total_query_times = 78
+total_tokens_consumed = 44834
+	============ Response ====================
+LogTemplate[1]: `SessionTrackerImpl exited loop!`
+
+Note: Since there are no dynamic variables in this single log message, the template remains the same as the original log.
+	============ PostProcess ====================
+	Post Template: `SessionTrackerImpl exited loop!`
+	============ Aggregate ====================
+	Aggregated Template:  SessionTrackerImpl exited loop!
+[UpdateBucket] Logs: This iter found: 2, total: 74271/74273, remain: 2. 
+[UpdateBucket] Buckets: Checked 1 ([4]), Parent Bucket size: 2 -> 0, remain buckets: 1
+[TemplateDB] Try Merge: `SessionTrackerImpl exited loop!` | `FollowerRequestProcessor exited loop!`
+[TemplateDB] Reject Merge, Remain Template: `SessionTrackerImpl exited loop!`
+Update Success: Time for one update logs: 0.0026161670684814453, template `SessionTrackerImpl exited loop!`
+========================================================================================
+
+
+Iteration 76
+Sample 1 from current logs bucket: ID: 21, Len: 8, Bucket Size: 2, Total Buckets: 35
+Sampling from 1 logs failed
+	============  Query  ====================
+	Log[1]: `exception while shutting down acceptor: java.net.SocketException: Socket closed`
+total_query_times = 79
+total_tokens_consumed = 45392
+	============ Response ====================
+LogTemplate[1]: `exception while shutting down acceptor: {exception}`
+
+Note: In this case, the entire exception details are treated as a single dynamic variable because it represents a specific runtime condition, not a generic variable type.
+	============ PostProcess ====================
+	Post Template: `exception while shutting down acceptor: <*>`
+	============ Aggregate ====================
+	Aggregated Template:  exception while shutting down acceptor: <*>
+[UpdateBucket] Logs: This iter found: 2, total: 74273/74273, remain: 0. 
+[UpdateBucket] Buckets: Checked 3 ([19, 20, 21]), Parent Bucket size: 2 -> 0, remain buckets: 0
+Update Success: Time for one update logs: 0.0055048465728759766, template `exception while shutting down acceptor: <*>`
+========================================================================================
+
+
+Total parsingg time: 139.8563723564148 seconds
+Total query time: 132.56370282173157 seconds, 79 queries
+Avg. query time: 1.678021342297698 seconds
+Total pure match time: 7.2926695346832275 seconds
+
+=== Evaluation on Zookeeper ===
+Evaluate parsing result: ./saved_results/LUNAR-single/Zookeeper/Zookeeper_full.log_structured.csv
+Start compute grouping accuracy
+  0%|          | 0/89 [00:00<?, ?it/s] 72%|███████▏  | 64/89 [00:00<00:00, 631.39it/s]100%|██████████| 89/89 [00:00<00:00, 641.10it/s]
+Grouping_Accuracy (GA): 0.9920, FGA: 0.8466,
+Grouping Accuracy calculation done. [Time taken: 0.165]
+Parsing_Accuracy (PA): 0.8504
+Parsing Accuracy calculation done. [Time taken: 0.004]
+  0%|          | 0/74 [00:00<?, ?it/s]100%|██████████| 74/74 [00:00<00:00, 17568.26it/s]
+1-num-49, {'LEADING - LEADER ELECTION TOOK - <*>', 'FOLLOWING - LEADER ELECTION TOOK - <*>'} | {'<*> - LEADER ELECTION TOOK - <*>'}
+2-num-6, {'acceptedEpoch not found! Creating with a reasonable default of <*> This should only happen when you are upgrading your installation', 'currentEpoch not found! Creating with a reasonable default of <*> This should only happen when you are upgrading your installation'} | {'<*> not found! Creating with a reasonable default of <*> This should only happen when you are upgrading your installation'}
+3-num-72, {'minSessionTimeout set to <*>', 'maxSessionTimeout set to <*>'} | {'<*> set to -<*>'}
+4-num-10388, {'Connection broken for id <*> my id = <*> error =<*>'} | {'Connection broken for id <*> my id = <*> error ='}
+5-num-25, {'Creating new log file: <*>'} | {'Creating new log file: log.<*>'}
+6-num-19, {'Got user-level KeeperException when processing sessionid:<*> type:<*> cxid:<*> zxid:<*> txntype:<*> reqpath:<*> Error Path:<*> Error:KeeperErrorCode = <*> for <*>'} | {'Got user-level KeeperException when processing sessionid:<*> type:create cxid:<*> zxid:<*> txntype:-<*> reqpath:n/a Error Path:<*> Error:KeeperErrorCode = NodeExists for <*>'}
+7-num-49, {'New election. My id = <*> proposed <*>'} | {'New election. My id = <*> proposed zxid=<*>'}
+8-num-34, {'Sending SNAP', 'Sending DIFF'} | {'Sending <*>'}
+9-num-432, {'Server environment:user.dir=<*>', 'Server environment:user.name=<*>', 'Server environment:user.home=<*>', 'Server environment:os.version=<*>', 'Server environment:java.version=<*>', 'Server environment:host.name=<*>', 'Server environment:java.compiler=<*>', 'Server environment:java.home=<*>', 'Server environment:java.io.tmpdir=<*>', 'Server environment:os.arch=<*>', 'Server environment:java.class.path=<*>', 'Server environment:os.name=<*>'} | {'Server environment:<*>=<*>'}
+10-num-36, {'Server environment:zookeeper.version=<*>, built on <*> GMT'} | {'Server environment:zookeeper.version=<*>, built on <*>'}
+11-num-2, {'exception while shutting down acceptor: java.net.SocketException: Socket closed'} | {'exception while shutting down acceptor: <*>'}
+PTA: 0.8514, RTA: 0.7079 FTA: 0.7730
+Identify : 74, Groundtruth : 89
+Template-level accuracy calculation done. [Time taken: 0.017]
+Finish parsing logs: Zookeeper
+Output dir: ./saved_results/LUNAR-single

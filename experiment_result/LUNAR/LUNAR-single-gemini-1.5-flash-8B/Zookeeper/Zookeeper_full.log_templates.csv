@@ -1,0 +1,77 @@
+EventId,EventTemplate
+E1,Reading configuration from: <*>
+E2,Defaulting to majority quorums
+E3,autopurge.snapRetainCount set to <*>
+E4,autopurge.purgeInterval set to <*>
+E5,Purge task is not scheduled.
+E6,Starting quorum peer
+E7,binding to port <*>
+E8,tickTime set to <*>
+E9,minSessionTimeout set to <*>
+E10,maxSessionTimeout set to <*>
+E11,initLimit set to <*>
+E12,currentEpoch not found! Creating with a reasonable default of <*> This should only happen when you are upgrading your installation
+E13,acceptedEpoch not found! Creating with a reasonable default of <*> This should only happen when you are upgrading your installation
+E14,My election bind port: <*>
+E15,LOOKING
+E16,New election. My id = <*> proposed zxid=<*>
+E17,"Notification: <*> (n.leader), <*> (n.zxid), <*> (n.round), <*> (n.state), <*> (n.sid), <*> (n.peerEPoch), <*> (my state)"
+E18,Cannot open channel to <*> at election address <*>
+E19,Notification time out: <*>
+E20,Received connection request <*>
+E21,FOLLOWING
+E22,TCP NoDelay set to: <*>
+E23,"Server environment:zookeeper.version=<*>, built on <*>"
+E24,Server environment:<*>=<*>
+E25,Server environment:java.vendor=<*>
+E26,Created server with tickTime <*> minSessionTimeout <*> maxSessionTimeout <*> datadir <*> snapdir <*>
+E27,<*> - LEADER ELECTION TOOK - <*>
+E28,Getting a diff from the leader <*>
+E29,Snapshotting: <*> to <*>/snapshot.<*>
+E30,Connection broken for id <*> my id = <*> error =
+E31,Interrupting SendWorker
+E32,Interrupted while waiting for message on queue
+E33,Send worker leaving thread
+E34,Got zxid <*> expected <*>
+E35,Creating new log file: log.<*>
+E36,Accepted socket connection from <*>
+E37,Connection request from <*>; will be dropped if server is in r-o mode
+E38,Client attempting to establish new session at <*>
+E39,Established session <*> with negotiated timeout <*> for client <*>
+E40,caught end of stream exception
+E41,Closed socket connection for client <*> which had sessionid <*>
+E42,Revalidating client: <*>
+E43,Exception when using channel: for id <*> my id = <*> error = java.net.SocketException: Broken pipe
+E44,Unexpected Exception:
+E45,Exception causing close of session <*> due to java.io.IOException: Connection reset by peer
+E46,Reading snapshot <*>/snapshot.<*>
+E47,"Have smaller server identifier, so dropping the connection: (<*>, <*>)"
+E48,Exception when following the leader
+E49,shutdown called
+E50,Shutting down
+E51,shutting down
+E52,FollowerRequestProcessor exited loop!
+E53,shutdown of request processor complete
+E54,CommitProcessor exited loop!
+E55,SyncRequestProcessor exited!
+E56,"Unexpected exception, tries=<*>, connecting to <*>"
+E57,LEADING
+E58,Follower sid: <*> : info : org.apache.zookeeper.server.quorum.QuorumPeer$QuorumServer@<*>
+E59,Synchronizing with Follower sid: <*> maxCommittedLog=<*> minCommittedLog=<*> peerLastZxid=<*>
+E60,Sending <*>
+E61,Commiting zxid <*> from <*> not first!
+E62,First is <*>
+E63,Have quorum of supporters; starting up and setting last processed zxid: <*>
+E64,Sending snapshot last zxid of peer is <*> zxid of leader is <*> zxid of db as <*>
+E65,Expiring session <*> timeout of <*> exceeded
+E66,Processed session termination for sessionid: <*>
+E67,Unexpected exception causing shutdown while sock still open
+E68,******* GOODBYE <*> ********
+E69,Shutdown called
+E70,exception while shutting down acceptor: java.net.SocketException: <*>
+E71,PrepRequestProcessor exited loop!
+E72,SessionTrackerImpl exited loop!
+E73,Getting a snapshot from leader
+E74,Exception causing close of session <*> due to java.io.IOException: ZooKeeperServer not running
+E75,Closed socket connection for client <*> (no session established for client)
+E76,Got user-level KeeperException when processing sessionid:<*> type:<*> cxid:<*> zxid:<*> txntype:<*> reqpath:<*> Error Path:<*> Error:KeeperErrorCode = NodeExists for <*>
