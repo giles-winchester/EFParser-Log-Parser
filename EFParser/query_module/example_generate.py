@@ -1,5 +1,6 @@
 import itertools
 import re
+from array import array
 from collections import defaultdict
 
 from EFParser import config
@@ -72,7 +73,9 @@ def replace_candidate(candidates: list[str], new_candidate: str) -> list[str]:
 class ExampleGenerate:
     def __init__(self):
         super().__init__()
-        self.log_map = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(list))))
+        # Line indexes per (length, special-character type, character type, first token) key, 4 bytes
+        # a line: the parse indexes every line of its input before parsing any.
+        self.log_map = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: array("I")))))
 
     def add_new_log(self, log: str, idx: int):
         length = check_length(log)
@@ -83,7 +86,8 @@ class ExampleGenerate:
         else:
             self.log_map[length][special_character_type][normal_character_type]["<other logs>"].append(idx)
 
-    def get_examples(self, log: str, log_map) -> list[str]:
+    # `log_store` maps a line index to its content (EFParser.log_store.LogStore).
+    def get_examples(self, log: str, log_store) -> list[str]:
         length = check_length(log)
         special_character_type = check_special_characters(log)
         normal_character_type = check_normal_characters(log)
@@ -99,7 +103,7 @@ class ExampleGenerate:
         idx = 0
 
         while idx < len(candidates):
-            candidate = log_map.iloc[int(candidates[idx])]['Content']
+            candidate = log_store[int(candidates[idx])]
             idx += stride
             if log == candidate:
                 continue
