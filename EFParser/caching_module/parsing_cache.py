@@ -432,8 +432,8 @@ class ParsingCache:
                     # seed=1603,
                     # n=1,
                     # stop=None,
-                    # special setting for qwen-3-8b
-                    # extra_body={"enable_thinking": False}
+                    # request extras from config, e.g. reasoning off on Ollama
+                    extra_body=config.extra_body,
                 )
 
                 if not [response.message.content for response in answers.choices][0]:
