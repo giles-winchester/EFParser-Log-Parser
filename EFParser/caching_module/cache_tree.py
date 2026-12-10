@@ -40,6 +40,14 @@ class CacheTree(object):
             self.template_list[idx] = event_template
             return idx
 
+    def add_unmatched_template(self, event_template):
+        """ Give a template an index without adding it to the tree, so no log can match it.
+
+        For logs the tree cannot hold, e.g. punctuation only, which tokenize to nothing.
+        """
+        self.template_list.append(event_template)
+        return len(self.template_list) - 1
+
     def insert(self, event_template, template_tokens, template_id):
         start_token = template_tokens[0]
         if start_token not in self.template_tree:

@@ -74,6 +74,8 @@ class EFParser:
         self.in_path = "./dataset"
         self.out_path = "./result"
         self.log_store = None
+        # Template index per distinct content of logs with no letter or digit (see process_one_log).
+        self.letterless_templates = {}
 
     def iter_contents(self, dataset):
         """ Yield each line's preprocessed Content, in order, without holding the input in memory. """
@@ -141,6 +143,14 @@ class EFParser:
 
     def process_one_log(self, log: str, log_idx: int, total_line: int) -> int:
         """ Parse one line and return the index of its template in the cache's template list. """
+        # A log with no letter or digit (e.g. "[") has no variable part to find: it is its own
+        # template. It also tokenizes to nothing, so the cache could neither store nor match it
+        # and every occurrence would query the LLM. Such logs bypass the LLM and the cache.
+        if not any(ch.isalnum() for ch in log):
+            if log not in self.letterless_templates:
+                self.letterless_templates[log] = self.cache_model.cache_tree.add_unmatched_template(log)
+            return self.letterless_templates[log]
+
         result = self.cache_model.match(log)
 
         if result[0] == "NoMatch":

@@ -44,7 +44,15 @@ def compute_similarity(log_template1: str, log_template2: str) -> float:
     if len(log_template1.strip().split()) >= 3 and len(log_template2.strip().split()) >= 3:
         return 1 - edit_distance/max(len(log_template1.split()), len(log_template2.split()))
     else:
-        return 1 - edit_distance/max(len(message_split(log_template1)), len(message_split(log_template2)))
+        longest = max(len(message_split(log_template1)), len(message_split(log_template2)))
+        if longest == 0:
+            return similarity_without_tokens(log_template1, log_template2)
+        return 1 - edit_distance/longest
+
+# Backstop for two strings that both split into no tokens (e.g. "[" and "]"), where the
+# edit-distance ratio would divide by zero: alike only if the same text.
+def similarity_without_tokens(log_template1: str, log_template2: str) -> float:
+    return 1.0 if log_template1.strip() == log_template2.strip() else 0.0
 
 # Compute similarity only when the two templates have the same number of tokens.
 # The comparison considers replacements only (ignores insertions/deletions).
@@ -62,7 +70,10 @@ def compute_similarity_only_replace(log_template1: str, log_template2: str) -> f
 
         return 1 - edit_distance / max(len(log_template1), len(log_template2))
     else:
-        log_template1, log_template2 = message_split(log_template1), message_split(log_template2)
+        tokens1, tokens2 = message_split(log_template1), message_split(log_template2)
+        if not tokens1 and not tokens2:
+            return similarity_without_tokens(log_template1, log_template2)
+        log_template1, log_template2 = tokens1, tokens2
 
         for part1, part2 in zip(log_template1, log_template2):
             if part1 != part2:
