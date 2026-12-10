@@ -74,8 +74,8 @@ class EFParser:
         self.in_path = "./dataset"
         self.out_path = "./result"
         self.log_store = None
-        # Template index per distinct content of logs with no letter or digit (see process_one_log).
-        self.letterless_templates = {}
+        # Template index per text, for templates the cache's tree cannot hold (see process_one_log).
+        self.unmatched_templates = {}
 
     def iter_contents(self, dataset):
         """ Yield each line's preprocessed Content, in order, without holding the input in memory. """
@@ -147,9 +147,7 @@ class EFParser:
         # template. It also tokenizes to nothing, so the cache could neither store nor match it
         # and every occurrence would query the LLM. Such logs bypass the LLM and the cache.
         if not any(ch.isalnum() for ch in log):
-            if log not in self.letterless_templates:
-                self.letterless_templates[log] = self.cache_model.cache_tree.add_unmatched_template(log)
-            return self.letterless_templates[log]
+            return self.unmatched_template_id(log)
 
         result = self.cache_model.match(log)
 
@@ -161,6 +159,12 @@ class EFParser:
 
             new_template = self.correction_model.check(log, self.llm_infer_model.parse_one_log(log, log_examples), len(log_examples))
             processed_new_template, template_idx = self.cache_model.add_template(log, new_template)
+            # -1: the tree refused the template, because it is all "<*>" (the whole log is one
+            # variable, e.g. "/dev/sda5") or has no tokens. Read back as template_list[-1], the
+            # line would get whichever template was added last. All such lines with the same
+            # template text share one template instead.
+            if template_idx == -1:
+                template_idx = self.unmatched_template_id(processed_new_template)
 
             print("queried_new_template: ", processed_new_template)
             print("===========================================")
@@ -168,6 +172,12 @@ class EFParser:
             return int(template_idx)
         else:
             return int(result[1])
+
+    def unmatched_template_id(self, template: str) -> int:
+        """ The index of a template kept out of the tree, one per distinct template text. """
+        if template not in self.unmatched_templates:
+            self.unmatched_templates[template] = self.cache_model.cache_tree.add_unmatched_template(template)
+        return self.unmatched_templates[template]
 
     def save_result(self, output_path, dataset, template_ids):
         """ Write the structured and template CSVs one line at a time.
