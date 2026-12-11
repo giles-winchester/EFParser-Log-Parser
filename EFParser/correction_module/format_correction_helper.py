@@ -118,6 +118,12 @@ def check_match_simply(log_message: str, log_template: str) -> bool:
         return True
 
 
+def digit_masked_template(log_message: str) -> str:
+    """ The log with each digit made a variable (runs of variables merged), or the log itself. """
+    template, result = post_process_template(re.sub(r"[0-9]", "<*>", log_message), [])
+    return template if result else log_message
+
+
 class FormatCorrectionHelper:
     def __init__(self, is_functioning = True):
         super().__init__()
@@ -142,12 +148,7 @@ class FormatCorrectionHelper:
             return log_template
         else:
             if not len_examples:
-                template = re.sub(r"[0-9]", "<*>", log_message)
-                template, result = post_process_template(template, [])
-                if result:
-                    return template
-                else:
-                    return log_message
+                return digit_masked_template(log_message)
             modified_log_template = arrange_template_format(log_message, log_template)
             modified_log_template = replace_meaningless_wrappers(log_message, modified_log_template)
 

@@ -7,7 +7,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from EFParser import config
+from EFParser import config, llm_call
 from EFParser.caching_module.parsing_cache import ParsingCache
 from EFParser.correction_module.correction_module import CorrectionModule
 from EFParser.log_store import LogStore
@@ -125,14 +125,16 @@ class EFParser:
 
         result_logs = os.path.join(output_path, f"{dataset}.log_structured.csv")
         result_templates = os.path.join(output_path, f"{dataset}.log_templates.csv")
+        # One JSON line per LLM call that failed every attempt: step, reasons, prompt, log.
+        llm_failures = os.path.join(output_path, f"{dataset}.llm_failures.jsonl")
 
-        if os.path.exists(result_logs):
-            os.remove(result_logs)
-        if os.path.exists(result_templates):
-            os.remove(result_templates)
+        for old in (result_logs, result_templates, llm_failures):
+            if os.path.exists(old):
+                os.remove(old)
         if not os.path.exists(output_path):
             os.makedirs(output_path)
 
+        llm_call.set_failure_log(llm_failures)
         try:
             self.load_data(dataset, os.path.join(output_path, f".{dataset}.contents"))
             total_line = len(self.log_store)
@@ -150,10 +152,12 @@ class EFParser:
         finally:
             if self.log_store is not None:
                 self.log_store.close()
+            llm_call.set_failure_log(None)
 
         print('Parsing done. [Time taken: {!s}]'.format(datetime.now() - start_time))
         print(f"Final total query times = {self.total_query_times}")
         print(f"Final total tokens consumed = {self.total_tokens_consumed}")
+        print(f"LLM calls: {llm_call.stats_summary()}")
 
     def process_one_log(self, log: str, log_idx: int, total_line: int) -> int:
         """ Parse one line and return the index of its template in the cache's template list. """

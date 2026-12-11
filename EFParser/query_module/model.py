@@ -2,20 +2,15 @@ import re
 import textwrap
 import time
 
-from openai import OpenAI
-
-from EFParser import config
-
+from EFParser import llm_call
+from EFParser.correction_module.format_correction_helper import digit_masked_template
 from EFParser.utils.post_process import post_process_template
 
 class LLMQuery:
     def __init__(self, model_name, base_url, api_key):
 
         self.model = model_name
-        self.client = OpenAI(
-            api_key=api_key,
-            base_url=base_url
-        )
+        self.client = llm_call.make_client(base_url, api_key)
 
         self.total_query_times = 0
         self.total_consumed_tokens = 0
@@ -89,52 +84,30 @@ class LLMQuery:
 
         return messages
 
-    def get_response(self, messages: list[dict[str, str]]) -> str:
-        retry_times = 0
-        while retry_times < 3:
-            try:
-                if retry_times != 0:
-                    print(f"query module retry times = {retry_times}")
-                answers = self.client.chat.completions.create(
-                    model=self.model,
-                    messages=messages,
-                    temperature=0,
-                    # seed=1603,
-                    # n=1,
-                    # stop=None,
-                    # request extras from config, e.g. reasoning off on Ollama
-                    extra_body=config.extra_body,
-                )
+    def get_response(self, messages: list[dict[str, str]], log_message: str = None) -> str:
+        """ The LLM's answer, or "" if every attempt failed (see llm_call). """
+        response, tokens = llm_call.complete(self.client, "template query", messages, context=log_message)
+        if response:
+            self.total_query_times += 1
+            self.total_consumed_tokens += tokens
 
-                if not [response.message.content for response in answers.choices][0]:
-                    retry_times += 1
-                    continue
-
-                response = [response.message.content for response in answers.choices][0]
-
-                usage = answers.usage
-                self.total_query_times += 1
-                self.total_consumed_tokens += usage.total_tokens
-
-                print("Total basic query times = " + str(self.total_query_times))
-                print("Total basic tokens consumed = " + str(self.total_consumed_tokens))
-
-                return response
-
-
-            except Exception as e:
-                print("query module Exception :", e)
-                if "list index out of range" in str(e):
-                    break
-                retry_times += 1
-
-        return ""
+            print("Total basic query times = " + str(self.total_query_times))
+            print("Total basic tokens consumed = " + str(self.total_consumed_tokens))
+        return response
 
     def parse_one_log(self, log_message:str, log_examples: list[str]) -> str:
         messages = self.get_prompt(log_message, log_examples)
 
         time1 = time.time()
-        response = extract_template_from_response(self.get_response(messages))
+        raw_response = self.get_response(messages, log_message)
+        if not raw_response:
+            # The query failed. The log itself would be a template with no variables: every
+            # variant of it would miss the cache and query again, and fail again if the message's
+            # shape is what makes the answer run away. Masking its digits lets variants match.
+            fallback = digit_masked_template(log_message)
+            print(f"Template query failed; digit-masked fallback: {fallback}")
+            return fallback
+        response = extract_template_from_response(raw_response)
         query_time = time.time() - time1
 
         print("\t============  Response  ====================")

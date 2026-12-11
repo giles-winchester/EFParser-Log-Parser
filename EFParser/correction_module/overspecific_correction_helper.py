@@ -2,10 +2,7 @@ import re
 import textwrap
 import time
 
-from openai import OpenAI
-
-from EFParser import config
-
+from EFParser import llm_call
 from EFParser.utils.post_process import post_process_template
 
 class OverSpecificCorrectionHelper:
@@ -13,7 +10,7 @@ class OverSpecificCorrectionHelper:
         super().__init__()
 
         self.model = model
-        self.client = OpenAI(api_key=api_key, base_url=base_url)
+        self.client = llm_call.make_client(base_url, api_key)
         self.response = ""
         self.is_functioning = is_functioning
         self.total_query_times = 0
@@ -89,46 +86,23 @@ class OverSpecificCorrectionHelper:
 
         return messages
 
-    def get_response_fallback(self, messages):
-        retry_times = 0
-        while retry_times < 3:
-            try:
-                if retry_times != 0:
-                    print(f"over-specific correction module retry times = {retry_times}")
-                answers = self.client.chat.completions.create(
-                    model=self.model,
-                    messages=messages,
-                    temperature=0,
-                    # seed=1603,
-                    # n=1,
-                    # stop=None,
-                    # request extras from config, e.g. reasoning off on Ollama
-                    extra_body=config.extra_body,
-                )
+    def get_response_fallback(self, messages, log=None):
+        """ The post-processed answer (possibly ""), or None if every attempt failed (see llm_call). """
+        answer, tokens = llm_call.complete(self.client, "over-specific correction", messages, context=log)
+        if not answer:
+            return None
 
-                if not [response.message.content for response in answers.choices][0]:
-                    retry_times += 1
-                    continue
+        self.response = extract_template_from_response(answer)
 
-                self.response = extract_template_from_response([response.message.content for response in answers.choices][0])
+        self.response, _ = post_process_template(self.response, [])
 
-                self.response, _ = post_process_template(self.response, [])
+        self.total_query_times += 1
+        self.total_consumed_tokens += tokens
 
-                usage = answers.usage
-                self.total_query_times += 1
-                self.total_consumed_tokens += usage.total_tokens
+        print("Total over-specific query times = " + str(self.total_query_times))
+        print("Total over-specific tokens consumed = " + str(self.total_consumed_tokens))
 
-                print("Total over-specific query times = " + str(self.total_query_times))
-                print("Total over-specific tokens consumed = " + str(self.total_consumed_tokens))
-
-                return self.response
-
-            except Exception as e:
-                print("CorrectionModule Exception :", e)
-                if "list index out of range" in str(e):
-                    break
-                retry_times += 1
-        return ""
+        return self.response
 
     def correct_over_specific_problem(self, log, log_template, base_prompt, susceptible_segments: list[str], original_susceptible: list[str]):
 
@@ -137,7 +111,12 @@ class OverSpecificCorrectionHelper:
         print(messages)
 
         time1 = time.time()
-        _ = self.get_response_fallback(messages)
+        if self.get_response_fallback(messages, log) is None:
+            # The call failed: keep the template uncorrected. (This used to go on with
+            # self.response, the answer for an earlier log, and make variables of every
+            # suspected token that answer lacked.)
+            print("Over-specific correction failed; template kept as is")
+            return log_template
         query_time = time.time() - time1
 
         # print response

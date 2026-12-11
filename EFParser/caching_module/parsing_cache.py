@@ -3,11 +3,10 @@ import textwrap
 from collections import defaultdict
 from typing import Tuple
 
-from openai import OpenAI
 import stanza
 import spacy_stanza
 
-from EFParser import config
+from EFParser import config, llm_call
 from EFParser.caching_module.cache_bucket import CacheBucket, compute_similarity_only_replace
 from EFParser.caching_module.cache_tree import CacheTree
 from EFParser.correction_module.format_correction_helper import FormatCorrectionHelper, check_match_simply
@@ -341,10 +340,10 @@ class ParsingCache:
         self.cache_bucket = CacheBucket()
         self.cache_tree = CacheTree()
         self.model = model_name
-        self.client = OpenAI(
-            api_key=api_key,
-            base_url=base_url
-        )
+        self.client = llm_call.make_client(base_url, api_key)
+        # Template pairs whose LLM merge call failed, so they are not sent again (temperature 0
+        # repeats the answer, and each failure costs the full max_tokens of generation).
+        self.failed_llm_merges = set()
         self.total_query_times = 0
         self.total_consumed_tokens = 0
         self.threshold = threshold
@@ -420,40 +419,23 @@ class ParsingCache:
             {"role": "user", "content": self.user_prompt},
         ]
 
-        retry_times = 0
-        while retry_times < 3:
-            try:
-                if retry_times != 0:
-                    print(f"parsing cache module retry times = {retry_times}")
-                answers = self.client.chat.completions.create(
-                    model=self.model,
-                    messages=messages,
-                    temperature=0,
-                    # seed=1603,
-                    # n=1,
-                    # stop=None,
-                    # request extras from config, e.g. reasoning off on Ollama
-                    extra_body=config.extra_body,
-                )
+        pair = (log_template1, log_template2)
+        if pair in self.failed_llm_merges:
+            print("LLM merge of this pair failed before; not merged")
+            return ""
+        answer, tokens = llm_call.complete(self.client, "template merge", messages,
+                                           context={"template1": log_template1, "template2": log_template2})
+        if not answer:
+            # Every attempt failed (this used to raise NameError): keep both templates.
+            self.failed_llm_merges.add(pair)
+            return ""
 
-                if not [response.message.content for response in answers.choices][0]:
-                    retry_times += 1
-                    continue
-                else:
-                    break
-            except Exception as e:
-                print("parsing cache module Exception :", e)
-                if "list index out of range" in str(e):
-                    break
-                retry_times += 1
-
-        response = extract_template_from_response([response.message.content for response in answers.choices][0])
+        response = extract_template_from_response(answer)
         response = FormatCorrectionHelper(config.use_format_check).check_format(log_template1, response)
         response = FormatCorrectionHelper(config.use_format_check).check_format(log_template2, response)
 
-        usage = answers.usage
         self.total_query_times += 1
-        self.total_consumed_tokens += usage.total_tokens
+        self.total_consumed_tokens += tokens
 
         print("Total caching query times = " + str(self.total_query_times))
         print("Total caching tokens consumed = " + str(self.total_consumed_tokens))
