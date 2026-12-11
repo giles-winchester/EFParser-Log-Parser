@@ -16,8 +16,12 @@ from EFParser.query_module.model import LLMQuery
 from evaluation.settings import benchmark_settings
 
 
-def generate_logformat_regex(logformat):
+def generate_logformat_regex(logformat, token_fields=()):
     """ Function to generate regular expression to split log messages
+
+    Fields named in `token_fields` match one run of non-space characters instead of `.*?`.
+    Each lazy `.*?` field followed by `\s+` multiplies the ways a line that does not match
+    can be split, so a long line with many such fields can backtrack for hours.
     """
     headers = []
     splitters = re.split(r'(<[^<>]+>)', logformat)
@@ -28,7 +32,7 @@ def generate_logformat_regex(logformat):
             regex += splitter
         else:
             header = splitters[k].strip('<').strip('>')
-            regex += '(?P<%s>.*?)' % header
+            regex += ('(?P<%s>\\S+)' if header in token_fields else '(?P<%s>.*?)') % header
             headers.append(header)
     regex = re.compile('^' + regex + '$')
     return headers, regex
@@ -37,20 +41,29 @@ def generate_logformat_regex(logformat):
 # surrogateescape decodes each invalid UTF-8 byte to a lone surrogate U+DC80..U+DCFF.
 INVALID_UTF8 = re.compile(r'[\udc80-\udcff]')
 
+# Seconds the log-format regex may spend on one line before the line is skipped. A line that
+# matches takes microseconds; this only stops a runaway backtrack on a line that does not.
+FORMAT_REGEX_TIMEOUT = 1.0
+
 
 def iter_log_contents(log_file, regex, skipped):
     """ Yield the Content field of each line of a raw log file, in order, one line at a time.
 
     Lines that do not match the log format are skipped, as before. Lines that are not
-    valid UTF-8 are skipped too (reading the whole file used to raise on the first one).
-    `skipped` counts both by reason.
+    valid UTF-8 are skipped too (reading the whole file used to raise on the first one), and
+    so are lines the format regex gives up on after FORMAT_REGEX_TIMEOUT seconds.
+    `skipped` counts each by reason.
     """
     with open(log_file, 'r', encoding='utf-8', errors='surrogateescape') as fin:
         for line in fin:
             if not line.isascii() and INVALID_UTF8.search(line):
                 skipped["not utf-8"] += 1
                 continue
-            match = regex.search(line.strip())
+            try:
+                match = regex.search(line.strip(), timeout=FORMAT_REGEX_TIMEOUT)
+            except TimeoutError:
+                skipped["format regex timed out"] += 1
+                continue
             if not match:
                 skipped["does not match format"] += 1
                 continue
@@ -88,7 +101,8 @@ class EFParser:
                 for content in chunk["Content"]:
                     yield preprocess_log_for_query(content, regexes)
         else:
-            _, regex = generate_logformat_regex(self.log_format)
+            _, regex = generate_logformat_regex(
+                self.log_format, benchmark_settings[dataset].get("token_fields", ()))
             skipped = Counter()
             for content in iter_log_contents(os.path.join(self.in_path, dataset), regex, skipped):
                 yield preprocess_log_for_query(content, regexes)

@@ -50,6 +50,8 @@ benchmark_settings = {
     "Thunderbird": {
         "log_file": "Thunderbird/Thunderbird_full.log",
         "log_format": "<Label> <Timestamp> <Date> <User> <Month> <Day> <Time> <Location> <Component>(\[<PID>\])?: <Content>",
+        # One word each: with .*? a long line that does not match backtracks for hours.
+        "token_fields": ["Label", "Timestamp", "Date", "User", "Month", "Day", "Time", "Location"],
         "regex": [],
         'delimiter': [],
         "st": 0.5,
