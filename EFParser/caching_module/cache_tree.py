@@ -8,6 +8,11 @@ sys.setrecursionlimit(1000000)
 The implementation of CacheTree is based on LILAC.
 """
 
+# Key of a node's template entry. Tokens are non-empty strings, so it can never be mistaken for a
+# child token: keying the entry by its joined tokens let a template "Done" and a log "Done Done"
+# collide, and matching stepped into the entry as if it were a subtree.
+LEAF = None
+
 def print_tree(move_tree, indent=' '):
     for key, value in move_tree.items():
         if isinstance(value, dict):
@@ -62,7 +67,7 @@ class CacheTree(object):
             move_tree = move_tree[token]
             index += 1
 
-        move_tree["".join(template_tokens)] = (
+        move_tree[LEAF] = (
             sum(1 for s in template_tokens if s != "<*>"),
             template_tokens.count("<*>"),
             event_template,
@@ -85,8 +90,10 @@ class CacheTree(object):
                     return False, []
                 move_tree = move_tree[token]
                 index += 1
-            old_id = move_tree["".join(template_tokens)][3]
-            del move_tree["".join(template_tokens)]
+            if LEAF not in move_tree:
+                return False, []
+            old_id = move_tree[LEAF][3]
+            del move_tree[LEAF]
             return True, old_id
         except Exception as e:
             print(f"Cache tree delete exception: {e}")
@@ -159,7 +166,7 @@ def match_template(match_tree, log_tokens):
     if len(results) > 1:
         new_results = []
         for result in results:
-            if result[0] is not None and result[1] is not None and result[2] is not None:
+            if result[1] is not None and result[2] is not None:  # result[0] is LEAF for every match
                 new_results.append(result)
     else:
         new_results = results
