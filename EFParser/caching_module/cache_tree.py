@@ -1,5 +1,6 @@
 import re
 import sys
+from collections import Counter
 from typing import Tuple
 
 sys.setrecursionlimit(1000000)
@@ -160,21 +161,104 @@ def tree_match(match_tree, log_content) -> Tuple[str, str, list]:
         return "NoMatch", "NoMatch", parameter_str
 
 
+# A match explores at most this many (tree node, token position) states, well under a second;
+# past it the log is treated as not matching (it goes to the LLM) and counted in match_stats.
+# 20 <*> against a 2,002-token log takes ~170k states (~70 ms).
+MAX_MATCH_STATES = 1_000_000
+match_stats = Counter()
+
+
+class _TooManyStates(Exception):
+    pass
+
+
 def match_template(match_tree, log_tokens):
-    results = []
-    find_template(match_tree, log_tokens, results, [], 1)
-    if len(results) > 1:
-        new_results = []
-        for result in results:
-            if result[1] is not None and result[2] is not None:  # result[0] is LEAF for every match
-                new_results.append(result)
-    else:
-        new_results = results
-    if len(new_results) > 0:
-        if len(new_results) > 1:
-            new_results.sort(key=lambda x: (-x[1][0], x[1][1]))
-        return new_results[0][1][2], new_results[0][1][3], new_results[0][2]
-    return False, False, []
+    """ The best template in the tree matching the log's tokens: (template, id, parameters).
+
+    A token matches its own node; a <*> matches any run of tokens, including none. Best means
+    most non-<*> tokens, then fewest <*>; among equals, the first found in this search order:
+    the token's own child, then <*> ending before each later token that continues the <*> node
+    (in position order), then <*> running to the end.
+
+    The best match from a (node, position) state does not depend on how the search got there,
+    so each state is solved once, and the best over "<*> ends at j, for any j >= i" is built
+    from the one for j >= i + 1. Searching every path instead, as this did before, costs about
+    C(n, k) for k <*> between repeated tokens in an n-token log: 169 s for 6 <*> and 82 tokens.
+    """
+    n = len(log_tokens)
+    states = 0
+    best_memo = {}    # (node, i) -> best match from node at position i
+    suffix_memo = {}  # (<*> node, i) -> best match from it at the first j >= i it can continue at
+
+    # A match is (sort key, template entry, params); params is a chain (span, rest) of the
+    # (start, end) token spans each <*> covers, turned into strings only for the result.
+    def better(a, b):
+        return b if a is None or (b is not None and b[0] < a[0]) else a
+
+    def entry_at(tree, params):
+        entry = tree.get(LEAF)
+        return None if entry is None else ((-entry[0], entry[1]), entry, params)
+
+    def count_state():
+        nonlocal states
+        states += 1
+        if states > MAX_MATCH_STATES:
+            raise _TooManyStates
+
+    def best(node, i):
+        key = (id(node), i)
+        if key in best_memo:
+            return best_memo[key]
+        count_state()
+        if i == n:
+            found = entry_at(node, None)
+            if "<*>" in node:
+                found = better(found, entry_at(node["<*>"], ((n, n), None)))
+        else:
+            found = None
+            child = node.get(log_tokens[i])
+            if child is not None:
+                found = best(child, i + 1)
+            wild = node.get("<*>")
+            if wild is not None:
+                cont = suffix(wild, i)
+                if cont is not None:
+                    j, match = cont
+                    found = better(found, (match[0], match[1], ((i, j), match[2])))
+                end = best(wild, n)
+                if end is not None:
+                    found = better(found, (end[0], end[1], ((i, n), end[2])))
+        best_memo[key] = found
+        return found
+
+    def suffix(wild, i):
+        """ (j, best(wild, j)) for the first j >= i with the best match, j a token wild continues at. """
+        w = id(wild)
+        pending, j = [], i
+        while j < n and (w, j) not in suffix_memo:
+            pending.append(j)
+            j += 1
+        found = suffix_memo.get((w, j))
+        for j in reversed(pending):  # filled from the end, so recursion stays shallow
+            count_state()
+            here = best(wild, j) if log_tokens[j] in wild else None
+            if here is not None and (found is None or here[0] <= found[1][0]):
+                found = (j, here)  # <=: on a tie the earlier j wins
+            suffix_memo[(w, j)] = found
+        return found
+
+    try:
+        found = best(match_tree, 0)
+    except _TooManyStates:
+        match_stats["over MAX_MATCH_STATES, treated as no match"] += 1
+        return False, False, []
+    if found is None:
+        return False, False, []
+    params, chain = [], found[2]
+    while chain is not None:
+        (a, b), chain = chain
+        params.append("".join(log_tokens[a:b]))
+    return found[1][2], found[1][3], tuple(params)
 
 
 def get_all_templates(move_tree):
@@ -185,76 +269,3 @@ def get_all_templates(move_tree):
         else:
             result = result + get_all_templates(value)
     return result
-
-
-def find_template(move_tree, log_tokens, result, parameter_list, depth):
-    flag = 0  # no futher find
-    if len(log_tokens) == 0:
-        for key, value in move_tree.items():
-            if isinstance(value, tuple):
-                result.append((key, value, tuple(parameter_list)))
-                flag = 2  # match
-        if "<*>" in move_tree:
-            parameter_list.append("")
-            move_tree = move_tree["<*>"]
-            if isinstance(move_tree, tuple):
-                result.append(("<*>", None, None))
-                flag = 2  # match
-            else:
-                for key, value in move_tree.items():
-                    if isinstance(value, tuple):
-                        result.append((key, value, tuple(parameter_list)))
-                        flag = 2  # match
-    else:
-        token = log_tokens[0]
-
-        if token in move_tree:
-            find_result = find_template(move_tree[token], log_tokens[1:], result, parameter_list, depth + 1)
-            if find_result:
-                flag = 2  # match
-            elif flag != 2:
-                flag = 1  # futher find but no match
-        if "<*>" in move_tree:
-            if isinstance(move_tree["<*>"], dict):
-                next_keys = move_tree["<*>"].keys()
-                next_continue_keys = []
-                for nk in next_keys:
-                    nv = move_tree["<*>"][nk]
-                    if not isinstance(nv, tuple):
-                        next_continue_keys.append(nk)
-                idx = 0
-                # print("len : ", len(log_tokens))
-                while idx < len(log_tokens):
-                    token = log_tokens[idx]
-                    # print("try", token)
-                    if token in next_continue_keys:
-                        # print("add", "".join(log_tokens[0:idx]))
-                        parameter_list.append("".join(log_tokens[0:idx]))
-                        # print("End at", idx, parameter_list)
-                        find_result = find_template(
-                            move_tree["<*>"], log_tokens[idx:], result, parameter_list, depth + 1
-                        )
-                        if find_result:
-                            flag = 2  # match
-                        elif flag != 2:
-                            flag = 1  # futher find but no match
-                            # relevant_templates = relevant_templates + find_result[1]
-                        if parameter_list:
-                            parameter_list.pop()
-                    idx += 1
-                if idx == len(log_tokens):
-                    parameter_list.append("".join(log_tokens[0:idx]))
-                    find_result = find_template(
-                        move_tree["<*>"], log_tokens[idx + 1:], result, parameter_list, depth + 1
-                    )
-                    if find_result:
-                        flag = 2  # match
-                    else:
-                        if flag != 2:
-                            flag = 1
-                    if parameter_list:
-                        parameter_list.pop()
-    if flag == 2:
-        return True
-    else:
-        return False

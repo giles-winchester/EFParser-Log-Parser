@@ -8,6 +8,7 @@ from datetime import datetime
 import pandas as pd
 
 from EFParser import config, llm_call
+from EFParser.caching_module import cache_tree
 from EFParser.caching_module.parsing_cache import ParsingCache
 from EFParser.correction_module.correction_module import CorrectionModule
 from EFParser.log_store import LogStore
@@ -158,6 +159,7 @@ class EFParser:
         print(f"Final total query times = {self.total_query_times}")
         print(f"Final total tokens consumed = {self.total_tokens_consumed}")
         print(f"LLM calls: {llm_call.stats_summary()}")
+        print(f"Cache matches given up: {dict(cache_tree.match_stats)}")
 
     def process_one_log(self, log: str, log_idx: int, total_line: int) -> int:
         """ Parse one line and return the index of its template in the cache's template list. """
